@@ -14,6 +14,7 @@ import type { ContentStatus, MethodCard, MethodInput } from '@math-quest/shared'
 import { api, ApiError } from '../../lib/api';
 import { Formula } from '../../components/Formula';
 import { RichText } from '../../components/RichText';
+import { LatexTextarea } from './LatexTextarea';
 import {
   ConfirmDialog,
   EmptyBlock,
@@ -25,7 +26,6 @@ import {
   SuccessNotice,
   inputClass,
   selectClass,
-  textareaClass,
 } from './shared';
 
 function formatTime(value: string | null | undefined): string {
@@ -382,7 +382,7 @@ function MethodEditor({
   return (
     <Modal
       title={isCreate ? '新建方法卡片' : `编辑方法卡片 · ${method?.id}`}
-      subtitle="步骤每行一条；公式填 LaTeX 源码（不含 $ 定界符），前端以展示模式渲染。"
+      subtitle="步骤每行一条；公式填 LaTeX 源码（不含 $ 定界符），前端以展示模式渲染；导语/步骤/小例子/易错提醒支持 $...$ 与 $$...$$。"
       onClose={onClose}
       widthClass="max-w-5xl"
     >
@@ -450,24 +450,22 @@ function MethodEditor({
             </Field>
           ) : null}
 
-          <Field label="导语（摘要）" hint="支持 $...$ 行内公式">
-            <textarea
+          <Field as="div" label="导语（摘要）" hint="支持 $...$ 行内公式与 $$...$$ 独立公式">
+            <LatexTextarea
               value={form.summary}
-              onChange={(e) => patch({ summary: e.target.value })}
+              onChange={(summary) => patch({ summary })}
               rows={3}
               placeholder="用一两句话说明这个方法解决什么问题、核心思路是什么。"
-              className={textareaClass}
               required
             />
           </Field>
 
-          <Field label="核心步骤" hint="每行一条，最多 20 条">
-            <textarea
+          <Field as="div" label="核心步骤" hint="每行一条，最多 20 条">
+            <LatexTextarea
               value={form.stepsText}
-              onChange={(e) => patch({ stepsText: e.target.value })}
+              onChange={(stepsText) => patch({ stepsText })}
               rows={5}
               placeholder={'第一条步骤\n第二条步骤\n第三条步骤'}
-              className={textareaClass}
             />
           </Field>
 
@@ -524,22 +522,20 @@ function MethodEditor({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="小例子" hint="可留空，支持 $...$">
-              <textarea
+            <Field as="div" label="小例子" hint="可留空，支持 $...$ 与 $$...$$">
+              <LatexTextarea
                 value={form.exampleMd}
-                onChange={(e) => patch({ exampleMd: e.target.value })}
+                onChange={(exampleMd) => patch({ exampleMd })}
                 rows={3}
                 placeholder="一个简短的具体例子…"
-                className={textareaClass}
               />
             </Field>
-            <Field label="易错提醒" hint="可留空，支持 $...$">
-              <textarea
+            <Field as="div" label="易错提醒" hint="可留空，支持 $...$ 与 $$...$$">
+              <LatexTextarea
                 value={form.pitfallMd}
-                onChange={(e) => patch({ pitfallMd: e.target.value })}
+                onChange={(pitfallMd) => patch({ pitfallMd })}
                 rows={3}
                 placeholder="常见误区或使用条件…"
-                className={textareaClass}
               />
             </Field>
           </div>
@@ -649,7 +645,7 @@ function MethodEditor({
             ) : null}
 
             <p className="mt-3 text-[11px] leading-5 text-muted">
-              公式源码不要带 $ 定界符，LaTeX 使用单个反斜杠；步骤、导语里的行内公式用 $...$ 包裹。
+              公式源码不要带 $ 定界符，LaTeX 使用单个反斜杠；步骤、导语里的行内公式用 $...$ 包裹，独立成行用 $$...$$。
             </p>
           </div>
         </aside>

@@ -25,6 +25,7 @@ import {
   type QuestionListResult,
 } from '../../lib/api';
 import { RichText } from '../../components/RichText';
+import { LatexTextarea } from './LatexTextarea';
 import {
   ConfirmDialog,
   EmptyBlock,
@@ -38,7 +39,6 @@ import {
   compactSelectClass,
   inputClass,
   selectClass,
-  textareaClass,
 } from './shared';
 
 const PAGE_SIZE = 10;
@@ -497,7 +497,7 @@ function QuestionEditor({
   return (
     <Modal
       title={isCreate ? '新建题目' : `编辑题目 · ${question?.id}`}
-      subtitle="题干、选项、答案与解析均支持 $...$ 行内公式与 KaTeX 排版；新建内容默认为草稿。"
+      subtitle="题干、选项、答案与解析均支持 $...$ 行内公式、$$...$$ 独立公式与 KaTeX 排版；新建内容默认为草稿。"
       onClose={onClose}
       widthClass="max-w-5xl"
     >
@@ -577,13 +577,16 @@ function QuestionEditor({
             </Field>
           </div>
 
-          <Field label="题干" hint="LaTeX 用单个反斜杠，如 $\frac{1}{2}$">
-            <textarea
+          <Field
+            as="div"
+            label="题干"
+            hint="支持 $...$ 行内公式、$$...$$ 独立公式与换行"
+          >
+            <LatexTextarea
               value={form.stemMd}
-              onChange={(e) => patch({ stemMd: e.target.value })}
+              onChange={(stemMd) => patch({ stemMd })}
               rows={4}
               placeholder="输入题干，公式用 $...$ 包裹，例如：若 $f(x)=\log_2 x$，则 $f(4)=$ ________。"
-              className={textareaClass}
               required
             />
           </Field>
@@ -666,13 +669,16 @@ function QuestionEditor({
             </Field>
           </div>
 
-          <Field label="解析" hint="写出关键推导过程，可含 $...$ 公式">
-            <textarea
+          <Field
+            as="div"
+            label="解析"
+            hint="写出关键推导过程，支持 $...$ / $$...$$ 公式"
+          >
+            <LatexTextarea
               value={form.solutionMd}
-              onChange={(e) => patch({ solutionMd: e.target.value })}
+              onChange={(solutionMd) => patch({ solutionMd })}
               rows={6}
               placeholder="输入规范解析，例如：由 $3^2=9>8=2^3$ 得 $\log_2 3>\frac{3}{2}$……"
-              className={textareaClass}
               required
             />
           </Field>
@@ -770,7 +776,7 @@ function QuestionEditor({
             ) : null}
 
             <p className="mt-3 text-[11px] leading-5 text-muted">
-              行内公式用 $...$ 包裹；LaTeX 使用单个反斜杠（如 \frac），写入数据库后由 KaTeX 渲染。
+              行内公式用 $...$ 包裹，独立成行公式用 $$...$$；LaTeX 命令使用单个反斜杠（如 \frac），写入数据库后由 KaTeX 渲染。
             </p>
           </div>
         </aside>

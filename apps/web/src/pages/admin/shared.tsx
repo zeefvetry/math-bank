@@ -20,20 +20,23 @@ export function Field({
   hint,
   children,
   className = '',
+  as: Wrapper = 'label',
 }: {
   label: string;
   hint?: ReactNode;
   children: ReactNode;
   className?: string;
+  /** 内含多个可交互控件（如工具栏按钮）时改用 div，避免 label 劫持点击焦点 */
+  as?: 'label' | 'div';
 }) {
   return (
-    <label className={`block ${className}`}>
+    <Wrapper className={`block ${className}`}>
       <span className="mb-1.5 flex items-center justify-between gap-2 text-xs font-medium text-muted">
         <span>{label}</span>
         {hint ? <span className="font-normal text-muted/80">{hint}</span> : null}
       </span>
       {children}
-    </label>
+    </Wrapper>
   );
 }
 

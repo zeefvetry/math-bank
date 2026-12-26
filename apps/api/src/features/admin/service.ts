@@ -15,14 +15,16 @@ import { log } from '../../logger';
 import { passwordSchema } from '../auth/service';
 import { mapMethod } from '../methods/service';
 
-const { randomUUID } = crypto;
-const DOUBLE_BACKSLASH = String.fromCharCode(92, 92);
+// 拒绝被双重转义的 LaTeX 命令（如 \\frac、\\sqrt、\\perp）；
+// 但允许数学环境内的换行符 \\（后接空格/换行，如 cases 环境）
+const DOUBLE_ESCAPED_COMMAND = /\\\\[a-zA-Z]{2,}/;
 
-function noDoubleBackslash(value: string): boolean {
-  return !value.includes(DOUBLE_BACKSLASH);
+function noDoubleEscapedCommand(value: string): boolean {
+  return !DOUBLE_ESCAPED_COMMAND.test(value);
 }
 
-const LATEX_HINT = 'LaTeX 请使用单个反斜杠（如 \\frac），不要输入两个连续反斜杠';
+const LATEX_HINT =
+  'LaTeX 命令请使用单个反斜杠（如 \\frac），不要输入成两个反斜杠；数学环境换行请写 \\\\ 后接空格或换行';
 
 function latexText(min: number, max: number, label: string) {
   return z
@@ -30,7 +32,7 @@ function latexText(min: number, max: number, label: string) {
     .trim()
     .min(min, min > 0 ? `${label}不能为空` : `${label}格式无效`)
     .max(max, `${label}最多 ${max} 字符`)
-    .refine(noDoubleBackslash, `${label}：${LATEX_HINT}`);
+    .refine(noDoubleEscapedCommand, `${label}：${LATEX_HINT}`);
 }
 
 function optionalLatexText(max: number, label: string) {
@@ -38,7 +40,7 @@ function optionalLatexText(max: number, label: string) {
     .string()
     .trim()
     .max(max, `${label}最多 ${max} 字符`)
-    .refine(noDoubleBackslash, `${label}：${LATEX_HINT}`)
+    .refine(noDoubleEscapedCommand, `${label}：${LATEX_HINT}`)
     .default('');
 }
 
@@ -81,7 +83,7 @@ export const methodInputSchema = z.object({
     .string()
     .trim()
     .max(120, '一句话定位最多 120 字符')
-    .refine(noDoubleBackslash, `一句话定位：${LATEX_HINT}`)
+    .refine(noDoubleEscapedCommand, `一句话定位：${LATEX_HINT}`)
     .default(''),
   summary: latexText(1, 1200, '导语'),
   steps: z.array(latexText(1, 600, '步骤')).max(20, '步骤最多 20 条').default([]),
@@ -93,7 +95,7 @@ export const methodInputSchema = z.object({
           .string()
           .trim()
           .max(300, '公式说明最多 300 字符')
-          .refine(noDoubleBackslash, `公式说明：${LATEX_HINT}`)
+          .refine(noDoubleEscapedCommand, `公式说明：${LATEX_HINT}`)
           .optional(),
       }),
     )
@@ -283,7 +285,7 @@ export async function getAdminQuestion(db: D1Database, id: string): Promise<Ques
 export async function createAdminQuestion(db: D1Database, rawInput: unknown): Promise<Question> {
   const input = parseInput(questionInputSchema, rawInput);
   await assertKnowledgePointExists(db, input.kpId);
-  const id = input.id || `q-${randomUUID().slice(0, 8)}`;
+  const id = input.id || `q-${crypto.randomUUID().slice(0, 8)}`;
   const existing = await db.prepare('SELECT id FROM questions WHERE id = ?').bind(id).first();
   if (existing) throw conflict('题目 ID 已存在，请更换 ID');
   const data = normalizeQuestionInput(input);
@@ -441,7 +443,7 @@ function normalizeMethodInput(input: z.infer<typeof methodInputSchema>) {
 export async function createAdminMethod(db: D1Database, rawInput: unknown): Promise<MethodCard> {
   const input = parseInput(methodInputSchema, rawInput);
   await assertQuestionsExist(db, input.questionIds);
-  const id = input.id || `method-${randomUUID().slice(0, 6)}`;
+  const id = input.id || `method-${crypto.randomUUID().slice(0, 6)}`;
   const existing = await db.prepare('SELECT id FROM methods WHERE id = ?').bind(id).first();
   if (existing) throw conflict('方法卡片 ID 已存在，请更换 ID');
   const data = normalizeMethodInput(input);

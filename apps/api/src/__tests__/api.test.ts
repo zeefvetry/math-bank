@@ -893,4 +893,48 @@ describe('admin API', () => {
       ).status,
     ).toBe(200);
   });
+
+  it('accepts LaTeX row breaks in environments but rejects double-escaped commands', async () => {
+    const cookie = await setupAdmin('admin-latex@example.com');
+
+    const accepted = await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'intermediate',
+          stemMd:
+            '已知函数 $f(x)=\\begin{cases} 2^x, & x\\le 0 \\\\ x+1, & x>0 \\end{cases}$，求 $f(f(-1))$。',
+          answer: '$\\frac{3}{2}$',
+          solutionMd:
+            '由 $f(-1)=2^{-1}=\\frac{1}{2}$，得 $f\\left(\\frac{1}{2}\\right)=\\frac{1}{2}+1=\\frac{3}{2}$。',
+          tags: ['分段函数'],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(accepted.status).toBe(200);
+
+    const rejected = await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: '计算 $\\\\frac{1}{2}$',
+          answer: '$\\frac{1}{2}$',
+          solutionMd: '直接计算。',
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(rejected.status).toBe(400);
+  });
 });
