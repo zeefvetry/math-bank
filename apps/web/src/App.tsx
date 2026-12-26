@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import { Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { ThemeProvider } from './theme/ThemeProvider';
 import { Navbar } from './components/Navbar';
@@ -7,6 +9,7 @@ import { TopicsBand } from './components/TopicsBand';
 import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
+import { AuthGate } from './components/AuthGate';
 import { AdminPage } from './pages/AdminPage';
 import { QuestionBankPage } from './pages/QuestionBankPage';
 import { MethodsPage } from './pages/MethodsPage';
@@ -15,6 +18,20 @@ import { PracticePage } from './pages/PracticePage';
 import { LibraryPage } from './pages/LibraryPage';
 import { StatsPage } from './pages/StatsPage';
 import { navigate, parseRoute, useHashRoute } from './lib/router';
+
+function RequireAuth({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center gap-2 text-sm text-muted">
+        <Loader2 className="h-4 w-4 animate-spin text-accent" />
+        正在确认登录状态…
+      </div>
+    );
+  }
+  if (!user) return <AuthGate />;
+  return <>{children}</>;
+}
 
 function Shell() {
   const routePath = useHashRoute();
@@ -34,12 +51,36 @@ function Shell() {
             <CtaSection onAuthClick={openLogin} />
           </>
         )}
-        {route.name === 'bank' && <QuestionBankPage />}
-        {route.name === 'methods' && <MethodsPage focusId={route.id} />}
-        {route.name === 'question' && <QuestionDetailPage id={route.id} />}
-        {route.name === 'practice' && <PracticePage />}
-        {route.name === 'library' && <LibraryPage initialTab={route.tab} />}
-        {route.name === 'stats' && <StatsPage />}
+        {route.name === 'bank' && (
+          <RequireAuth>
+            <QuestionBankPage />
+          </RequireAuth>
+        )}
+        {route.name === 'methods' && (
+          <RequireAuth>
+            <MethodsPage focusId={route.id} />
+          </RequireAuth>
+        )}
+        {route.name === 'question' && (
+          <RequireAuth>
+            <QuestionDetailPage id={route.id} />
+          </RequireAuth>
+        )}
+        {route.name === 'practice' && (
+          <RequireAuth>
+            <PracticePage />
+          </RequireAuth>
+        )}
+        {route.name === 'library' && (
+          <RequireAuth>
+            <LibraryPage initialTab={route.tab} />
+          </RequireAuth>
+        )}
+        {route.name === 'stats' && (
+          <RequireAuth>
+            <StatsPage />
+          </RequireAuth>
+        )}
         {route.name === 'admin' && <AdminPage />}
         {route.name === 'not-found' && (
           <div className="mx-auto max-w-xl px-4 py-28 text-center">

@@ -13,7 +13,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { Difficulty, KnowledgePoint, Question, QuestionType } from '@math-quest/shared';
-import { useAuth } from '../auth/AuthProvider';
 import { PracticeRunner } from '../components/PracticeRunner';
 import { api, ApiError } from '../lib/api';
 import {
@@ -41,7 +40,6 @@ const DEFAULT_CONFIG: Config = {
 };
 
 export function PracticePage() {
-  const { user } = useAuth();
   const [session, setSession] = useState<PracticeSession | null>(() => loadPracticeSession());
   const [savedSession] = useState<PracticeSession | null>(() => loadPracticeSession());
   const [config, setConfig] = useState<Config>(DEFAULT_CONFIG);
@@ -169,7 +167,7 @@ export function PracticePage() {
 
             {total - correct > 0 && (
               <p className="mt-5 text-xs leading-6 text-muted">
-                错题已自动归集到{user ? '云端' : '本地'}错题本，建议在「错题本」中复盘重练。
+                错题已自动归集到云端错题本，建议在「错题本」中复盘重练。
               </p>
             )}
 

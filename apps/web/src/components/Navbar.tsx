@@ -68,15 +68,16 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="主导航">
-          {appLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={linkClass(item.href)}
-            >
-              {item.label}
-            </a>
-          ))}
+          {user &&
+            appLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={linkClass(item.href)}
+              >
+                {item.label}
+              </a>
+            ))}
           {isHome &&
             LANDING_LINKS.map((item) => (
               <a
@@ -114,7 +115,10 @@ export function Navbar() {
               </button>
               <button
                 type="button"
-                onClick={() => void logout()}
+                onClick={() => {
+                  void logout();
+                  navigate('/');
+                }}
                 title="退出登录"
                 aria-label="退出登录"
                 className="rounded-lg p-2 text-muted transition-colors hover:bg-surface-soft hover:text-ink"
@@ -131,13 +135,24 @@ export function Navbar() {
               登录 / 注册
             </button>
           )}
-          <a
-            href="#/practice"
-            className="accent-gradient inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-white shadow-[var(--shadow-sm)] transition-transform hover:-translate-y-0.5"
-          >
-            开始刷题
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+          {user ? (
+            <a
+              href="#/practice"
+              className="accent-gradient inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-white shadow-[var(--shadow-sm)] transition-transform hover:-translate-y-0.5"
+            >
+              开始刷题
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => openAuth('register')}
+              className="accent-gradient inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-white shadow-[var(--shadow-sm)] transition-transform hover:-translate-y-0.5"
+            >
+              开始刷题
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
@@ -156,7 +171,7 @@ export function Navbar() {
       {menuOpen && (
         <div className="border-t border-line bg-surface px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
-            {[...appLinks, ...(isHome ? LANDING_LINKS : [])].map((item) => (
+            {[...(user ? appLinks : []), ...(isHome ? LANDING_LINKS : [])].map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -193,6 +208,7 @@ export function Navbar() {
                   onClick={() => {
                     setMenuOpen(false);
                     void logout();
+                    navigate('/');
                   }}
                   className="flex-1 rounded-full border border-line px-4 py-2 text-sm font-medium text-ink"
                 >
@@ -210,16 +226,29 @@ export function Navbar() {
                   登录 / 注册
                 </button>
               )}
-              <a
-                href="#/practice"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setPasswordOpen(false);
-                }}
-                className="accent-gradient flex-1 rounded-full px-4 py-2 text-center text-sm font-medium text-white"
-              >
-                开始刷题
-              </a>
+              {user ? (
+                <a
+                  href="#/practice"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setPasswordOpen(false);
+                  }}
+                  className="accent-gradient flex-1 rounded-full px-4 py-2 text-center text-sm font-medium text-white"
+                >
+                  开始刷题
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openAuth('register');
+                  }}
+                  className="accent-gradient flex-1 rounded-full px-4 py-2 text-center text-sm font-medium text-white"
+                >
+                  开始刷题
+                </button>
+              )}
               </div>
             </div>
           </div>

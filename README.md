@@ -11,6 +11,7 @@
 - [x] Phase 5：GitHub Actions CI/CD、Cloudflare 全栈部署与线上验收脚本
 - [x] 题库扩展：35 题（新增指数对数比较大小 5 题）与 6 张“方法卡片”（指数对数放缩技巧，独立页面 `#/methods`）
 - [x] 管理后台：题目/方法卡片编辑与发布（草稿/发布/下架）、注册用户信息与学习情况、管理员重置用户密码、用户自助修改密码（`#/admin`）
+- [x] 访问控制：题库、方法卡片、刷题、错题本与学习统计仅限注册登录用户使用（服务端强制鉴权 + 前端统一登录引导），未登录仅可浏览落地页与登录/注册
 
 ## 目录结构
 
@@ -68,10 +69,10 @@ D1 迁移（在支持 workerd 的环境）：
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/health`、`/api/ready` | 健康检查与 D1 就绪检查 |
-| GET | `/api/knowledge-points` | 知识点列表 |
-| GET | `/api/questions` | 支持 `kpId/type/difficulty/q/page/pageSize` |
-| GET | `/api/questions/:id` | 题目详情 |
-| GET | `/api/methods` | 方法卡片列表（结构化的解题方法/放缩技巧） |
+| GET | `/api/knowledge-points` | 知识点列表（需登录） |
+| GET | `/api/questions` | 支持 `kpId/type/difficulty/q/page/pageSize`（需登录） |
+| GET | `/api/questions/:id` | 题目详情（需登录） |
+| GET | `/api/methods` | 方法卡片列表（结构化的解题方法/放缩技巧，需登录） |
 | POST | `/api/auth/register`、`/api/auth/login`、`/api/auth/logout` | 注册、登录、登出 |
 | GET | `/api/auth/me` | 当前用户 |
 | POST | `/api/auth/merge` | 游客错题与收藏合并 |
@@ -89,7 +90,7 @@ D1 迁移（在支持 workerd 的环境）：
 | PATCH | `/api/admin/users/:id/role` | 调整用户角色（user / admin） |
 | POST | `/api/admin/users/:id/reset-password` | 管理员重置用户密码（该用户全部会话失效） |
 
-所有写用户数据的接口均需登录，服务端按 `user_id` 严格隔离；`/api/admin/*` 除 `/setup` 外均需管理员角色（普通用户返回 403 `FORBIDDEN`，未登录返回 401）。认证采用 Web Crypto PBKDF2 加盐哈希、D1 sessions 与 HttpOnly Cookie，`APP_ENV=prod` 时强制 Turnstile 验证。公开题库/方法卡片接口仅返回 `status = 'published'` 的内容；草稿仅管理接口可见；下架（转草稿）保留用户已有作答/错题/收藏记录；已有作答记录的题目禁止硬删除（409）。
+除健康检查（`/api/health`、`/api/ready`）与登录/注册/登出等认证接口外，所有业务接口（知识点、题库、方法卡片、刷题、错题本、学习统计、管理后台）均需登录，未登录返回 401 `UNAUTHORIZED`；服务端按 `user_id` 严格隔离；`/api/admin/*` 除 `/setup` 外均需管理员角色（普通用户返回 403 `FORBIDDEN`，未登录返回 401）。认证采用 Web Crypto PBKDF2 加盐哈希、D1 sessions 与 HttpOnly Cookie，`APP_ENV=prod` 时强制 Turnstile 验证。题库/方法卡片接口仅返回 `status = 'published'` 的内容；草稿仅管理接口可见；下架（转草稿）保留用户已有作答/错题/收藏记录；已有作答记录的题目禁止硬删除（409）。前端对 `#/bank`、`#/methods`、`#/questions/:id`、`#/practice`、`#/library`、`#/stats` 统一包裹登录校验，未登录显示登录/注册引导，登录状态失效时自动回到引导页。
 
 ## 环境变量
 
@@ -157,7 +158,7 @@ D1（`math-quest-db`）与 KV（`math-quest-sessions`）的资源 ID 已预置�
 npm run verify:prod -- https://math-bank.<subdomain>.workers.dev
 ```
 
-检查首页与 PWA 图标、`_headers` 安全响应头（CSP / HSTS / nosniff）、`/api/health` 环境标识（`prod` 或 `staging`，可用 `EXPECT_ENV=prod` 强制）、D1 就绪与 6 个知识点、题库分页与 KaTeX 题干、同源认证 Cookie 与 `no-store`、管理接口鉴权（`/api/admin/overview` 未登录 401，`/api/admin/setup` 未登录 401）。部署脚本另有 4 项单测（`npm run test:scripts`）。
+检查首页与 PWA 图标、`_headers` 安全响应头（CSP / HSTS / nosniff）、`/api/health` 环境标识（`prod` 或 `staging`，可用 `EXPECT_ENV=prod` 强制）、D1 就绪与 6 个知识点、未登录访问题库/知识点/方法卡片返回 401、同源认证 Cookie 与 `no-store`、管理接口鉴权（`/api/admin/overview` 未登录 401，`/api/admin/setup` 未登录 401）。部署脚本另有 4 项单测（`npm run test:scripts`）。
 
 ## 已知限制
 

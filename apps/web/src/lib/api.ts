@@ -41,6 +41,14 @@ async function requestRaw<T>(path: string, init: RequestInit = {}): Promise<ApiR
   }
 
   const payload = (await response.json().catch(() => null)) as ApiResponse<T> | null;
+  // 会话过期或未登录时通知 AuthProvider 回到登录引导（登录/注册接口自身的 401 除外）
+  if (
+    response.status === 401 &&
+    !path.startsWith('/auth/') &&
+    typeof window !== 'undefined'
+  ) {
+    window.dispatchEvent(new Event('mq:unauthorized'));
+  }
   if (!response.ok || payload?.error) {
     throw new ApiError(
       payload?.error?.code ?? 'REQUEST_FAILED',

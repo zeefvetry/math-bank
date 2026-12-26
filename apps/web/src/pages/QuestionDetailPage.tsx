@@ -25,7 +25,7 @@ export function QuestionDetailPage({ id }: { id: string }) {
   const [error, setError] = useState('');
   const [showSolution, setShowSolution] = useState(false);
   const [favError, setFavError] = useState('');
-  const { isFavorite, toggleFavorite, openAuth, user } = useAuth();
+  const { isFavorite, toggleFavorite } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -190,21 +190,6 @@ export function QuestionDetailPage({ id }: { id: string }) {
                 </span>
               )}
             </div>
-
-            {!user && (
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface-soft/60 px-5 py-4">
-                <p className="text-xs leading-6 text-muted">
-                  登录后即可保存刷题记录、自动归集错题并跨设备同步收藏。
-                </p>
-                <button
-                  type="button"
-                  onClick={() => openAuth('register')}
-                  className="accent-gradient rounded-full px-4 py-2 text-xs font-semibold text-white"
-                >
-                  登录 / 注册
-                </button>
-              </div>
-            )}
           </article>
         )}
       </div>

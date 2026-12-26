@@ -60,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await hydrateFavorites(profile);
       })
       .catch(() => {
-        // 认证服务不可用时以游客态继续浏览
+        // 认证服务不可用时以未登录态展示登录引导
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -69,6 +69,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
     };
   }, [hydrateFavorites]);
+
+  // 会话过期（任意受保护接口返回 401）时立刻切回未登录态
+  useEffect(() => {
+    const onUnauthorized = () => {
+      setUser(null);
+      setFavoriteIds(new Set());
+    };
+    window.addEventListener('mq:unauthorized', onUnauthorized);
+    return () => window.removeEventListener('mq:unauthorized', onUnauthorized);
+  }, []);
 
   const openAuth = useCallback((mode: 'login' | 'register' = 'login') => {
     setAuthMode(mode);

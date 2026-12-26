@@ -84,7 +84,7 @@ export function AuthModal() {
               {mode === 'login' ? '欢迎回来' : '创建学习账号'}
             </h3>
             <p className="mt-0.5 text-xs text-muted">
-              {mode === 'login' ? '登录后同步错题本与收藏' : '注册即享跨设备学习记录'}
+              {mode === 'login' ? '登录后同步错题本与收藏' : '注册后解锁题库、方法卡片与刷题'}
             </p>
           </div>
         </div>
@@ -182,7 +182,7 @@ export function AuthModal() {
         </form>
 
         <p className="mt-4 text-center text-[11px] leading-5 text-muted">
-          游客期间收藏的题目会在登录后自动合并到你的账号 · 会话采用 HttpOnly Cookie 保护
+          题库、方法卡片与刷题功能需登录后使用 · 会话采用 HttpOnly Cookie 保护
         </p>
       </div>
     </div>

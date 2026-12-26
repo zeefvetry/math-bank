@@ -33,6 +33,15 @@ beforeEach(() => {
   env = { DB: createTestDb(), APP_ENV: 'dev', ALLOWED_ORIGINS: 'http://localhost:5173' };
 });
 
+async function registerUser(email: string): Promise<string> {
+  const res = await request('/api/auth/register', {
+    method: 'POST',
+    json: { email, password: 'Math2026abc' },
+  });
+  if (res.status !== 201) throw new Error(`register failed: ${res.status}`);
+  return sessionCookie(res);
+}
+
 describe('API infrastructure', () => {
   it('serves health and ready with security headers and request id', async () => {
     const res = await request('/api/health');
@@ -75,11 +84,24 @@ describe('API infrastructure', () => {
 });
 
 describe('questions API', () => {
+  let cookie = '';
+  beforeEach(async () => {
+    cookie = await registerUser('reader-q@example.com');
+  });
+
+  it('requires login for knowledge points, bank list and question detail', async () => {
+    for (const path of ['/api/knowledge-points', '/api/questions', '/api/questions/func-03']) {
+      const res = await request(path);
+      expect(res.status).toBe(401);
+      expect((await json(res)).error.code).toBe('UNAUTHORIZED');
+    }
+  });
+
   it('lists knowledge points and 35 seeded questions with balanced LaTeX', async () => {
-    const kps = await json(await request('/api/knowledge-points'));
+    const kps = await json(await request('/api/knowledge-points', {}, cookie));
     expect(kps.data).toHaveLength(6);
 
-    const all = await json(await request('/api/questions?pageSize=50'));
+    const all = await json(await request('/api/questions?pageSize=50', {}, cookie));
     expect(all.data).toHaveLength(35);
     expect(all.meta.total).toBe(35);
 
@@ -93,46 +115,50 @@ describe('questions API', () => {
       }
     }
 
-    const solid = await json(await request('/api/questions/solid-05'));
+    const solid = await json(await request('/api/questions/solid-05', {}, cookie));
     expect(solid.data.stemMd).toContain('$PA\\perp$');
-    const analytic = await json(await request('/api/questions/analytic-03'));
+    const analytic = await json(await request('/api/questions/analytic-03', {}, cookie));
     expect(analytic.data.stemMd).toContain('\\dfrac{x^2}{9}');
 
     // 整理自元宝分享的 5 道指对比较大小题
-    const log3 = await json(await request('/api/questions/log-03'));
+    const log3 = await json(await request('/api/questions/log-03', {}, cookie));
     expect(log3.data.answer).toBe('$a>2>b$');
     expect(log3.data.kpId).toBe('kp-func');
-    const funcAll = await json(await request('/api/questions?kpId=kp-func&pageSize=50'));
+    const funcAll = await json(
+      await request('/api/questions?kpId=kp-func&pageSize=50', {}, cookie),
+    );
     expect(funcAll.data).toHaveLength(10);
 
-    const paged = await json(await request('/api/questions?page=2&pageSize=10'));
+    const paged = await json(await request('/api/questions?page=2&pageSize=10', {}, cookie));
     expect(paged.data).toHaveLength(10);
     expect(paged.meta.page).toBe(2);
   });
 
   it('filters by kpId, type, difficulty and keyword', async () => {
-    const byKp = await json(await request('/api/questions?kpId=kp-seq'));
+    const byKp = await json(await request('/api/questions?kpId=kp-seq', {}, cookie));
     expect(byKp.data).toHaveLength(5);
     expect(byKp.data.every((q: any) => q.kpId === 'kp-seq')).toBe(true);
 
-    const byType = await json(await request('/api/questions?type=choice&difficulty=basic'));
+    const byType = await json(
+      await request('/api/questions?type=choice&difficulty=basic', {}, cookie),
+    );
     expect(byType.data.length).toBeGreaterThan(0);
     expect(
       byType.data.every((q: any) => q.type === 'choice' && q.difficulty === 'basic'),
     ).toBe(true);
 
-    const search = await json(await request('/api/questions?q=椭圆'));
+    const search = await json(await request('/api/questions?q=椭圆', {}, cookie));
     expect(search.data.some((q: any) => q.id === 'analytic-03')).toBe(true);
   });
 
   it('rejects invalid query parameters', async () => {
-    const res = await request('/api/questions?type=invalid');
+    const res = await request('/api/questions?type=invalid', {}, cookie);
     expect(res.status).toBe(400);
     expect((await json(res)).error.code).toBe('VALIDATION_ERROR');
   });
 
   it('returns a single question with parsed options and tags', async () => {
-    const res = await json(await request('/api/questions/func-03'));
+    const res = await json(await request('/api/questions/func-03', {}, cookie));
     expect(res.data.id).toBe('func-03');
     expect(res.data.optionsJson).toHaveLength(4);
     expect(res.data.tags).toContain('导数');
@@ -140,8 +166,19 @@ describe('questions API', () => {
 });
 
 describe('methods API', () => {
-  it('lists the 6 method cards with LaTeX content and valid related questions', async () => {
+  let cookie = '';
+  beforeEach(async () => {
+    cookie = await registerUser('reader-m@example.com');
+  });
+
+  it('requires login for method cards', async () => {
     const res = await request('/api/methods');
+    expect(res.status).toBe(401);
+    expect((await json(res)).error.code).toBe('UNAUTHORIZED');
+  });
+
+  it('lists the 6 method cards with LaTeX content and valid related questions', async () => {
+    const res = await request('/api/methods', {}, cookie);
     expect(res.status).toBe(200);
     const payload = await json(res);
     expect(payload.data).toHaveLength(6);
@@ -171,7 +208,7 @@ describe('methods API', () => {
         expect(formula.latex.length).toBeGreaterThan(0);
       }
       for (const qid of method.questionIds) {
-        const question = await request(`/api/questions/${qid}`);
+        const question = await request(`/api/questions/${qid}`, {}, cookie);
         expect(question.status).toBe(200);
       }
     }
@@ -502,9 +539,9 @@ describe('admin API', () => {
     expect(duplicate.status).toBe(409);
 
     // 草稿不进公开题库
-    expect((await json(await request('/api/questions?pageSize=50'))).meta.total).toBe(35);
-    expect((await request('/api/questions/admin-test-01')).status).toBe(404);
-    expect((await json(await request('/api/questions?q=复数'))).data).toHaveLength(0);
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(35);
+    expect((await request('/api/questions/admin-test-01', {}, cookie)).status).toBe(404);
+    expect((await json(await request('/api/questions?q=复数', {}, cookie))).data).toHaveLength(0);
 
     const draftList = await json(
       await request('/api/admin/questions?status=draft&q=admin-test-01', {}, cookie),
@@ -520,8 +557,8 @@ describe('admin API', () => {
       ),
     );
     expect(published.data.status).toBe('published');
-    expect((await json(await request('/api/questions?pageSize=50'))).meta.total).toBe(36);
-    const publicDetail = await json(await request('/api/questions/admin-test-01'));
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(36);
+    const publicDetail = await json(await request('/api/questions/admin-test-01', {}, cookie));
     expect(publicDetail.data.answer).toBe('B');
 
     const updated = await json(
@@ -579,8 +616,8 @@ describe('admin API', () => {
       { method: 'PATCH', json: { status: 'draft' } },
       cookie,
     );
-    expect((await json(await request('/api/questions?pageSize=50'))).meta.total).toBe(35);
-    expect((await request('/api/questions/admin-test-01')).status).toBe(404);
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(35);
+    expect((await request('/api/questions/admin-test-01', {}, cookie)).status).toBe(404);
 
     // 无作答记录的题目可删除
     await request(
@@ -651,7 +688,7 @@ describe('admin API', () => {
     expect(created.data.formulas[0].latex).toBe('\\Delta=b^2-4ac');
     expect(created.data.updatedAt).toBeTruthy();
 
-    expect((await json(await request('/api/methods'))).data).toHaveLength(6);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
     const adminList = await json(await request('/api/admin/methods', {}, cookie));
     expect(adminList.data).toHaveLength(7);
 
@@ -663,7 +700,7 @@ describe('admin API', () => {
       ),
     );
     expect(published.data.status).toBe('published');
-    expect((await json(await request('/api/methods'))).data).toHaveLength(7);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(7);
 
     const updated = await json(
       await request(
@@ -691,7 +728,7 @@ describe('admin API', () => {
     expect(updated.data.questionIds).toEqual(['log-01', 'log-02']);
 
     await request('/api/admin/methods/method-test-01', { method: 'DELETE' }, cookie);
-    expect((await json(await request('/api/methods'))).data).toHaveLength(6);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
     expect((await request('/api/admin/methods/method-test-01', {}, cookie)).status).toBe(404);
   });
 

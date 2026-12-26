@@ -101,33 +101,20 @@ await check('API 健康检查与生产环境标识', async () => {
   }
 });
 
-await check('D1 就绪、知识点与方法卡片数据', async () => {
+await check('D1 就绪（知识点数据）', async () => {
   const { payload } = await jsonApi('/api/ready');
   assert(payload?.data?.status === 'ready', 'ready 返回异常');
   assert(payload.data.knowledgePoints >= 6, `知识点数量异常：${payload.data.knowledgePoints}`);
-  const kps = await jsonApi('/api/knowledge-points');
-  assert(Array.isArray(kps.payload?.data) && kps.payload.data.length >= 6, 'knowledge-points 列表异常');
-  const methods = await jsonApi('/api/methods');
-  assert(
-    Array.isArray(methods.payload?.data) && methods.payload.data.length >= 6,
-    `方法卡片数量异常：${methods.payload?.data?.length ?? 0}`,
-  );
-  const first = methods.payload.data[0];
-  assert(
-    typeof first?.title === 'string' && Array.isArray(first.formulas) && first.formulas.length > 0,
-    '方法卡片结构异常',
-  );
 });
 
-await check('题库分页、筛选与详情（KaTeX 题干）', async () => {
-  const { payload } = await jsonApi('/api/questions?pageSize=2&kpId=kp-func');
-  assert(payload?.data?.length === 2, '分页返回题数不为 2');
-  assert(payload.meta?.total >= 5, '知识点筛选总数异常');
-  const first = payload.data[0];
-  const detail = await jsonApi(`/api/questions/${encodeURIComponent(first.id)}`);
-  assert(detail.payload?.data?.id === first.id, '题目详情 ID 不匹配');
-  const stem = detail.payload.data.stemMd ?? detail.payload.data.stem_md ?? '';
-  assert(stem.includes('$'), '题干缺少 LaTeX 公式');
+await check('题库、知识点与方法卡片需登录访问', async () => {
+  for (const path of ['/api/knowledge-points', '/api/questions?pageSize=2', '/api/questions/func-03', '/api/methods']) {
+    const response = await fetchWithRetry(path);
+    assert(response.status === 401, `${path} 未登录应返回 401，实际 ${response.status}`);
+    const payload = await response.json().catch(() => null);
+    assert(payload?.error?.code === 'UNAUTHORIZED', `${path} 错误码异常`);
+    assert(payload?.data == null, `${path} 未登录不应返回内容`);
+  }
 });
 
 await check('同源认证接口与 Cookie 会话', async () => {
