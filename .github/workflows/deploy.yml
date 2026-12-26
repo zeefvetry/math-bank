@@ -1,8 +1,7 @@
 name: Deploy to Cloudflare
 
 on:
-  push:
-    branches: [main]
+  # 使用 Cloudflare Pages Git 集成时，本工作流仅手动触发，避免与 Pages 重复部署
   workflow_dispatch:
 
 permissions:

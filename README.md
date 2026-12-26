@@ -122,9 +122,9 @@ D1 迁移（在支持 workerd 的环境）：
 1. 首次部署完成 Worker 与 D1 初始化，从构建日志复制 Worker URL。
 2. 将 URL 填入 Pages 环境变量 `API_ORIGIN` 并重新部署，Pages Function `/api/*` 同源代理生效，运行 `npm run verify:prod -- https://<project>.pages.dev` 验收。
 
-使用 Pages Git 集成时无需再启用 `deploy.yml`（避免 Pages 重复部署）；`ci.yml` 可作为 PR 质量门禁保留。
+使用 Pages Git 集成时 `deploy.yml` 已改为仅手动触发（避免 Pages 重复部署）；`ci.yml` 保留为 PR 质量门禁。
 
-## 备选：GitHub Actions 全自动部署
+## 备选：GitHub Actions 手动部署
 
 ### 1. 准备 Cloudflare 凭据
 
