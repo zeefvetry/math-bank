@@ -8,6 +8,8 @@ export interface Bindings {
   APP_ENV?: string;
   TURNSTILE_SECRET_KEY?: string;
   ALLOWED_ORIGINS?: string;
+  /** 管理员激活码：登录用户在 #/admin 输入后可将当前账号提升为管理员 */
+  ADMIN_SETUP_KEY?: string;
 }
 
 export interface AppConfig {
@@ -15,6 +17,7 @@ export interface AppConfig {
   allowedOrigins: string[];
   turnstileSecretKey?: string;
   sessionTtlSeconds: number;
+  adminSetupKey?: string;
 }
 
 export function loadConfig(env: Bindings): AppConfig {
@@ -33,5 +36,7 @@ export function loadConfig(env: Bindings): AppConfig {
       .filter(Boolean),
     turnstileSecretKey: env.TURNSTILE_SECRET_KEY || undefined,
     sessionTtlSeconds: 7 * 24 * 60 * 60,
+    // 仅本地 dev 兜底，方便本机预览；线上由部署脚本注入随机激活码
+    adminSetupKey: env.ADMIN_SETUP_KEY || (rawEnv === 'dev' ? 'mathquest-dev-admin' : undefined),
   };
 }

@@ -9,7 +9,7 @@
  * 步骤：
  *   1. 生成 apps/api/wrangler.pages.jsonc（注入 APP_ENV / ALLOWED_ORIGINS，保留 assets 配置）
  *   2. D1 远程迁移 + 幂等 seed（30 道原创题）
- *   3. 上传 Turnstile Secret（如已配置）
+ *   3. 上传 Turnstile Secret（如已配置）与管理员激活码 ADMIN_SETUP_KEY
  *   4. 部署 Worker（含静态资源），输出站点地址
  *
  * 必需环境变量（Worker 项目 Settings → Variables and Secrets，类型选 Secret）：
@@ -19,7 +19,9 @@
  *   ALLOWED_ORIGINS          额外 CORS 白名单（逗号分隔；同源部署通常留空）
  *   TURNSTILE_SECRET_KEY     Turnstile Secret Key（与 VITE_TURNSTILE_SITE_KEY 成对配置后启用 APP_ENV=prod）
  *   VITE_TURNSTILE_SITE_KEY  Turnstile Site Key（构建前端时注入）
+ *   ADMIN_SETUP_KEY          自定义管理员激活码（可选；不填则每次部署自动生成并打印在构建日志）
  */
+import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -77,6 +79,8 @@ if (turnstileSecret && !turnstileSite) {
   info('未配置完整的 Turnstile 密钥对，APP_ENV 使用 staging；补齐两项密钥后自动切换为 prod');
 }
 
+const customSetupKey = process.env.ADMIN_SETUP_KEY?.trim();
+const setupKey = customSetupKey || randomBytes(16).toString('hex');
 const raw = readFileSync(source, 'utf8').replace(/^\s*\/\/.*$/gm, '');
 const config = JSON.parse(raw);
 const dbName = config.d1_databases?.find((db) => db.binding === 'DB')?.database_name;
@@ -102,7 +106,7 @@ try {
     info(`执行 D1 远程迁移：${dbName}`);
     runWrangler(['d1', 'migrations', 'apply', dbName, '--remote', '--config', target]);
 
-    info('灌入 30 道原创题（幂等）');
+    info('灌入题库与方法卡片（35 题 + 6 张卡片，幂等）');
     runWrangler(['d1', 'execute', dbName, '--remote', '--config', target, '--file=db/seed.sql']);
 
     if (turnstileReady) {
@@ -113,6 +117,24 @@ try {
         input: turnstileSecret,
         stdio: ['pipe', 'inherit', 'inherit'],
       });
+    }
+
+    info('写入管理员激活码 ADMIN_SETUP_KEY');
+    try {
+      execFileSync(process.execPath, [wranglerCli, 'secret', 'put', 'ADMIN_SETUP_KEY', '--config', target], {
+        cwd: root,
+        env: process.env,
+        input: setupKey,
+        stdio: ['pipe', 'inherit', 'inherit'],
+      });
+      if (customSetupKey) {
+        info('已使用自定义管理员激活码（来自 ADMIN_SETUP_KEY 环境变量）');
+      } else {
+        info(`管理员激活码：${setupKey}`);
+      }
+      info('首次使用：注册/登录后打开站点 #/admin，输入上述激活码即可开通管理员（激活一次后长期有效）');
+    } catch (err) {
+      info(`警告：管理员激活码写入失败（${err.message}），管理后台暂时无法开通，可稍后重试部署`);
     }
 
     info('部署 Worker（含静态站点与 API）');

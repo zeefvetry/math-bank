@@ -12,6 +12,8 @@ export interface QuestionRow {
   solution_md: string;
   source: string;
   tags_json: string;
+  status: Question['status'];
+  updated_at: string | null;
 }
 
 function parseJson<T>(value: string | null, fallback: T): T {
@@ -36,11 +38,14 @@ export function mapQuestion(row: QuestionRow): Question {
     solutionMd: row.solution_md,
     source: row.source,
     tags: parseJson<string[]>(row.tags_json, []),
+    status: row.status,
+    updatedAt: row.updated_at ?? null,
   };
 }
 
 export const QUESTION_SELECT = `
   SELECT q.id, q.kp_id, k.name AS kp_name, q.type, q.difficulty, q.stem_md,
-         q.options_json, q.answer, q.solution_md, q.source, q.tags_json
+         q.options_json, q.answer, q.solution_md, q.source, q.tags_json,
+         q.status, q.updated_at
   FROM questions q JOIN knowledge_points k ON k.id = q.kp_id
 `;

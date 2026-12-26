@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, LogOut, Menu, X } from 'lucide-react';
+import { ArrowRight, KeyRound, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider';
 import { navigate, useHashRoute } from '../lib/router';
 import { BrandMark } from './BrandMark';
+import { ChangePasswordModal } from './ChangePasswordModal';
 import { ThemeToggle } from './ThemeToggle';
 
 const APP_LINKS = [
@@ -21,9 +22,14 @@ const LANDING_LINKS = [
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
   const { user, openAuth, logout } = useAuth();
   const route = useHashRoute();
   const isHome = route === '/';
+  const appLinks =
+    user?.role === 'admin'
+      ? [...APP_LINKS, { href: '#/admin', label: '管理' }]
+      : APP_LINKS;
 
   const goAnchor = (href: string) => {
     setMenuOpen(false);
@@ -44,6 +50,7 @@ export function Navbar() {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
@@ -61,7 +68,7 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="主导航">
-          {APP_LINKS.map((item) => (
+          {appLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -96,6 +103,15 @@ export function Navbar() {
                 </span>
                 <span className="max-w-28 truncate">{user.displayName}</span>
               </span>
+              <button
+                type="button"
+                onClick={() => setPasswordOpen(true)}
+                title="修改密码"
+                aria-label="修改密码"
+                className="rounded-lg p-2 text-muted transition-colors hover:bg-surface-soft hover:text-ink"
+              >
+                <KeyRound className="h-4 w-4" />
+              </button>
               <button
                 type="button"
                 onClick={() => void logout()}
@@ -140,7 +156,7 @@ export function Navbar() {
       {menuOpen && (
         <div className="border-t border-line bg-surface px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
-            {[...APP_LINKS, ...(isHome ? LANDING_LINKS : [])].map((item) => (
+            {[...appLinks, ...(isHome ? LANDING_LINKS : [])].map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -156,7 +172,21 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-            <div className="flex gap-2 pt-2">
+            <div className="flex flex-col gap-2 pt-2">
+              {user ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setPasswordOpen(true);
+                  }}
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium text-ink"
+                >
+                  <KeyRound className="h-4 w-4" />
+                  修改密码（{user.displayName}）
+                </button>
+              ) : null}
+              <div className="flex gap-2">
               {user ? (
                 <button
                   type="button"
@@ -166,7 +196,7 @@ export function Navbar() {
                   }}
                   className="flex-1 rounded-full border border-line px-4 py-2 text-sm font-medium text-ink"
                 >
-                  退出（{user.displayName}）
+                  退出登录
                 </button>
               ) : (
                 <button
@@ -182,15 +212,21 @@ export function Navbar() {
               )}
               <a
                 href="#/practice"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setPasswordOpen(false);
+                }}
                 className="accent-gradient flex-1 rounded-full px-4 py-2 text-center text-sm font-medium text-white"
               >
                 开始刷题
               </a>
+              </div>
             </div>
           </div>
         </div>
       )}
     </header>
+    <ChangePasswordModal open={passwordOpen} onClose={() => setPasswordOpen(false)} />
+  </>
   );
 }

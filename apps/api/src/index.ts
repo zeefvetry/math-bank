@@ -10,6 +10,7 @@ import {
   type AppEnv,
 } from './middleware';
 import { attachUser } from './features/auth/middleware';
+import { adminRoutes } from './features/admin/routes';
 import { authRoutes } from './features/auth/routes';
 import { libraryRoutes } from './features/library/routes';
 import { methodRoutes } from './features/methods/routes';
@@ -35,6 +36,7 @@ app.get('/api/ready', async (c) => {
 });
 
 app.route('/api/auth', authRoutes);
+app.route('/api/admin', adminRoutes);
 app.route('/api', questionRoutes);
 app.route('/api', methodRoutes);
 app.route('/api', practiceRoutes);

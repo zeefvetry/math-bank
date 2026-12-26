@@ -67,7 +67,7 @@ export function apiCorsMiddleware(): MiddlewareHandler<{
       return allowed.includes(origin) ? origin : '';
     },
     allowHeaders: ['Content-Type'],
-    allowMethods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+    allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
     maxAge: 600,
   });

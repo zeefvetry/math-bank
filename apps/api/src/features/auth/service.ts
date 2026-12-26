@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import type { UserProfile } from '@math-quest/shared';
+import type { UserProfile, UserRole } from '@math-quest/shared';
 import type { AppConfig } from '../../config';
 import { AppError, badRequest, conflict, unauthorized } from '../../errors';
 import { generateToken, hashPassword, sha256Hex, verifyPassword } from '../../lib/crypto';
 import { log } from '../../logger';
 
 const emailSchema = z.string().trim().email('请输入有效邮箱').max(254);
-const passwordSchema = z
+export const passwordSchema = z
   .string()
   .min(8, '密码至少 8 位')
   .max(128, '密码最多 128 位')
@@ -41,6 +41,7 @@ interface UserRow {
   display_name: string;
   password_hash: string;
   password_salt: string;
+  role: UserRole;
   created_at: string;
 }
 
@@ -48,8 +49,19 @@ interface SessionRow {
   id: string;
   email: string;
   display_name: string;
+  role: UserRole;
   created_at: string;
   expires_at: string;
+}
+
+function toProfile(row: UserRow): UserProfile {
+  return {
+    id: row.id,
+    email: row.email,
+    displayName: row.display_name,
+    role: row.role,
+    createdAt: row.created_at,
+  };
 }
 
 function parseInput<T>(schema: z.ZodType<T>, input: unknown): T {
@@ -132,7 +144,7 @@ export async function registerUser(
 
   const token = await createSession(db, config, userId);
   return {
-    user: { id: userId, email, displayName, createdAt: new Date().toISOString() },
+    user: { id: userId, email, displayName, role: 'user', createdAt: new Date().toISOString() },
     token,
   };
 }
@@ -149,7 +161,7 @@ export async function loginUser(
 
   const row = await db
     .prepare(
-      'SELECT id, email, display_name, password_hash, password_salt, created_at FROM users WHERE email = ?',
+      'SELECT id, email, display_name, password_hash, password_salt, role, created_at FROM users WHERE email = ?',
     )
     .bind(input.email.toLowerCase())
     .first<UserRow>();
@@ -159,12 +171,7 @@ export async function loginUser(
 
   const token = await createSession(db, config, row.id);
   return {
-    user: {
-      id: row.id,
-      email: row.email,
-      displayName: row.display_name,
-      createdAt: row.created_at,
-    },
+    user: toProfile(row),
     token,
   };
 }
@@ -173,7 +180,7 @@ export async function getUserByToken(db: D1Database, token: string): Promise<Use
   const tokenHash = await sha256Hex(token);
   const row = await db
     .prepare(
-      `SELECT u.id, u.email, u.display_name, u.created_at, s.expires_at
+      `SELECT u.id, u.email, u.display_name, u.role, u.created_at, s.expires_at
        FROM sessions s JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = ?`,
     )
@@ -184,6 +191,7 @@ export async function getUserByToken(db: D1Database, token: string): Promise<Use
     id: row.id,
     email: row.email,
     displayName: row.display_name,
+    role: row.role,
     createdAt: row.created_at,
   };
 }
@@ -232,4 +240,43 @@ export async function mergeAnonymousData(
     favorites += result.meta?.changes ?? 0;
   }
   return { wrongBook, favorites };
+}
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, '请输入当前密码').max(128),
+  newPassword: passwordSchema,
+});
+
+export async function changePassword(
+  db: D1Database,
+  userId: string,
+  currentToken: string,
+  rawInput: unknown,
+): Promise<void> {
+  const input = parseInput(changePasswordSchema, rawInput);
+  const row = await db
+    .prepare('SELECT id, password_hash, password_salt FROM users WHERE id = ?')
+    .bind(userId)
+    .first<{ id: string; password_hash: string; password_salt: string }>();
+  if (!row) throw unauthorized('账号不存在，请重新登录');
+  if (!(await verifyPassword(input.currentPassword, row.password_hash, row.password_salt))) {
+    throw badRequest('当前密码不正确');
+  }
+  if (await verifyPassword(input.newPassword, row.password_hash, row.password_salt)) {
+    throw badRequest('新密码不能与当前密码相同');
+  }
+  const { hash, salt } = await hashPassword(input.newPassword);
+  await db
+    .prepare(
+      "UPDATE users SET password_hash = ?, password_salt = ?, updated_at = datetime('now') WHERE id = ?",
+    )
+    .bind(hash, salt, userId)
+    .run();
+  // 保留当前会话，其余设备的会话全部失效
+  const currentHash = await sha256Hex(currentToken);
+  await db
+    .prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?')
+    .bind(userId, currentHash)
+    .run();
+  log('info', 'User changed password', undefined, { userId });
 }

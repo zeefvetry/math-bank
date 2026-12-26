@@ -22,7 +22,7 @@ export async function submitAttempt(
   const input = parsed.data;
 
   const question = await db
-    .prepare('SELECT id, type, answer, solution_md FROM questions WHERE id = ?')
+    .prepare("SELECT id, type, answer, solution_md FROM questions WHERE id = ? AND status = 'published'")
     .bind(input.questionId)
     .first<{ id: string; type: 'choice' | 'blank' | 'solution'; answer: string; solution_md: string }>();
   if (!question) throw notFound('题目不存在');

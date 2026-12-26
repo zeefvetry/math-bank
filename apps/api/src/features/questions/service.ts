@@ -45,7 +45,8 @@ export async function listQuestions(
   if (!parsed.success) throw badRequest(parsed.error.issues[0]?.message ?? '筛选参数无效');
   const { kpId, type, difficulty, q, page, pageSize } = parsed.data;
 
-  const clauses: string[] = [];
+  // 公开题库只返回已发布内容，草稿仅管理后台可见
+  const clauses: string[] = ["q.status = 'published'"];
   const params: string[] = [];
   if (kpId) {
     clauses.push('q.kp_id = ?');
@@ -64,7 +65,7 @@ export async function listQuestions(
     const pattern = `%${q}%`;
     params.push(pattern, pattern, pattern, pattern);
   }
-  const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
+  const where = `WHERE ${clauses.join(' AND ')}`;
   const countSql = `SELECT COUNT(*) AS total FROM questions q ${where}`;
   const countRow = await db.prepare(countSql).bind(...params).first<{ total: number }>();
   const total = countRow?.total ?? 0;
@@ -85,7 +86,7 @@ export async function listQuestions(
 
 export async function getQuestionById(db: D1Database, id: string): Promise<Question> {
   const row = await db
-    .prepare(`${QUESTION_SELECT} WHERE q.id = ?`)
+    .prepare(`${QUESTION_SELECT} WHERE q.id = ? AND q.status = 'published'`)
     .bind(id)
     .first<QuestionRow>();
   if (!row) throw notFound('题目不存在');

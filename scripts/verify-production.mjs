@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 线上验收脚本：检查 Pages 静态资源、安全响应头、同源 API 代理与 D1 数据。
- * 用法：node scripts/verify-production.mjs https://math-quest-web.pages.dev
+ * 线上验收脚本：检查静态资源、安全响应头、同源 API、D1 数据与管理接口鉴权。
+ * 用法：node scripts/verify-production.mjs https://<worker>.<subdomain>.workers.dev
  */
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -18,11 +18,11 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-async function fetchWithRetry(path, retries = 2) {
+async function fetchWithRetry(path, init = {}, retries = 2) {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      return await fetch(`${baseUrl}${path}`, { redirect: 'manual' });
+      return await fetch(`${baseUrl}${path}`, { redirect: 'manual', ...init });
     } catch (err) {
       lastError = err;
       if (attempt < retries) await delay(1500 * (attempt + 1));
@@ -134,6 +134,19 @@ await check('同源认证接口与 Cookie 会话', async () => {
   const { response, payload } = await jsonApi('/api/auth/me');
   assert(payload?.data?.user === null, '未登录时 user 应为空');
   assert(response.headers.get('cache-control')?.includes('no-store'), 'API 响应未禁用缓存');
+});
+
+await check('管理接口要求管理员身份', async () => {
+  const response = await fetchWithRetry('/api/admin/overview');
+  assert(response.status === 401, `未登录访问管理接口应返回 401，实际 ${response.status}`);
+  const payload = await response.json().catch(() => null);
+  assert(payload?.error?.code === 'UNAUTHORIZED', '管理接口错误码异常');
+  const setup = await fetchWithRetry('/api/admin/setup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ setupKey: 'invalid-probe' }),
+  });
+  assert(setup.status === 401, `未登录调用激活接口应返回 401，实际 ${setup.status}`);
 });
 
 const failed = checks.filter((item) => !item.ok);

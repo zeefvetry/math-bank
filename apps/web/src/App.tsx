@@ -7,6 +7,7 @@ import { TopicsBand } from './components/TopicsBand';
 import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
+import { AdminPage } from './pages/AdminPage';
 import { QuestionBankPage } from './pages/QuestionBankPage';
 import { MethodsPage } from './pages/MethodsPage';
 import { QuestionDetailPage } from './pages/QuestionDetailPage';
@@ -39,6 +40,7 @@ function Shell() {
         {route.name === 'practice' && <PracticePage />}
         {route.name === 'library' && <LibraryPage initialTab={route.tab} />}
         {route.name === 'stats' && <StatsPage />}
+        {route.name === 'admin' && <AdminPage />}
         {route.name === 'not-found' && (
           <div className="mx-auto max-w-xl px-4 py-28 text-center">
             <p className="font-serif text-5xl font-semibold text-accent">404</p>

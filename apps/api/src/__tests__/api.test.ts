@@ -353,3 +353,507 @@ describe('practice and library API', () => {
     expect(unauth.status).toBe(401);
   });
 });
+
+describe('admin API', () => {
+  async function setupAdmin(email: string) {
+    const reg = await request('/api/auth/register', {
+      method: 'POST',
+      json: { email, password: 'Math2026abc', displayName: '管理员' },
+    });
+    const cookie = sessionCookie(reg);
+    const res = await request(
+      '/api/admin/setup',
+      { method: 'POST', json: { setupKey: 'mathquest-dev-admin' } },
+      cookie,
+    );
+    expect(res.status).toBe(200);
+    return cookie;
+  }
+
+  it('guards admin routes and activates admin with setup key', async () => {
+    const anon = await request('/api/admin/overview');
+    expect(anon.status).toBe(401);
+
+    const reg = await request('/api/auth/register', {
+      method: 'POST',
+      json: { email: 'teacher@example.com', password: 'Math2026abc', displayName: '王老师' },
+    });
+    const cookie = sessionCookie(reg);
+    const me0 = await json(await request('/api/auth/me', {}, cookie));
+    expect(me0.data.user.role).toBe('user');
+
+    const denied = await request('/api/admin/overview', {}, cookie);
+    expect(denied.status).toBe(403);
+    expect((await json(denied)).error.code).toBe('FORBIDDEN');
+
+    const wrong = await request(
+      '/api/admin/setup',
+      { method: 'POST', json: { setupKey: 'wrong-key' } },
+      cookie,
+    );
+    expect(wrong.status).toBe(403);
+
+    const activated = await json(
+      await request(
+        '/api/admin/setup',
+        { method: 'POST', json: { setupKey: 'mathquest-dev-admin' } },
+        cookie,
+      ),
+    );
+    expect(activated.data.user.role).toBe('admin');
+    const me1 = await json(await request('/api/auth/me', {}, cookie));
+    expect(me1.data.user.role).toBe('admin');
+
+    const overview = await json(await request('/api/admin/overview', {}, cookie));
+    expect(overview.data.users).toBe(1);
+    expect(overview.data.admins).toBe(1);
+    expect(overview.data.questions).toEqual({ total: 35, published: 35, draft: 0 });
+    expect(overview.data.methods).toEqual({ total: 6, published: 6, draft: 0 });
+    expect(overview.data.attempts).toBe(0);
+  });
+
+  it('creates, updates, publishes and deletes questions with draft visibility', async () => {
+    const cookie = await setupAdmin('admin-q@example.com');
+
+    const badChoice = await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          kpId: 'kp-func',
+          type: 'choice',
+          difficulty: 'basic',
+          stemMd: '题干',
+          answer: 'A',
+          solutionMd: '解析',
+          optionsJson: ['只有一个选项'],
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(badChoice.status).toBe(400);
+
+    const doubleBackslash = await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: '计算 $\\frac{1}{2}$ 与 \\\\frac{1}{3} 的和',
+          answer: '5/6',
+          solutionMd: '通分得 $\\frac{5}{6}$',
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(doubleBackslash.status).toBe(400);
+
+    const created = await json(
+      await request(
+        '/api/admin/questions',
+        {
+          method: 'POST',
+          json: {
+            id: 'admin-test-01',
+            kpId: 'kp-func',
+            type: 'choice',
+            difficulty: 'intermediate',
+            stemMd: '若 $z=1+\\mathrm{i}$，则 $|z|=$（  ）',
+            optionsJson: ['$1$', '$\\sqrt{2}$', '$2$', '$\\sqrt{3}$'],
+            answer: 'B',
+            solutionMd: '$|z|=\\sqrt{1^2+1^2}=\\sqrt{2}$，选 B。',
+            source: '管理员测试',
+            tags: ['复数', '模'],
+            status: 'draft',
+          },
+        },
+        cookie,
+      ),
+    );
+    expect(created.data.id).toBe('admin-test-01');
+    expect(created.data.status).toBe('draft');
+    expect(created.data.optionsJson).toHaveLength(4);
+    expect(created.data.updatedAt).toBeTruthy();
+
+    const duplicate = await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          id: 'admin-test-01',
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: '重复 ID',
+          answer: '1',
+          solutionMd: '解析',
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(duplicate.status).toBe(409);
+
+    // 草稿不进公开题库
+    expect((await json(await request('/api/questions?pageSize=50'))).meta.total).toBe(35);
+    expect((await request('/api/questions/admin-test-01')).status).toBe(404);
+    expect((await json(await request('/api/questions?q=复数'))).data).toHaveLength(0);
+
+    const draftList = await json(
+      await request('/api/admin/questions?status=draft&q=admin-test-01', {}, cookie),
+    );
+    expect(draftList.data).toHaveLength(1);
+    expect(draftList.meta.total).toBe(1);
+
+    const published = await json(
+      await request(
+        '/api/admin/questions/admin-test-01/status',
+        { method: 'PATCH', json: { status: 'published' } },
+        cookie,
+      ),
+    );
+    expect(published.data.status).toBe('published');
+    expect((await json(await request('/api/questions?pageSize=50'))).meta.total).toBe(36);
+    const publicDetail = await json(await request('/api/questions/admin-test-01'));
+    expect(publicDetail.data.answer).toBe('B');
+
+    const updated = await json(
+      await request(
+        '/api/admin/questions/admin-test-01',
+        {
+          method: 'PUT',
+          json: {
+            kpId: 'kp-analytic',
+            type: 'choice',
+            difficulty: 'challenge',
+            stemMd: '更新后：若 $z=1+\\mathrm{i}$，则 $|z|=$（  ）',
+            optionsJson: ['$1$', '$\\sqrt{2}$', '$2$', '$\\sqrt{3}$'],
+            answer: 'B',
+            solutionMd: '由模的定义得 $|z|=\\sqrt{2}$。',
+            source: '',
+            tags: ['复数', '模', '复数'],
+            status: 'published',
+          },
+        },
+        cookie,
+      ),
+    );
+    expect(updated.data.difficulty).toBe('challenge');
+    expect(updated.data.kpId).toBe('kp-analytic');
+    expect(updated.data.source).toBe('原创');
+    expect(updated.data.tags).toEqual(['复数', '模']);
+    expect(updated.data.stemMd).toContain('更新后');
+
+    // 有作答记录的题目不允许删除
+    const student = sessionCookie(
+      await request('/api/auth/register', {
+        method: 'POST',
+        json: { email: 'student-q@example.com', password: 'Math2026abc' },
+      }),
+    );
+    const attempt = await json(
+      await request(
+        '/api/attempts',
+        { method: 'POST', json: { questionId: 'admin-test-01', learnerAnswer: 'B' } },
+        student,
+      ),
+    );
+    expect(attempt.data.isCorrect).toBe(true);
+    const blockedDelete = await request(
+      '/api/admin/questions/admin-test-01',
+      { method: 'DELETE' },
+      cookie,
+    );
+    expect(blockedDelete.status).toBe(409);
+
+    // 下架后公开端不可见
+    await request(
+      '/api/admin/questions/admin-test-01/status',
+      { method: 'PATCH', json: { status: 'draft' } },
+      cookie,
+    );
+    expect((await json(await request('/api/questions?pageSize=50'))).meta.total).toBe(35);
+    expect((await request('/api/questions/admin-test-01')).status).toBe(404);
+
+    // 无作答记录的题目可删除
+    await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          id: 'admin-test-02',
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: '临时题目 $x+1=2$',
+          answer: '1',
+          solutionMd: '移项得 $x=1$。',
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    const deleted = await request('/api/admin/questions/admin-test-02', { method: 'DELETE' }, cookie);
+    expect(deleted.status).toBe(200);
+    expect((await request('/api/admin/questions/admin-test-02', {}, cookie)).status).toBe(404);
+  });
+
+  it('manages method cards with draft and publish visibility', async () => {
+    const cookie = await setupAdmin('admin-m@example.com');
+
+    const bad = await request(
+      '/api/admin/methods',
+      {
+        method: 'POST',
+        json: {
+          title: '关联不存在的题',
+          summary: '导语',
+          questionIds: ['not-exist'],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(bad.status).toBe(400);
+
+    const created = await json(
+      await request(
+        '/api/admin/methods',
+        {
+          method: 'POST',
+          json: {
+            id: 'method-test-01',
+            title: '判别式法定符号',
+            tagline: '二次式符号看判别式',
+            summary: '利用 $\\Delta$ 判断二次式符号。',
+            steps: ['写出判别式 $\\Delta=b^2-4ac$', '判断 $\\Delta$ 的符号'],
+            formulas: [{ latex: '\\Delta=b^2-4ac', caption: '判别式' }],
+            exampleMd: '例：$x^2-2x+3$ 的 $\\Delta=-8<0$',
+            pitfallMd: '注意 $a$ 的符号',
+            questionIds: ['log-01'],
+            sortOrder: 99,
+            status: 'draft',
+          },
+        },
+        cookie,
+      ),
+    );
+    expect(created.data.id).toBe('method-test-01');
+    expect(created.data.status).toBe('draft');
+    expect(created.data.formulas[0].latex).toBe('\\Delta=b^2-4ac');
+    expect(created.data.updatedAt).toBeTruthy();
+
+    expect((await json(await request('/api/methods'))).data).toHaveLength(6);
+    const adminList = await json(await request('/api/admin/methods', {}, cookie));
+    expect(adminList.data).toHaveLength(7);
+
+    const published = await json(
+      await request(
+        '/api/admin/methods/method-test-01/status',
+        { method: 'PATCH', json: { status: 'published' } },
+        cookie,
+      ),
+    );
+    expect(published.data.status).toBe('published');
+    expect((await json(await request('/api/methods'))).data).toHaveLength(7);
+
+    const updated = await json(
+      await request(
+        '/api/admin/methods/method-test-01',
+        {
+          method: 'PUT',
+          json: {
+            title: '判别式法（修订）',
+            tagline: '二次式符号看判别式',
+            summary: '利用 $\\Delta$ 判断二次式符号。',
+            steps: ['写出判别式 $\\Delta=b^2-4ac$'],
+            formulas: [{ latex: '\\Delta=b^2-4ac', caption: '判别式' }],
+            exampleMd: '',
+            pitfallMd: '',
+            questionIds: ['log-01', 'log-02'],
+            sortOrder: 2,
+            status: 'published',
+          },
+        },
+        cookie,
+      ),
+    );
+    expect(updated.data.title).toBe('判别式法（修订）');
+    expect(updated.data.sortOrder).toBe(2);
+    expect(updated.data.questionIds).toEqual(['log-01', 'log-02']);
+
+    await request('/api/admin/methods/method-test-01', { method: 'DELETE' }, cookie);
+    expect((await json(await request('/api/methods'))).data).toHaveLength(6);
+    expect((await request('/api/admin/methods/method-test-01', {}, cookie)).status).toBe(404);
+  });
+
+  it('lists users with stats, resets passwords and manages roles', async () => {
+    const adminCookie = await setupAdmin('admin-u@example.com');
+    const studentReg = await request('/api/auth/register', {
+      method: 'POST',
+      json: { email: 'stu@example.com', password: 'Math2026abc', displayName: '小明' },
+    });
+    const studentCookie = sessionCookie(studentReg);
+    const studentId = (await json(studentReg)).data.user.id;
+
+    await request(
+      '/api/attempts',
+      { method: 'POST', json: { questionId: 'func-03', learnerAnswer: 'Z' } },
+      studentCookie,
+    );
+    await request('/api/favorites', { method: 'POST', json: { questionId: 'analytic-03' } }, studentCookie);
+
+    const users = await json(await request('/api/admin/users?q=stu', {}, adminCookie));
+    expect(users.data).toHaveLength(1);
+    const row = users.data[0];
+    expect(row.email).toBe('stu@example.com');
+    expect(row.displayName).toBe('小明');
+    expect(row.role).toBe('user');
+    expect(row.totalAttempts).toBe(1);
+    expect(row.correctAttempts).toBe(0);
+    expect(row.wrongCount).toBe(1);
+    expect(row.favoriteCount).toBe(1);
+    expect(row.lastActiveAt).toBeTruthy();
+    expect(row.password_hash).toBeUndefined();
+    expect(row.password_salt).toBeUndefined();
+
+    const filtered = await json(await request('/api/admin/users?role=admin', {}, adminCookie));
+    expect(filtered.data).toHaveLength(1);
+    expect(filtered.data[0].email).toBe('admin-u@example.com');
+
+    const weak = await request(
+      '/api/admin/users/' + studentId + '/reset-password',
+      { method: 'POST', json: { newPassword: '123' } },
+      adminCookie,
+    );
+    expect(weak.status).toBe(400);
+
+    const adminMe = await json(await request('/api/auth/me', {}, adminCookie));
+    const selfReset = await request(
+      '/api/admin/users/' + adminMe.data.user.id + '/reset-password',
+      { method: 'POST', json: { newPassword: 'NewPass2026' } },
+      adminCookie,
+    );
+    expect(selfReset.status).toBe(400);
+
+    const reset = await request(
+      '/api/admin/users/' + studentId + '/reset-password',
+      { method: 'POST', json: { newPassword: 'NewPass2026' } },
+      adminCookie,
+    );
+    expect(reset.status).toBe(200);
+    expect((await json(await request('/api/auth/me', {}, studentCookie))).data.user).toBeNull();
+
+    const oldLogin = await request('/api/auth/login', {
+      method: 'POST',
+      json: { email: 'stu@example.com', password: 'Math2026abc' },
+    });
+    expect(oldLogin.status).toBe(401);
+    const newLogin = await request('/api/auth/login', {
+      method: 'POST',
+      json: { email: 'stu@example.com', password: 'NewPass2026' },
+    });
+    expect(newLogin.status).toBe(200);
+
+    const promoted = await json(
+      await request(
+        '/api/admin/users/' + studentId + '/role',
+        { method: 'PATCH', json: { role: 'admin' } },
+        adminCookie,
+      ),
+    );
+    expect(promoted.data.role).toBe('admin');
+    expect(promoted.data.totalAttempts).toBe(1);
+
+    const selfRole = await request(
+      '/api/admin/users/' + adminMe.data.user.id + '/role',
+      { method: 'PATCH', json: { role: 'user' } },
+      adminCookie,
+    );
+    expect(selfRole.status).toBe(400);
+
+    const demoted = await json(
+      await request(
+        '/api/admin/users/' + studentId + '/role',
+        { method: 'PATCH', json: { role: 'user' } },
+        adminCookie,
+      ),
+    );
+    expect(demoted.data.role).toBe('user');
+  });
+
+  it('lets a user change their own password and keeps the current session', async () => {
+    const reg = await request('/api/auth/register', {
+      method: 'POST',
+      json: { email: 'self@example.com', password: 'Math2026abc' },
+    });
+    const cookieA = sessionCookie(reg);
+    const login = await request('/api/auth/login', {
+      method: 'POST',
+      json: { email: 'self@example.com', password: 'Math2026abc' },
+    });
+    const cookieB = sessionCookie(login);
+
+    const unauth = await request('/api/auth/password', {
+      method: 'POST',
+      json: { currentPassword: 'Math2026abc', newPassword: 'NewPass2026' },
+    });
+    expect(unauth.status).toBe(401);
+
+    const wrong = await request(
+      '/api/auth/password',
+      { method: 'POST', json: { currentPassword: 'Wrong2026abc', newPassword: 'NewPass2026' } },
+      cookieA,
+    );
+    expect(wrong.status).toBe(400);
+
+    const weak = await request(
+      '/api/auth/password',
+      { method: 'POST', json: { currentPassword: 'Math2026abc', newPassword: '123' } },
+      cookieA,
+    );
+    expect(weak.status).toBe(400);
+
+    const same = await request(
+      '/api/auth/password',
+      { method: 'POST', json: { currentPassword: 'Math2026abc', newPassword: 'Math2026abc' } },
+      cookieA,
+    );
+    expect(same.status).toBe(400);
+
+    const changed = await request(
+      '/api/auth/password',
+      { method: 'POST', json: { currentPassword: 'Math2026abc', newPassword: 'NewPass2026' } },
+      cookieA,
+    );
+    expect(changed.status).toBe(200);
+
+    expect((await json(await request('/api/auth/me', {}, cookieA))).data.user.email).toBe('self@example.com');
+    expect((await json(await request('/api/auth/me', {}, cookieB))).data.user).toBeNull();
+
+    expect(
+      (
+        await request('/api/auth/login', {
+          method: 'POST',
+          json: { email: 'self@example.com', password: 'Math2026abc' },
+        })
+      ).status,
+    ).toBe(401);
+    expect(
+      (
+        await request('/api/auth/login', {
+          method: 'POST',
+          json: { email: 'self@example.com', password: 'NewPass2026' },
+        })
+      ).status,
+    ).toBe(200);
+  });
+});

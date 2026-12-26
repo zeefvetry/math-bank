@@ -16,11 +16,11 @@ export async function listWrongBook(
     .prepare(
       `SELECT q.id, q.kp_id, k.name AS kp_name, q.type, q.difficulty, q.stem_md,
               q.options_json, q.answer, q.solution_md, q.source, q.tags_json,
-              w.added_at, w.review_count
+              q.status, q.updated_at, w.added_at, w.review_count
        FROM wrong_book w
        JOIN questions q ON q.id = w.question_id
        JOIN knowledge_points k ON k.id = q.kp_id
-       WHERE w.user_id = ? ORDER BY w.added_at DESC`,
+       WHERE w.user_id = ? AND q.status = 'published' ORDER BY w.added_at DESC`,
     )
     .bind(userId)
     .all<LibraryRow>();
@@ -39,11 +39,11 @@ export async function listFavorites(
     .prepare(
       `SELECT q.id, q.kp_id, k.name AS kp_name, q.type, q.difficulty, q.stem_md,
               q.options_json, q.answer, q.solution_md, q.source, q.tags_json,
-              f.created_at AS added_at
+              q.status, q.updated_at, f.created_at AS added_at
        FROM favorites f
        JOIN questions q ON q.id = f.question_id
        JOIN knowledge_points k ON k.id = q.kp_id
-       WHERE f.user_id = ? ORDER BY f.created_at DESC`,
+       WHERE f.user_id = ? AND q.status = 'published' ORDER BY f.created_at DESC`,
     )
     .bind(userId)
     .all<LibraryRow>();
@@ -54,7 +54,10 @@ export async function listFavorites(
 }
 
 async function assertQuestionExists(db: D1Database, questionId: string): Promise<void> {
-  const row = await db.prepare('SELECT id FROM questions WHERE id = ?').bind(questionId).first();
+  const row = await db
+    .prepare("SELECT id FROM questions WHERE id = ? AND status = 'published'")
+    .bind(questionId)
+    .first();
   if (!row) throw notFound('题目不存在');
 }
 

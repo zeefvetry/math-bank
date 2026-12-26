@@ -112,7 +112,11 @@ export async function handleLocalApi(req, res, next) {
       body,
       ...(body ? { duplex: 'half' } : {}),
     });
-    const webResponse = await app.fetch(webRequest, { DB: getDb(), APP_ENV: 'dev' });
+    const webResponse = await app.fetch(webRequest, {
+      DB: getDb(),
+      APP_ENV: 'dev',
+      ADMIN_SETUP_KEY: process.env.ADMIN_SETUP_KEY || 'mathquest-dev-admin',
+    });
     res.statusCode = webResponse.status;
     webResponse.headers.forEach((value, key) => res.setHeader(key, value));
     res.end(Buffer.from(await webResponse.arrayBuffer()));

@@ -34,6 +34,10 @@ describe('parseRoute', () => {
     expect(parseRoute('/stats')).toEqual({ name: 'stats' });
   });
 
+  it('解析管理后台路由', () => {
+    expect(parseRoute('/admin')).toEqual({ name: 'admin' });
+  });
+
   it('未知路径降级为 404', () => {
     expect(parseRoute('/unknown')).toEqual({ name: 'not-found' });
   });

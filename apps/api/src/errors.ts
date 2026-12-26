@@ -5,6 +5,7 @@ import { log } from './logger';
 export type ErrorCode =
   | 'VALIDATION_ERROR'
   | 'UNAUTHORIZED'
+  | 'FORBIDDEN'
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'RATE_LIMITED'
@@ -24,6 +25,7 @@ export class AppError extends Error {
 
 export const badRequest = (message: string) => new AppError('VALIDATION_ERROR', message, 400);
 export const unauthorized = (message = '请先登录') => new AppError('UNAUTHORIZED', message, 401);
+export const forbidden = (message = '无权限执行此操作') => new AppError('FORBIDDEN', message, 403);
 export const notFound = (message = '资源不存在') => new AppError('NOT_FOUND', message, 404);
 export const conflict = (message: string) => new AppError('CONFLICT', message, 409);
 

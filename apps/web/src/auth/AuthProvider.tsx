@@ -22,6 +22,8 @@ interface AuthContextValue {
   login: (email: string, password: string, turnstileToken?: string) => Promise<void>;
   register: (email: string, password: string, displayName?: string, turnstileToken?: string) => Promise<void>;
   logout: () => Promise<void>;
+  /** 重新拉取当前登录用户（角色变更 / 管理员激活后刷新） */
+  refreshUser: () => Promise<void>;
   isFavorite: (questionId: string) => boolean;
   toggleFavorite: (questionId: string) => Promise<void>;
 }
@@ -109,6 +111,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [afterAuth],
   );
 
+  const refreshUser = useCallback(async () => {
+    try {
+      const { user: profile } = await api.me();
+      setUser(profile);
+      await hydrateFavorites(profile);
+    } catch {
+      // 网络异常时保持现有状态
+    }
+  }, [hydrateFavorites]);
+
   const logout = useCallback(async () => {
     try {
       await api.logout();
@@ -164,6 +176,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       register,
       logout,
+      refreshUser,
       isFavorite,
       toggleFavorite,
     }),
@@ -178,6 +191,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       register,
       logout,
+      refreshUser,
       isFavorite,
       toggleFavorite,
     ],

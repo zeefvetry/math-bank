@@ -1,5 +1,7 @@
 export type QuestionType = 'choice' | 'blank' | 'solution';
 export type Difficulty = 'basic' | 'intermediate' | 'challenge';
+export type UserRole = 'user' | 'admin';
+export type ContentStatus = 'draft' | 'published';
 
 export interface KnowledgePoint {
   id: string;
@@ -22,6 +24,9 @@ export interface Question {
   solutionMd: string;
   source: string;
   tags: string[];
+  /** 内容状态：草稿仅管理员可见，发布后进入公开题库 */
+  status: ContentStatus;
+  updatedAt: string | null;
 }
 
 export interface MethodFormula {
@@ -43,6 +48,8 @@ export interface MethodCard {
   pitfallMd: string;
   questionIds: string[];
   sortOrder: number;
+  status: ContentStatus;
+  updatedAt: string | null;
 }
 
 export interface ApiResponse<T> {
@@ -55,7 +62,62 @@ export interface UserProfile {
   id: string;
   email: string;
   displayName: string;
+  role: UserRole;
   createdAt: string;
+}
+
+/** 管理后台：注册用户列表项（不含任何密码字段） */
+export interface AdminUserSummary {
+  id: string;
+  email: string;
+  displayName: string;
+  role: UserRole;
+  createdAt: string;
+  lastActiveAt: string | null;
+  totalAttempts: number;
+  correctAttempts: number;
+  wrongCount: number;
+  favoriteCount: number;
+}
+
+export interface AdminOverview {
+  users: number;
+  admins: number;
+  questions: { total: number; published: number; draft: number };
+  methods: { total: number; published: number; draft: number };
+  attempts: number;
+  wrongBook: number;
+  favorites: number;
+}
+
+/** 管理后台：新建 / 编辑题目请求体 */
+export interface QuestionInput {
+  id?: string;
+  kpId: string;
+  type: QuestionType;
+  difficulty: Difficulty;
+  stemMd: string;
+  optionsJson: string[] | null;
+  answer: string;
+  solutionMd: string;
+  source: string;
+  tags: string[];
+  status: ContentStatus;
+}
+
+/** 管理后台：新建 / 编辑方法卡片请求体 */
+export interface MethodInput {
+  id?: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  steps: string[];
+  formulas: MethodFormula[];
+  exampleMd: string;
+  pitfallMd: string;
+  questionIds: string[];
+  sortOrder: number;
+  status: ContentStatus;
 }
 
 export * from './grading';
@@ -70,4 +132,14 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   basic: '基础',
   intermediate: '进阶',
   challenge: '压轴',
+};
+
+export const CONTENT_STATUS_LABELS: Record<ContentStatus, string> = {
+  draft: '草稿',
+  published: '已发布',
+};
+
+export const USER_ROLE_LABELS: Record<UserRole, string> = {
+  user: '普通用户',
+  admin: '管理员',
 };

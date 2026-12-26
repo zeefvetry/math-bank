@@ -5,6 +5,7 @@ import { log } from '../../logger';
 import type { AppEnv } from '../../middleware';
 import { requireUser } from './middleware';
 import {
+  changePassword,
   loginUser,
   mergeAnonymousData,
   registerUser,
@@ -58,4 +59,14 @@ authRoutes.post('/merge', async (c) => {
   const body = await c.req.json().catch(() => null);
   const merged = await mergeAnonymousData(c.env.DB, user.id, body);
   return ok(c, merged);
+});
+
+authRoutes.post('/password', async (c) => {
+  const user = requireUser(c);
+  const token = readSessionCookie(c);
+  if (!token) throw new Error('Missing session cookie');
+  const body = await c.req.json().catch(() => null);
+  await changePassword(c.env.DB, user.id, token, body);
+  log('info', 'Password changed', c.get('requestId'), { userId: user.id });
+  return ok(c, { changed: true });
 });

@@ -10,18 +10,19 @@
 - [x] Phase 4：刷题模式（顺序/随机、即时判分、答题卡、进度保存）、错题本/收藏夹与学习统计
 - [x] Phase 5：GitHub Actions CI/CD、Cloudflare 全栈部署与线上验收脚本
 - [x] 题库扩展：35 题（新增指数对数比较大小 5 题）与 6 张“方法卡片”（指数对数放缩技巧，独立页面 `#/methods`）
+- [x] 管理后台：题目/方法卡片编辑与发布（草稿/发布/下架）、注册用户信息与学习情况、管理员重置用户密码、用户自助修改密码（`#/admin`）
 
 ## 目录结构
 
 ```
 apps/web          前端（React + Vite + Tailwind v4），构建产物 apps/web/dist 由 Worker 静态托管
 apps/api          Worker 入口（Hono），feature-first 分层
-  src/features/   auth / questions / methods / practice / library
+  src/features/   auth / questions / methods / practice / library / admin
   src/lib/        crypto / cookie / response / question-mapper
   test/           node:sqlite D1 测试适配层
   wrangler.jsonc  Worker 配置：assets（../web/dist）+ D1 + KV
 packages/shared   前后端共享类型与判分逻辑
-db/migrations     D1 迁移脚本
+db/migrations     D1 迁移脚本（0001–0004，含内容发布状态与用户角色）
 db/seed.sql       35 题 + 6 张方法卡片 seed（INSERT OR IGNORE，可重复执行）
 .github/workflows ci.yml（质量门禁）与 deploy.yml（手动生产部署）
 scripts           图标构建、本地 API 桥接、部署与验收脚本
@@ -74,11 +75,21 @@ D1 迁移（在支持 workerd 的环境）：
 | POST | `/api/auth/register`、`/api/auth/login`、`/api/auth/logout` | 注册、登录、登出 |
 | GET | `/api/auth/me` | 当前用户 |
 | POST | `/api/auth/merge` | 游客错题与收藏合并 |
+| POST | `/api/auth/password` | 登录用户修改自己的密码（需校验当前密码） |
 | POST | `/api/attempts` | 提交作答并判分（解答题支持 `selfGrade` 自评）、自动维护错题本 |
 | GET | `/api/stats` | 正确率、7 日趋势与知识点掌握度 |
 | GET/POST/DELETE | `/api/wrong-book`、`/api/favorites` | 错题本与收藏 |
+| POST | `/api/admin/setup` | 登录用户凭管理员激活码激活管理员身份 |
+| GET | `/api/admin/overview` | 管理概览（用户、题目/方法发布状态、作答、错题、收藏统计） |
+| GET/POST/PUT/DELETE | `/api/admin/questions`、`/api/admin/questions/:id` | 题目管理（查询 `q/status/kpId/type/difficulty/page/pageSize`，创建/编辑/删除） |
+| PATCH | `/api/admin/questions/:id/status` | 题目发布 / 下架（转草稿） |
+| GET/POST/PUT/DELETE | `/api/admin/methods`、`/api/admin/methods/:id` | 方法卡片管理（创建/编辑/删除） |
+| PATCH | `/api/admin/methods/:id/status` | 方法卡片发布 / 下架 |
+| GET | `/api/admin/users` | 注册用户列表（搜索、角色筛选、学习情况聚合，不返回密码字段） |
+| PATCH | `/api/admin/users/:id/role` | 调整用户角色（user / admin） |
+| POST | `/api/admin/users/:id/reset-password` | 管理员重置用户密码（该用户全部会话失效） |
 
-所有写用户数据的接口均需登录，服务端按 `user_id` 严格隔离；认证采用 Web Crypto PBKDF2 加盐哈希、D1 sessions 与 HttpOnly Cookie，`APP_ENV=prod` 时强制 Turnstile 验证。
+所有写用户数据的接口均需登录，服务端按 `user_id` 严格隔离；`/api/admin/*` 除 `/setup` 外均需管理员角色（普通用户返回 403 `FORBIDDEN`，未登录返回 401）。认证采用 Web Crypto PBKDF2 加盐哈希、D1 sessions 与 HttpOnly Cookie，`APP_ENV=prod` 时强制 Turnstile 验证。公开题库/方法卡片接口仅返回 `status = 'published'` 的内容；草稿仅管理接口可见；下架（转草稿）保留用户已有作答/错题/收藏记录；已有作答记录的题目禁止硬删除（409）。
 
 ## 环境变量
 
@@ -93,6 +104,7 @@ D1 迁移（在支持 workerd 的环境）：
 | `VITE_TURNSTILE_SITE_KEY` | Variable / Secret（可选） | Turnstile Site Key，构建前端时注入；与上一项成对配置后 `APP_ENV` 自动为 `prod` |
 | `APP_ENV` | 由部署脚本写入 | 两项 Turnstile 密钥齐全时为 `prod`（HSTS + 强制人机验证），否则为 `staging`（不强制，便于先上线） |
 | `ALLOWED_ORIGINS` | 可选 | 额外跨域来源白名单（逗号分隔）；同源部署通常留空 |
+| `ADMIN_SETUP_KEY` | Secret（部署脚本自动生成） | 管理员激活码：登录后访问 `#/admin` 输入即可激活管理员身份；未配置时部署脚本每次部署随机生成 16 字节十六进制并写入 Worker Secret、打印在构建日志；可用环境变量显式指定；本地 dev 默认 `mathquest-dev-admin` |
 
 D1（`math-quest-db`）与 KV（`math-quest-sessions`）的资源 ID 已预置在 `apps/api/wrangler.jsonc`，无需重复填写。
 
@@ -110,7 +122,7 @@ D1（`math-quest-db`）与 KV（`math-quest-sessions`）的资源 ID 已预置�
 
 在该 Worker 项目 → **Settings → Variables and Secrets** 添加 `CLOUDFLARE_API_TOKEN`（类型选 Secret），其余变量按上表可选配置。
 
-`npm run workers:deploy` 的步骤：生成 `apps/api/wrangler.pages.jsonc`（注入 `APP_ENV` 与 `ALLOWED_ORIGINS`，保留 `assets` 配置）→ D1 远程迁移 → 35 题与 6 张方法卡片幂等 seed →（可选）上传 Turnstile Secret → `wrangler deploy`（同时上传 `apps/web/dist` 静态资源与 Worker 代码）→ 输出站点地址 `https://math-bank.<subdomain>.workers.dev`。
+`npm run workers:deploy` 的步骤：生成 `apps/api/wrangler.pages.jsonc`（注入 `APP_ENV` 与 `ALLOWED_ORIGINS`，保留 `assets` 配置）→ D1 远程迁移（自动应用 `0001`–`0004`）→ 35 题与 6 张方法卡片幂等 seed →（可选）上传 Turnstile Secret → 生成并上传 `ADMIN_SETUP_KEY`（日志打印“管理员激活码：…”，失败仅警告不阻断）→ `wrangler deploy`（同时上传 `apps/web/dist` 静态资源与 Worker 代码）→ 输出站点地址 `https://math-bank.<subdomain>.workers.dev`。
 
 保存后点 **Retry deployment**，构建日志最后会打印 `部署完成，站点地址：https://...`。该地址前端页面与 `/api/*` 由同一个 Worker 提供；可先在本地运行 `npm run pages:deploy -- --dry-run` 校验配置生成。
 
@@ -125,13 +137,27 @@ D1（`math-quest-db`）与 KV（`math-quest-sessions`）的资源 ID 已预置�
 
 `ci.yml` 在 PR 与 main push 时执行 lint / typecheck / test / build 与 Worker `dry-run`（含静态资源打包）校验。
 
+## 管理后台
+
+入口：登录任意账号后打开 `#/admin`（管理员在导航栏也会看到「管理」入口；桌面端导航右侧的钥匙按钮与移动端菜单可随时修改密码）。
+
+1. **首次激活管理员**：用需要成为管理员的账号登录 → 打开 `#/admin` → 在「激活管理员权限」表单输入管理员激活码（本地 dev 默认 `mathquest-dev-admin`；线上在 Cloudflare Workers 构建/部署日志中搜索「管理员激活码」，或在自己显式配置的 `ADMIN_SETUP_KEY` 环境变量中查看）→ 提交后立即成为管理员。激活码比较采用常量时间比较，已为管理员时重复激活幂等返回。
+2. **标签页**：`#/admin?tab=overview|questions|methods|users|password`，可直接深链访问。
+   - **概览**：注册用户数、管理员数、题目三态（总数/已发布/草稿）、方法卡片三态、累计作答、错题本条目、收藏记录，可点击跳转到对应标签；有草稿时显示提醒横条。
+   - **题目管理**：按关键词/状态/知识点/题型/难度筛选与分页；新建、编辑（左侧表单 + 右侧 KaTeX 实时预览，选择题可动态增删选项）；发布、下架、删除。新建默认草稿，发布后才在公开题库/刷题/错题本/收藏中可见；已有作答记录的题目不可硬删除（提示改为下架）。
+   - **方法卡片**：新建、编辑（标题、排序号、导语、核心步骤、关键公式、小例子、易错提醒、关联题目 ID，右侧实时预览）、发布、下架、删除。
+   - **注册用户**：搜索邮箱/昵称/ID、按角色筛选、分页；显示角色徽章、注册时间、最近活跃、累计作答/正确率、错题数/收藏数；支持「设为管理员 / 取消管理员」与「重置密码」（新密码 8 位以上且同时含字母与数字；重置后该用户全部会话失效；禁止修改自己的角色与重置自己的密码）。
+   - **修改密码**：用户自助修改自己的密码（校验当前密码，新密码不能与旧密码相同；修改后除当前设备外的其他会话失效）。
+
+管理员接口统一返回中文字段级错误；`POST /api/admin/users/:id/reset-password` 不会返回或记录明文密码，密码哈希由 Web Crypto PBKDF2 生成。
+
 ## 线上验收
 
 ```bash
 npm run verify:prod -- https://math-bank.<subdomain>.workers.dev
 ```
 
-检查首页与 PWA 图标、`_headers` 安全响应头（CSP / HSTS / nosniff）、`/api/health` 环境标识（`prod` 或 `staging`，可用 `EXPECT_ENV=prod` 强制）、D1 就绪与 6 个知识点、题库分页与 KaTeX 题干、同源认证 Cookie 与 `no-store`。部署脚本另有 4 项单测（`npm run test:scripts`）。
+检查首页与 PWA 图标、`_headers` 安全响应头（CSP / HSTS / nosniff）、`/api/health` 环境标识（`prod` 或 `staging`，可用 `EXPECT_ENV=prod` 强制）、D1 就绪与 6 个知识点、题库分页与 KaTeX 题干、同源认证 Cookie 与 `no-store`、管理接口鉴权（`/api/admin/overview` 未登录 401，`/api/admin/setup` 未登录 401）。部署脚本另有 4 项单测（`npm run test:scripts`）。
 
 ## 已知限制
 

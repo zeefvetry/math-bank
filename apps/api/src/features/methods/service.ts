@@ -1,4 +1,4 @@
-import type { MethodCard, MethodFormula } from '@math-quest/shared';
+import type { ContentStatus, MethodCard, MethodFormula } from '@math-quest/shared';
 
 interface MethodRow {
   id: string;
@@ -11,6 +11,8 @@ interface MethodRow {
   pitfall_md: string;
   question_ids_json: string;
   sort_order: number;
+  status: ContentStatus;
+  updated_at: string | null;
 }
 
 function parseJson<T>(value: string | null, fallback: T): T {
@@ -44,15 +46,18 @@ export function mapMethod(row: MethodRow): MethodCard {
       ? questionIds.filter((q): q is string => typeof q === 'string')
       : [],
     sortOrder: row.sort_order,
+    status: row.status,
+    updatedAt: row.updated_at ?? null,
   };
 }
 
+/** 公开方法卡片：仅返回已发布内容 */
 export async function listMethods(db: D1Database): Promise<MethodCard[]> {
   const result = await db
     .prepare(
       `SELECT id, title, tagline, summary, steps_json, formulas_json,
-              example_md, pitfall_md, question_ids_json, sort_order
-       FROM methods ORDER BY sort_order, id`,
+              example_md, pitfall_md, question_ids_json, sort_order, status, updated_at
+       FROM methods WHERE status = 'published' ORDER BY sort_order, id`,
     )
     .all<MethodRow>();
   return (result.results ?? []).map(mapMethod);
