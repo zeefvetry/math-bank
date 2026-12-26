@@ -23,8 +23,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run test
       - run: npm run build
-      - name: Check Pages Function syntax
-        run: |
-          node --input-type=module -e "import { build } from 'esbuild'; await build({ entryPoints: ['functions/api/[[path]].ts'], bundle: true, platform: 'neutral', format: 'esm', write: false });"
-      - name: Dry-run Worker bundle
+      - name: Dry-run Worker bundle with static assets
         run: ./node_modules/.bin/wrangler deploy --dry-run --config apps/api/wrangler.jsonc

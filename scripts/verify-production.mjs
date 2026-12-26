@@ -5,8 +5,13 @@
  */
 import { setTimeout as delay } from 'node:timers/promises';
 
-const baseUrl = (process.argv[2] || 'https://math-quest-web.pages.dev').replace(/\/+$/, '');
-const expectedEnv = process.env.EXPECT_ENV?.trim() || 'prod';
+const rawBase = process.argv[2] || process.env.WORKER_URL || '';
+if (!rawBase) {
+  console.error('用法：node scripts/verify-production.mjs https://<worker>.<subdomain>.workers.dev');
+  process.exit(1);
+}
+const baseUrl = rawBase.replace(/\/+$/, '');
+const expectedEnv = process.env.EXPECT_ENV?.trim() || '';
 const checks = [];
 
 function assert(condition, message) {
@@ -43,7 +48,7 @@ async function jsonApi(path) {
   if (!response.ok) {
     const code = payload?.error?.code;
     if (code === 'API_PROXY_NOT_CONFIGURED') {
-      throw new Error('Pages 未配置 API_ORIGIN，请检查 set-pages-env.mjs 的执行结果');
+      throw new Error('API 代理未配置，请确认已部署单 Worker 全栈版本');
     }
     throw new Error(`HTTP ${response.status} ${payload?.error?.message ?? ''}`.trim());
   }
@@ -61,7 +66,7 @@ await check('首页 HTML 与 PWA 资源引用', async () => {
   assert(html.includes('/manifest.webmanifest'), '缺少 manifest 引用');
 });
 
-await check('安全响应头（Pages 层）', async () => {
+await check('安全响应头（静态资源层）', async () => {
   const response = await fetchWithRetry('/');
   const required = ['x-content-type-options', 'referrer-policy', 'content-security-policy', 'permissions-policy'];
   for (const header of required) {
@@ -83,7 +88,17 @@ await check('图标与 manifest 可访问', async () => {
 await check('API 健康检查与生产环境标识', async () => {
   const { payload } = await jsonApi('/api/health');
   assert(payload?.data?.status === 'ok', 'health 返回异常');
-  assert(payload.data.env === expectedEnv, `APP_ENV 应为 ${expectedEnv}，实际为 ${payload.data.env}`);
+  if (expectedEnv) {
+    assert(payload.data.env === expectedEnv, `APP_ENV 应为 ${expectedEnv}，实际为 ${payload.data.env}`);
+  } else {
+    assert(
+      payload.data.env === 'prod' || payload.data.env === 'staging',
+      `APP_ENV 应为 prod 或 staging，实际为 ${payload.data.env}`,
+    );
+  }
+  if (payload.data.env === 'staging') {
+    console.log('  NOTE  APP_ENV=staging（未配置完整 Turnstile 密钥对，属预期）');
+  }
 });
 
 await check('D1 就绪与知识点数据', async () => {
@@ -105,7 +120,7 @@ await check('题库分页、筛选与详情（KaTeX 题干）', async () => {
   assert(stem.includes('$'), '题干缺少 LaTeX 公式');
 });
 
-await check('同源代理透传认证接口与 Cookie', async () => {
+await check('同源认证接口与 Cookie 会话', async () => {
   const { response, payload } = await jsonApi('/api/auth/me');
   assert(payload?.data?.user === null, '未登录时 user 应为空');
   assert(response.headers.get('cache-control')?.includes('no-store'), 'API 响应未禁用缓存');

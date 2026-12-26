@@ -36,8 +36,13 @@ app.route('/api', questionRoutes);
 app.route('/api', practiceRoutes);
 app.route('/api', libraryRoutes);
 
-app.notFound((c) =>
-  c.json({ data: null, error: { code: 'NOT_FOUND', message: '接口不存在' } }, 404),
-);
+app.notFound((c) => {
+  const isApi = c.req.path.startsWith('/api/');
+  const isRead = c.req.method === 'GET' || c.req.method === 'HEAD';
+  if (!isApi && isRead && c.env.ASSETS) {
+    return c.env.ASSETS.fetch(c.req.raw);
+  }
+  return c.json({ data: null, error: { code: 'NOT_FOUND', message: '接口不存在' } }, 404);
+});
 
 export default app;

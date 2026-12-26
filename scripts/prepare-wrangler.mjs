@@ -14,7 +14,7 @@ const target = resolve(root, 'apps/api/wrangler.ci.jsonc');
 const databaseId = process.env.CLOUDFLARE_D1_DATABASE_ID?.trim();
 const namespaceId = process.env.CLOUDFLARE_KV_NAMESPACE_ID?.trim();
 const allowedOrigins = process.env.ALLOWED_ORIGINS?.trim() ?? '';
-const workerName = process.env.API_WORKER_NAME?.trim() || 'math-quest-api';
+const workerName = process.env.API_WORKER_NAME?.trim() || 'math-bank';
 
 // 去掉 JSONC 行注释后再解析
 const raw = readFileSync(source, 'utf8').replace(/^\s*\/\/.*$/gm, '');
@@ -38,10 +38,15 @@ if (failures.length) {
   process.exit(1);
 }
 
+const turnstileReady = Boolean(
+  process.env.TURNSTILE_SECRET_KEY?.trim() && process.env.VITE_TURNSTILE_SITE_KEY?.trim(),
+);
+const appEnv = turnstileReady ? 'prod' : 'staging';
+
 config.name = workerName;
 config.vars = {
   ...config.vars,
-  APP_ENV: 'prod',
+  APP_ENV: appEnv,
   ALLOWED_ORIGINS: allowedOrigins,
 };
 config.d1_databases = config.d1_databases.map((db) => (
@@ -52,4 +57,10 @@ config.kv_namespaces = config.kv_namespaces.map((kv) => (
 ));
 
 writeFileSync(target, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
-console.log(`[prepare-wrangler] 已生成 ${target}（worker=${workerName}, APP_ENV=prod）`);
+console.log(`[prepare-wrangler] 已生成 ${target}（worker=${workerName}, APP_ENV=${appEnv}）`);
+if (!turnstileReady) {
+  console.log('[prepare-wrangler] 未配置完整 Turnstile 密钥对，使用 staging；补齐后自动切换 prod');
+}
+if (!config.assets?.directory) {
+  console.warn('[prepare-wrangler] 警告：未配置 assets.directory，Worker 不会托管前端静态站点');
+}

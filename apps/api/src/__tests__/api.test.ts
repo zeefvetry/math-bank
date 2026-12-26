@@ -50,6 +50,27 @@ describe('API infrastructure', () => {
     expect(res.status).toBe(404);
     expect((await json(res)).error.code).toBe('NOT_FOUND');
   });
+
+  it('serves static assets for non-API GET while keeping unknown /api as JSON 404', async () => {
+    const assets = {
+      fetch: async (input: RequestInfo | URL) => {
+        const url = input instanceof Request ? input.url : String(input);
+        return new Response(`asset:${new URL(url).pathname}`, { status: 200 });
+      },
+    };
+    env = { ...env, ASSETS: assets as unknown as Bindings['ASSETS'] };
+
+    const home = await request('/');
+    expect(home.status).toBe(200);
+    expect(await home.text()).toBe('asset:/');
+
+    const deep = await request('/some/spa/path');
+    expect(await deep.text()).toBe('asset:/some/spa/path');
+
+    const api404 = await request('/api/does-not-exist');
+    expect(api404.status).toBe(404);
+    expect((await json(api404)).error.code).toBe('NOT_FOUND');
+  });
 });
 
 describe('questions API', () => {

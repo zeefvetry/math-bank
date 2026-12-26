@@ -60,16 +60,12 @@ const [d1, kv] = await Promise.all([
   ensureKv('math-quest-sessions'),
 ]);
 
-console.log('\nCloudflare 资源已就绪，请将以下值填入 GitHub 仓库 Settings → Secrets and variables → Actions：\n');
-console.log('Secrets:');
-console.log(`  CLOUDFLARE_D1_DATABASE_ID   = ${d1.id}   # ${d1.created ? '新建' : '已存在'}`);
-console.log(`  CLOUDFLARE_KV_NAMESPACE_ID  = ${kv.id}   # ${kv.created ? '新建' : '已存在'}`);
-console.log('  CLOUDFLARE_API_TOKEN        = (创建 Token 时勾选 Account:D1:Edit、Account:Workers:Edit、Account:Storage:Edit、Account:Cloudflare Pages:Edit)');
-console.log('  CLOUDFLARE_ACCOUNT_ID       = <你的 Account ID>');
-console.log('  TURNSTILE_SECRET_KEY        = <Turnstile Site 的 Secret Key>');
-console.log('\nVariables:');
-console.log('  VITE_TURNSTILE_SITE_KEY     = <Turnstile Widget 的 Site Key，生产构建注入前端>');
-console.log('  ALLOWED_ORIGINS             = https://math-quest-web.pages.dev');
-console.log('  PAGES_PROJECT_NAME          = math-quest-web');
-console.log('  API_WORKER_NAME             = math-quest-api');
+console.log('\nCloudflare 资源已就绪（D1 与 KV）：\n');
+console.log(`  D1  math-quest-db       database_id = ${d1.id}   # ${d1.created ? '新建' : '已存在'}`);
+console.log(`  KV  math-quest-sessions id          = ${kv.id}   # ${kv.created ? '新建' : '已存在'}`);
+console.log('\n两组 ID 已预置在 apps/api/wrangler.jsonc，通常无需再改。');
+console.log('\n在 Cloudflare 的 Worker 项目 Math-bank → Settings → Variables and Secrets 中添加：');
+console.log('  CLOUDFLARE_API_TOKEN      (Secret，需 Account:D1:Edit、Workers Scripts:Edit、Workers KV Storage:Edit 权限)');
+console.log('  TURNSTILE_SECRET_KEY      (Secret，可选；与 VITE_TURNSTILE_SITE_KEY 成对配置)');
+console.log('  VITE_TURNSTILE_SITE_KEY   (Variable，可选；Turnstile Widget 的 Site Key)');
 console.log('');

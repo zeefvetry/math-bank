@@ -1,26 +1,26 @@
 #!/usr/bin/env node
 /**
- * Cloudflare Pages Git 集成的 Deploy command。
+ * Cloudflare Workers Builds（Git 集成）的 Deploy command。
  *
- * 作用：在 Pages 构建容器中完成后端全栈部署
- *   1. 生成 apps/api/wrangler.pages.jsonc（注入生产 APP_ENV / ALLOWED_ORIGINS）
+ * 单 Worker 全栈部署：同一个 Worker 同时托管
+ *   - 静态站点：apps/web/dist（Workers Static Assets，run_worker_first 仅拦截 /api/*）
+ *   - 后端 API：/api/*（Hono + D1 + KV）
+ *
+ * 步骤：
+ *   1. 生成 apps/api/wrangler.pages.jsonc（注入 APP_ENV / ALLOWED_ORIGINS，保留 assets 配置）
  *   2. D1 远程迁移 + 幂等 seed（30 道原创题）
  *   3. 上传 Turnstile Secret（如已配置）
- *   4. 部署 Workers API，并输出 Worker URL 供 Pages 环境变量 API_ORIGIN 使用
+ *   4. 部署 Worker（含静态资源），输出站点地址
  *
- * 必需环境变量（Pages Project Settings → Environment variables）：
- *   CLOUDFLARE_API_TOKEN  加密变量，需 D1 / Workers Scripts / Workers KV / Pages 权限
+ * 必需环境变量（Worker 项目 Settings → Variables and Secrets，类型选 Secret）：
+ *   CLOUDFLARE_API_TOKEN   需 D1:Edit、Workers Scripts:Edit、Workers KV Storage:Edit 权限
  *
  * 可选环境变量：
- *   CLOUDFLARE_ACCOUNT_ID     填写后可配合 SYNC_PAGES_ENV=1 自动同步 API_ORIGIN
- *   CF_PAGES_URL              Pages 自动注入，用于推导项目名与 CORS 白名单
- *   PAGES_PROJECT_NAME        覆盖推导出的 Pages 项目名
- *   ALLOWED_ORIGINS           额外追加的 CORS 白名单（逗号分隔）
- *   TURNSTILE_SECRET_KEY      Turnstile Secret Key（与 VITE_TURNSTILE_SITE_KEY 成对配置）
- *   VITE_TURNSTILE_SITE_KEY   Turnstile Site Key（前端构建时注入）
- *   SYNC_PAGES_ENV            设为 1 时调用 set-pages-env.mjs 同步 API_ORIGIN
+ *   ALLOWED_ORIGINS          额外 CORS 白名单（逗号分隔；同源部署通常留空）
+ *   TURNSTILE_SECRET_KEY     Turnstile Secret Key（与 VITE_TURNSTILE_SITE_KEY 成对配置后启用 APP_ENV=prod）
+ *   VITE_TURNSTILE_SITE_KEY  Turnstile Site Key（构建前端时注入）
  */
-import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -30,13 +30,14 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(root, 'apps/api/wrangler.jsonc');
 const target = resolve(root, 'apps/api/wrangler.pages.jsonc');
 const wranglerCli = resolve(root, 'node_modules/wrangler/bin/wrangler.js');
+const webDist = resolve(root, 'apps/web/dist');
 
 function info(message) {
-  console.log(`[pages:deploy] ${message}`);
+  console.log(`[deploy] ${message}`);
 }
 
 function fail(message) {
-  console.error(`[pages:deploy] 错误：${message}`);
+  console.error(`[deploy] 错误：${message}`);
   process.exit(1);
 }
 
@@ -60,28 +61,10 @@ function runWrangler(args, options = {}) {
 const dryRun = process.argv.includes('--dry-run');
 const token = process.env.CLOUDFLARE_API_TOKEN?.trim();
 if (!dryRun && !token) {
-  fail('缺少 CLOUDFLARE_API_TOKEN，请在 Pages 项目环境变量中添加该加密变量');
+  fail('缺少 CLOUDFLARE_API_TOKEN，请在 Worker 项目的 Variables and Secrets 中添加该加密变量');
 }
-
-// 从 CF_PAGES_URL 推导 Pages 项目名与线上来源，例如 https://math-quest-web.pages.dev
-const pagesUrl = process.env.CF_PAGES_URL?.trim() || '';
-let projectName = process.env.PAGES_PROJECT_NAME?.trim() || '';
-let pagesHostname = '';
-try {
-  const parsed = new URL(pagesUrl);
-  pagesHostname = parsed.hostname;
-  if (!projectName && parsed.hostname.endsWith('.pages.dev')) {
-    const parts = parsed.hostname.split('.');
-    projectName = parts.length >= 3 ? parts[parts.length - 3] : parts[0];
-  }
-} catch {
-  // CF_PAGES_URL 可能未设置，使用默认项目名
-}
-projectName = projectName || 'math-quest-web';
-const pagesOrigins = new Set([`https://${projectName}.pages.dev`]);
-if (pagesHostname) pagesOrigins.add(`https://${pagesHostname}`);
-for (const origin of (process.env.ALLOWED_ORIGINS ?? '').split(',')) {
-  if (origin.trim()) pagesOrigins.add(origin.trim());
+if (!dryRun && !existsSync(resolve(webDist, 'index.html'))) {
+  fail('未找到 apps/web/dist/index.html，请确认 Build command 为 npm run build');
 }
 
 const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim();
@@ -102,10 +85,14 @@ if (!dbName) fail('apps/api/wrangler.jsonc 缺少 DB 绑定');
 config.vars = {
   ...config.vars,
   APP_ENV: appEnv,
-  ALLOWED_ORIGINS: [...pagesOrigins].join(','),
+  ALLOWED_ORIGINS: (process.env.ALLOWED_ORIGINS ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .join(','),
 };
 writeFileSync(target, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
-info(`已生成生产配置：worker=${config.name}, APP_ENV=${appEnv}, ALLOWED_ORIGINS=${config.vars.ALLOWED_ORIGINS}`);
+info(`已生成生产配置：worker=${config.name}, APP_ENV=${appEnv}, assets=${config.assets?.directory ?? '(未配置)'}`);
 
 try {
   if (dryRun) {
@@ -128,7 +115,7 @@ try {
       });
     }
 
-    info('部署 Workers API');
+    info('部署 Worker（含静态站点与 API）');
     const { stdout, stderr } = runWrangler(['deploy', '--config', target], { capture: true });
     process.stdout.write(stdout);
     if (stderr) process.stderr.write(stderr);
@@ -138,20 +125,9 @@ try {
       fail('无法从 Wrangler 部署输出解析 Worker URL');
     }
 
-    info(`Worker 已部署：${workerUrl}`);
-    info(`请在 Pages 环境变量中设置 API_ORIGIN=${workerUrl}（生产与预览环境均需设置）`);
-    info('设置 API_ORIGIN 后重新部署一次 Pages，/api/* 同源代理即可生效');
-
-    if (process.env.SYNC_PAGES_ENV === '1') {
-      const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
-      if (!accountId) fail('SYNC_PAGES_ENV=1 需要 CLOUDFLARE_ACCOUNT_ID');
-      info(`同步 Pages 项目 ${projectName} 的 API_ORIGIN`);
-      execFileSync(process.execPath, [resolve(root, 'scripts/set-pages-env.mjs')], {
-        cwd: root,
-        env: { ...process.env, PAGES_PROJECT_NAME: projectName, API_ORIGIN: workerUrl },
-        stdio: 'inherit',
-      });
-    }
+    info(`部署完成，站点地址：${workerUrl}`);
+    info(`该地址同时提供前端页面与 /api/* 接口；健康检查：${workerUrl}/api/health`);
+    info(`可用验收脚本检查：npx node scripts/verify-production.mjs ${workerUrl}（本地：npm run verify:prod -- ${workerUrl}）`);
   }
 } catch (err) {
   const detail = err.stderr ? `\n${err.stderr}` : '';
