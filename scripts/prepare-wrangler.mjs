@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+/**
+ * 从 GitHub Actions Secrets 注入 Cloudflare 生产资源 ID，生成 CI 专用 wrangler 配置。
+ * 生成文件 wrangler.ci.jsonc 已被 .gitignore 忽略，不会入库。
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const source = resolve(root, 'apps/api/wrangler.jsonc');
+const target = resolve(root, 'apps/api/wrangler.ci.jsonc');
+
+const databaseId = process.env.CLOUDFLARE_D1_DATABASE_ID?.trim();
+const namespaceId = process.env.CLOUDFLARE_KV_NAMESPACE_ID?.trim();
+const allowedOrigins = process.env.ALLOWED_ORIGINS?.trim() ?? '';
+const workerName = process.env.API_WORKER_NAME?.trim() || 'math-quest-api';
+
+const failures = [];
+if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId ?? '')) {
+  failures.push('CLOUDFLARE_D1_DATABASE_ID 必须是有效的 D1 UUID');
+}
+if (!/^[0-9a-f]{32}$/i.test(namespaceId ?? '')) {
+  failures.push('CLOUDFLARE_KV_NAMESPACE_ID 必须是 32 位十六进制 KV Namespace ID');
+}
+if (failures.length) {
+  console.error('[prepare-wrangler] 配置校验失败：');
+  for (const item of failures) console.error(`  - ${item}`);
+  console.error('请先运行 node scripts/init-cloudflare.mjs 或在 Cloudflare Dashboard 中查询 ID。');
+  process.exit(1);
+}
+
+// 去掉 JSONC 行注释后再解析
+const raw = readFileSync(source, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+const config = JSON.parse(raw);
+
+config.name = workerName;
+config.vars = {
+  ...config.vars,
+  APP_ENV: 'prod',
+  ALLOWED_ORIGINS: allowedOrigins,
+};
+config.d1_databases = config.d1_databases.map((db) => (
+  db.binding === 'DB' ? { ...db, database_id: databaseId } : db
+));
+config.kv_namespaces = config.kv_namespaces.map((kv) => (
+  kv.binding === 'SESSIONS' ? { ...kv, id: namespaceId } : kv
+));
+
+writeFileSync(target, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
+console.log(`[prepare-wrangler] 已生成 ${target}（worker=${workerName}, APP_ENV=prod）`);

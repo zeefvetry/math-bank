@@ -1,0 +1,2 @@
+# SPA fallback（Pages Functions 的 /api/* 优先于此规则）
+/* /index.html 200

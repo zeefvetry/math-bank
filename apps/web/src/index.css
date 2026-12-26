@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+
+:root {
+  --paper: #fafaf7;
+  --surface: #ffffff;
+  --surface-soft: #f3f6fc;
+  --ink: #1e293b;
+  --ink-muted: #5b6b82;
+  --line: #e2e8f3;
+  --accent: #3b5bdb;
+  --accent-2: #06b6d4;
+  --vermilion: #e05a47;
+  --grid: rgba(59, 91, 219, 0.075);
+  --glow: rgba(59, 91, 219, 0.12);
+  --shadow: 0 18px 48px -24px rgba(30, 41, 59, 0.22);
+  --shadow-sm: 0 6px 20px -12px rgba(30, 41, 59, 0.18);
+}
+
+:root[data-theme='dark'] {
+  --paper: #0f172a;
+  --surface: #16213a;
+  --surface-soft: #1c2a48;
+  --ink: #e8eef8;
+  --ink-muted: #9aa9c2;
+  --line: #2a3a5c;
+  --accent: #7dd3fc;
+  --accent-2: #818cf8;
+  --vermilion: #f87171;
+  --grid: rgba(125, 211, 252, 0.075);
+  --glow: rgba(125, 211, 252, 0.14);
+  --shadow: 0 22px 60px -24px rgba(0, 0, 0, 0.62);
+  --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-vermilion: var(--vermilion);
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.accent-gradient {
+  background-image: linear-gradient(115deg, var(--accent), var(--accent-2));
+}
+
+.accent-text {
+  background-image: linear-gradient(115deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+.katex-display {
+  margin: 0.5em 0;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

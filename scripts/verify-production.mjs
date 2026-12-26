@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+/**
+ * 线上验收脚本：检查 Pages 静态资源、安全响应头、同源 API 代理与 D1 数据。
+ * 用法：node scripts/verify-production.mjs https://math-quest-web.pages.dev
+ */
+import { setTimeout as delay } from 'node:timers/promises';
+
+const baseUrl = (process.argv[2] || 'https://math-quest-web.pages.dev').replace(/\/+$/, '');
+const expectedEnv = process.env.EXPECT_ENV?.trim() || 'prod';
+const checks = [];
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function fetchWithRetry(path, retries = 2) {
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      return await fetch(`${baseUrl}${path}`, { redirect: 'manual' });
+    } catch (err) {
+      lastError = err;
+      if (attempt < retries) await delay(1500 * (attempt + 1));
+    }
+  }
+  throw lastError;
+}
+
+async function check(name, fn) {
+  try {
+    await fn();
+    checks.push({ name, ok: true });
+    console.log(`  PASS  ${name}`);
+  } catch (err) {
+    checks.push({ name, ok: false, message: err.message });
+    console.log(`  FAIL  ${name} — ${err.message}`);
+  }
+}
+
+async function jsonApi(path) {
+  const response = await fetchWithRetry(path);
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    const code = payload?.error?.code;
+    if (code === 'API_PROXY_NOT_CONFIGURED') {
+      throw new Error('Pages 未配置 API_ORIGIN，请检查 set-pages-env.mjs 的执行结果');
+    }
+    throw new Error(`HTTP ${response.status} ${payload?.error?.message ?? ''}`.trim());
+  }
+  return { response, payload };
+}
+
+console.log(`\nMathQuest 线上验收：${baseUrl}\n`);
+
+await check('首页 HTML 与 PWA 资源引用', async () => {
+  const response = await fetchWithRetry('/');
+  assert(response.status === 200, `HTTP ${response.status}`);
+  const html = await response.text();
+  assert(html.includes('MathQuest'), '缺少站点标题');
+  assert(html.includes('/icon.svg'), '缺少图标引用');
+  assert(html.includes('/manifest.webmanifest'), '缺少 manifest 引用');
+});
+
+await check('安全响应头（Pages 层）', async () => {
+  const response = await fetchWithRetry('/');
+  const required = ['x-content-type-options', 'referrer-policy', 'content-security-policy', 'permissions-policy'];
+  for (const header of required) {
+    assert(response.headers.get(header), `缺少 ${header}`);
+  }
+  assert(response.headers.get('x-content-type-options') === 'nosniff', 'X-Content-Type-Options 不为 nosniff');
+  if (baseUrl.startsWith('https://')) {
+    assert(response.headers.get('strict-transport-security'), '缺少 HSTS');
+  }
+});
+
+await check('图标与 manifest 可访问', async () => {
+  for (const path of ['/icon.svg', '/icon-192.png', '/icon-512.png', '/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest', '/robots.txt']) {
+    const response = await fetchWithRetry(path);
+    assert(response.status === 200, `${path} 返回 HTTP ${response.status}`);
+  }
+});
+
+await check('API 健康检查与生产环境标识', async () => {
+  const { payload } = await jsonApi('/api/health');
+  assert(payload?.data?.status === 'ok', 'health 返回异常');
+  assert(payload.data.env === expectedEnv, `APP_ENV 应为 ${expectedEnv}，实际为 ${payload.data.env}`);
+});
+
+await check('D1 就绪与知识点数据', async () => {
+  const { payload } = await jsonApi('/api/ready');
+  assert(payload?.data?.status === 'ready', 'ready 返回异常');
+  assert(payload.data.knowledgePoints >= 6, `知识点数量异常：${payload.data.knowledgePoints}`);
+  const kps = await jsonApi('/api/knowledge-points');
+  assert(Array.isArray(kps.payload?.data) && kps.payload.data.length >= 6, 'knowledge-points 列表异常');
+});
+
+await check('题库分页、筛选与详情（KaTeX 题干）', async () => {
+  const { payload } = await jsonApi('/api/questions?pageSize=2&kpId=kp-func');
+  assert(payload?.data?.length === 2, '分页返回题数不为 2');
+  assert(payload.meta?.total >= 5, '知识点筛选总数异常');
+  const first = payload.data[0];
+  const detail = await jsonApi(`/api/questions/${encodeURIComponent(first.id)}`);
+  assert(detail.payload?.data?.id === first.id, '题目详情 ID 不匹配');
+  const stem = detail.payload.data.stemMd ?? detail.payload.data.stem_md ?? '';
+  assert(stem.includes('$'), '题干缺少 LaTeX 公式');
+});
+
+await check('同源代理透传认证接口与 Cookie', async () => {
+  const { response, payload } = await jsonApi('/api/auth/me');
+  assert(payload?.data?.user === null, '未登录时 user 应为空');
+  assert(response.headers.get('cache-control')?.includes('no-store'), 'API 响应未禁用缓存');
+});
+
+const failed = checks.filter((item) => !item.ok);
+console.log(`\n结果：${checks.length - failed.length}/${checks.length} 通过`);
+if (failed.length) {
+  console.error('验收失败，请按上述 FAIL 项逐项排查。');
+  process.exit(1);
+}
+console.log('线上验收全部通过。\n');

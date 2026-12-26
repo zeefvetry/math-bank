@@ -1,0 +1,29 @@
+{
+  "name": "math-quest",
+  "private": true,
+  "version": "0.1.0",
+  "description": "高中数学题库应用 · Cloudflare Pages + Workers",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @math-quest/web",
+    "build": "npm run typecheck && npm run build -w @math-quest/web",
+    "typecheck": "npm run typecheck -w @math-quest/web && npm run typecheck -w @math-quest/api",
+    "lint": "npm run lint -w @math-quest/web",
+    "test": "npm run test -w @math-quest/web && npm run test -w @math-quest/api && npm run test:functions",
+    "test:functions": "node scripts/verify-proxy.mjs",
+    "verify:prod": "node scripts/verify-production.mjs",
+    "preview": "npm run preview -w @math-quest/web -- --host 127.0.0.1 --port 4173",
+    "icons": "node scripts/build-icons.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.25.12",
+    "sharp": "^0.35.6"
+  }
+}
