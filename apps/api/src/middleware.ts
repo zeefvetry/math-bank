@@ -48,6 +48,14 @@ export function securityHeadersMiddleware(): MiddlewareHandler {
   };
 }
 
+/** 接口响应统一禁止缓存（含会话状态与用户私有数据），避免浏览器/代理复用 */
+export function noStoreMiddleware(): MiddlewareHandler {
+  return async (c, next) => {
+    c.header('Cache-Control', 'no-store');
+    await next();
+  };
+}
+
 export function apiCorsMiddleware(): MiddlewareHandler<{
   Bindings: Bindings;
   Variables: AppVariables;

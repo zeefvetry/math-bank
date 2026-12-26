@@ -3,6 +3,7 @@ import { handleError } from './errors';
 import { ok } from './lib/response';
 import {
   apiCorsMiddleware,
+  noStoreMiddleware,
   rateLimitMiddleware,
   requestIdMiddleware,
   securityHeadersMiddleware,
@@ -19,6 +20,7 @@ const app = new Hono<AppEnv>();
 app.onError((err, c) => handleError(err, c));
 app.use('*', requestIdMiddleware());
 app.use('*', securityHeadersMiddleware());
+app.use('/api/*', noStoreMiddleware());
 app.use('/api/*', apiCorsMiddleware());
 app.use('/api/*', rateLimitMiddleware());
 app.use('/api/*', attachUser());

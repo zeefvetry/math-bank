@@ -39,6 +39,7 @@ describe('API infrastructure', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('X-Request-Id')).toBeTruthy();
     expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
     expect((await json(res)).data.status).toBe('ok');
 
     const ready = await json(await request('/api/ready'));
@@ -132,8 +133,9 @@ describe('auth API', () => {
     const cookie = sessionCookie(register);
     expect((await json(register)).data.user.email).toBe('student@example.com');
 
-    const me = await json(await request('/api/auth/me', {}, cookie));
-    expect(me.data.user.displayName).toBe('小李');
+    const meRes = await request('/api/auth/me', {}, cookie);
+    expect((await json(meRes)).data.user.displayName).toBe('小李');
+    expect(meRes.headers.get('Cache-Control')).toBe('no-store');
 
     const duplicate = await request('/api/auth/register', {
       method: 'POST',
