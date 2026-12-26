@@ -7,12 +7,13 @@ import type {
   UserProfile,
   UserRole,
 } from '@math-quest/shared';
-import type { AppConfig } from '../../config';
+import type { AppConfig, Bindings } from '../../config';
 import { badRequest, conflict, forbidden, notFound } from '../../errors';
 import { hashPassword } from '../../lib/crypto';
 import { mapQuestion, QUESTION_SELECT, type QuestionRow } from '../../lib/question-mapper';
 import { log } from '../../logger';
 import { passwordSchema } from '../auth/service';
+import { deleteMediaObjects, extractMediaKeys } from '../media/service';
 import { mapMethod } from '../methods/service';
 
 // 拒绝被双重转义的 LaTeX 命令（如 \\frac、\\sqrt、\\perp）；
@@ -153,6 +154,133 @@ function parseInput<S extends z.ZodTypeAny>(schema: S, input: unknown): z.output
     throw badRequest(result.error.issues[0]?.message ?? '参数无效');
   }
   return result.data;
+}
+
+// ---------- R2 配图自动清理 ----------
+
+interface QuestionMediaRow {
+  stem_md: string;
+  options_json: string | null;
+  answer: string;
+  solution_md: string;
+  source: string;
+}
+
+interface MethodMediaRow {
+  title: string;
+  tagline: string;
+  summary: string;
+  steps_json: string;
+  formulas_json: string;
+  example_md: string;
+  pitfall_md: string;
+}
+
+const QUESTION_MEDIA_COLUMNS = 'stem_md, options_json, answer, solution_md, source';
+const METHOD_MEDIA_COLUMNS =
+  'title, tagline, summary, steps_json, formulas_json, example_md, pitfall_md';
+
+function questionRowMediaKeys(row: QuestionMediaRow): string[] {
+  return [
+    ...extractMediaKeys(row.stem_md),
+    ...extractMediaKeys(row.options_json),
+    ...extractMediaKeys(row.answer),
+    ...extractMediaKeys(row.solution_md),
+    ...extractMediaKeys(row.source),
+  ];
+}
+
+function questionDataMediaKeys(data: ReturnType<typeof normalizeQuestionInput>): string[] {
+  return [
+    ...extractMediaKeys(data.stemMd),
+    ...extractMediaKeys(data.optionsJson),
+    ...extractMediaKeys(data.answer),
+    ...extractMediaKeys(data.solutionMd),
+    ...extractMediaKeys(data.source),
+  ];
+}
+
+function methodRowMediaKeys(row: MethodMediaRow): string[] {
+  return [
+    ...extractMediaKeys(row.title),
+    ...extractMediaKeys(row.tagline),
+    ...extractMediaKeys(row.summary),
+    ...extractMediaKeys(row.steps_json),
+    ...extractMediaKeys(row.formulas_json),
+    ...extractMediaKeys(row.example_md),
+    ...extractMediaKeys(row.pitfall_md),
+  ];
+}
+
+function methodDataMediaKeys(data: ReturnType<typeof normalizeMethodInput>): string[] {
+  return [
+    ...extractMediaKeys(data.title),
+    ...extractMediaKeys(data.tagline),
+    ...extractMediaKeys(data.summary),
+    ...extractMediaKeys(data.stepsJson),
+    ...extractMediaKeys(data.formulasJson),
+    ...extractMediaKeys(data.exampleMd),
+    ...extractMediaKeys(data.pitfallMd),
+  ];
+}
+
+/** 图片 key 是否仍被任意题目或方法卡片内容引用（多题共用图片时避免误删） */
+async function isMediaKeyReferenced(db: D1Database, key: string): Promise<boolean> {
+  const pattern = `%${key}%`;
+  const row = await db
+    .prepare(
+      `SELECT 1 AS found FROM questions
+        WHERE stem_md LIKE ? OR options_json LIKE ? OR answer LIKE ? OR solution_md LIKE ? OR source LIKE ?
+       UNION ALL
+       SELECT 1 AS found FROM methods
+        WHERE title LIKE ? OR tagline LIKE ? OR summary LIKE ? OR steps_json LIKE ? OR formulas_json LIKE ?
+           OR example_md LIKE ? OR pitfall_md LIKE ?
+       LIMIT 1`,
+    )
+    .bind(
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+      pattern,
+    )
+    .first<{ found: number }>();
+  return Boolean(row);
+}
+
+/**
+ * 内容更新/删除后调用：候选图片经数据库确认已无任何引用后才从 R2 删除。
+ * 必须在数据库写入之后调用，确保查询看到的是最新内容。
+ */
+async function cleanupUnreferencedMedia(
+  db: D1Database,
+  media: R2Bucket | undefined,
+  keys: string[],
+  context: { action: 'update' | 'delete'; entity: 'question' | 'method'; id: string },
+): Promise<number> {
+  const candidates = [...new Set(keys)];
+  if (candidates.length === 0) return 0;
+  const unreferenced: string[] = [];
+  for (const key of candidates) {
+    if (!(await isMediaKeyReferenced(db, key))) unreferenced.push(key);
+  }
+  if (unreferenced.length === 0) return 0;
+  const deleted = await deleteMediaObjects(media, unreferenced);
+  if (deleted.length > 0) {
+    log('info', 'Cleaned up unreferenced media after content change', undefined, {
+      ...context,
+      candidates: candidates.length,
+      deleted: deleted.length,
+    });
+  }
+  return deleted.length;
 }
 
 export async function getAdminOverview(db: D1Database): Promise<AdminOverview> {
@@ -315,12 +443,16 @@ export async function createAdminQuestion(db: D1Database, rawInput: unknown): Pr
 }
 
 export async function updateAdminQuestion(
-  db: D1Database,
+  env: Bindings,
   id: string,
   rawInput: unknown,
 ): Promise<Question> {
+  const db = env.DB;
   const input = parseInput(questionInputSchema, rawInput);
-  const existing = await db.prepare('SELECT id FROM questions WHERE id = ?').bind(id).first();
+  const existing = await db
+    .prepare(`SELECT ${QUESTION_MEDIA_COLUMNS} FROM questions WHERE id = ?`)
+    .bind(id)
+    .first<QuestionMediaRow>();
   if (!existing) throw notFound('题目不存在');
   await assertKnowledgePointExists(db, input.kpId);
   const data = normalizeQuestionInput(input);
@@ -346,6 +478,13 @@ export async function updateAdminQuestion(
       id,
     )
     .run();
+  const retainedKeys = new Set(questionDataMediaKeys(data));
+  const staleKeys = questionRowMediaKeys(existing).filter((key) => !retainedKeys.has(key));
+  await cleanupUnreferencedMedia(db, env.MEDIA, staleKeys, {
+    action: 'update',
+    entity: 'question',
+    id,
+  });
   return getAdminQuestion(db, id);
 }
 
@@ -364,8 +503,15 @@ export async function setQuestionStatus(
   return getAdminQuestion(db, id);
 }
 
-export async function deleteAdminQuestion(db: D1Database, id: string): Promise<void> {
-  const existing = await db.prepare('SELECT id FROM questions WHERE id = ?').bind(id).first();
+export async function deleteAdminQuestion(
+  env: Bindings,
+  id: string,
+): Promise<{ deleted: true; mediaDeleted: number }> {
+  const db = env.DB;
+  const existing = await db
+    .prepare(`SELECT ${QUESTION_MEDIA_COLUMNS} FROM questions WHERE id = ?`)
+    .bind(id)
+    .first<QuestionMediaRow>();
   if (!existing) throw notFound('题目不存在');
   const attempts = await db
     .prepare('SELECT COUNT(*) AS total FROM attempts WHERE question_id = ?')
@@ -375,6 +521,13 @@ export async function deleteAdminQuestion(db: D1Database, id: string): Promise<v
     throw conflict('该题已有用户作答记录，无法删除；可将其下架为草稿');
   }
   await db.prepare('DELETE FROM questions WHERE id = ?').bind(id).run();
+  const mediaDeleted = await cleanupUnreferencedMedia(
+    db,
+    env.MEDIA,
+    questionRowMediaKeys(existing),
+    { action: 'delete', entity: 'question', id },
+  );
+  return { deleted: true, mediaDeleted };
 }
 
 interface AdminMethodRow {
@@ -473,12 +626,16 @@ export async function createAdminMethod(db: D1Database, rawInput: unknown): Prom
 }
 
 export async function updateAdminMethod(
-  db: D1Database,
+  env: Bindings,
   id: string,
   rawInput: unknown,
 ): Promise<MethodCard> {
+  const db = env.DB;
   const input = parseInput(methodInputSchema, rawInput);
-  const existing = await db.prepare('SELECT id FROM methods WHERE id = ?').bind(id).first();
+  const existing = await db
+    .prepare(`SELECT ${METHOD_MEDIA_COLUMNS} FROM methods WHERE id = ?`)
+    .bind(id)
+    .first<MethodMediaRow>();
   if (!existing) throw notFound('方法卡片不存在');
   await assertQuestionsExist(db, input.questionIds);
   const data = normalizeMethodInput(input);
@@ -504,6 +661,13 @@ export async function updateAdminMethod(
       id,
     )
     .run();
+  const retainedKeys = new Set(methodDataMediaKeys(data));
+  const staleKeys = methodRowMediaKeys(existing).filter((key) => !retainedKeys.has(key));
+  await cleanupUnreferencedMedia(db, env.MEDIA, staleKeys, {
+    action: 'update',
+    entity: 'method',
+    id,
+  });
   return getAdminMethod(db, id);
 }
 
@@ -522,10 +686,24 @@ export async function setMethodStatus(
   return getAdminMethod(db, id);
 }
 
-export async function deleteAdminMethod(db: D1Database, id: string): Promise<void> {
-  const existing = await db.prepare('SELECT id FROM methods WHERE id = ?').bind(id).first();
+export async function deleteAdminMethod(
+  env: Bindings,
+  id: string,
+): Promise<{ deleted: true; mediaDeleted: number }> {
+  const db = env.DB;
+  const existing = await db
+    .prepare(`SELECT ${METHOD_MEDIA_COLUMNS} FROM methods WHERE id = ?`)
+    .bind(id)
+    .first<MethodMediaRow>();
   if (!existing) throw notFound('方法卡片不存在');
   await db.prepare('DELETE FROM methods WHERE id = ?').bind(id).run();
+  const mediaDeleted = await cleanupUnreferencedMedia(
+    db,
+    env.MEDIA,
+    methodRowMediaKeys(existing),
+    { action: 'delete', entity: 'method', id },
+  );
+  return { deleted: true, mediaDeleted };
 }
 
 interface AdminUserRow {

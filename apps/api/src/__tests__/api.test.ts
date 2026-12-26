@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import app from '../index';
 import type { Bindings } from '../config';
 import { createTestDb } from '../../test/sqlite-d1';
-import { normalizeOcrLatex } from '../features/media/service';
+import { extractMediaKeys, normalizeOcrLatex } from '../features/media/service';
 
 let env: Bindings;
 let ipCounter = 0;
@@ -947,6 +947,7 @@ describe('media upload, serving and OCR API', () => {
 
   function createFakeMedia() {
     const store = new Map<string, { bytes: Uint8Array; contentType: string }>();
+    const deleted: string[] = [];
     const bucket = {
       async put(
         key: string,
@@ -978,8 +979,14 @@ describe('media upload, serving and OCR API', () => {
           },
         };
       },
+      async delete(keys: string | string[]) {
+        for (const key of Array.isArray(keys) ? keys : [keys]) {
+          deleted.push(key);
+          store.delete(key);
+        }
+      },
     };
-    return { store, bucket: bucket as unknown as R2Bucket };
+    return { store, deleted, bucket: bucket as unknown as R2Bucket };
   }
 
   async function setupAdmin(email: string): Promise<string> {
@@ -1186,5 +1193,243 @@ describe('media upload, serving and OCR API', () => {
     );
     expect(failed.status).toBe(502);
     expect((await json(failed)).error.code).toBe('UPSTREAM_ERROR');
+  });
+
+  it('extracts only same-origin image keys from content text', () => {
+    const id = '12345678-1234-1234-1234-1234567890ab';
+    expect(
+      extractMediaKeys(
+        `![图一](/api/media/questions/${id}.png) 以及重复 /api/media/questions/${id}.png`,
+      ),
+    ).toEqual([`questions/${id}.png`]);
+    expect(extractMediaKeys(`![外链](https://evil.example/api/media/questions/${id}.png)`)).toEqual([]);
+    expect(
+      extractMediaKeys('![其他](/api/media/other/x.png) /api/media/questions/../../secret.png'),
+    ).toEqual([]);
+    expect(extractMediaKeys(null)).toEqual([]);
+  });
+
+  it('cleans up unreferenced R2 images when questions are updated or deleted', async () => {
+    const cookie = await setupAdmin('media-cleanup-q@example.com');
+    const media = createFakeMedia();
+    env = { ...env, MEDIA: media.bucket };
+
+    const upload = async () => {
+      const res = await request(
+        '/api/admin/uploads',
+        { method: 'POST', body: imageForm('file', pngBytes) },
+        cookie,
+      );
+      expect(res.status).toBe(200);
+      return (await json(res)).data as { key: string; url: string };
+    };
+    const first = await upload();
+    const second = await upload();
+    const third = await upload();
+
+    await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          id: 'media-clean-q1',
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: `看图 ![图一](${first.url})`,
+          answer: '1',
+          solutionMd: `解析 ![图二](${second.url})`,
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(media.store.has(first.key)).toBe(true);
+    expect(media.store.has(second.key)).toBe(true);
+
+    // 更新：移除的图二被清理，保留与新加的图一/图三不受影响
+    const updated = await request(
+      '/api/admin/questions/media-clean-q1',
+      {
+        method: 'PUT',
+        json: {
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: `换图 ![图一](${first.url}) 与 ![图三](${third.url})`,
+          answer: '1',
+          solutionMd: '纯文字解析',
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    expect(updated.status).toBe(200);
+    expect(media.store.has(first.key)).toBe(true);
+    expect(media.store.has(second.key)).toBe(false);
+    expect(media.store.has(third.key)).toBe(true);
+    expect(media.deleted).toContain(second.key);
+
+    // 图三被另一道题共用：删掉第一题时保留图三，仅清理已无引用的图一
+    await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          id: 'media-clean-q2',
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: `共用图片 ![图三](${third.url})`,
+          answer: '1',
+          solutionMd: '解析',
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    const deleted1 = await json(
+      await request('/api/admin/questions/media-clean-q1', { method: 'DELETE' }, cookie),
+    );
+    expect(deleted1.data).toEqual({ deleted: true, mediaDeleted: 1 });
+    expect(media.store.has(first.key)).toBe(false);
+    expect(media.store.has(third.key)).toBe(true);
+
+    const deleted2 = await json(
+      await request('/api/admin/questions/media-clean-q2', { method: 'DELETE' }, cookie),
+    );
+    expect(deleted2.data).toEqual({ deleted: true, mediaDeleted: 1 });
+    expect(media.store.has(third.key)).toBe(false);
+  });
+
+  it('cleans up R2 images removed from or deleted with method cards', async () => {
+    const cookie = await setupAdmin('media-cleanup-m@example.com');
+    const media = createFakeMedia();
+    env = { ...env, MEDIA: media.bucket };
+
+    const upload = async () => {
+      const res = await request(
+        '/api/admin/uploads',
+        { method: 'POST', body: imageForm('file', pngBytes) },
+        cookie,
+      );
+      expect(res.status).toBe(200);
+      return (await json(res)).data as { key: string; url: string };
+    };
+    const summaryImg = await upload();
+    const exampleImg = await upload();
+    const stepImg = await upload();
+
+    await request(
+      '/api/admin/methods',
+      {
+        method: 'POST',
+        json: {
+          id: 'media-clean-m1',
+          title: '配图方法卡',
+          summary: `导语 ![图](${summaryImg.url})`,
+          steps: ['第一步'],
+          exampleMd: `例题 ![图](${exampleImg.url})`,
+          pitfallMd: '',
+          questionIds: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+
+    // 更新：移除例题图与清理，换上的步骤图保留，导语图保留
+    const updated = await request(
+      '/api/admin/methods/media-clean-m1',
+      {
+        method: 'PUT',
+        json: {
+          title: '配图方法卡（修订）',
+          summary: `导语 ![图](${summaryImg.url})`,
+          steps: [`第一步 ![图](${stepImg.url})`],
+          exampleMd: '',
+          pitfallMd: '',
+          questionIds: [],
+          status: 'published',
+        },
+      },
+      cookie,
+    );
+    expect(updated.status).toBe(200);
+    expect(media.store.has(exampleImg.key)).toBe(false);
+    expect(media.store.has(summaryImg.key)).toBe(true);
+    expect(media.store.has(stepImg.key)).toBe(true);
+
+    // 导语图被第二张卡片共用：删第一张时保留共用图，清理步骤图
+    await request(
+      '/api/admin/methods',
+      {
+        method: 'POST',
+        json: {
+          id: 'media-clean-m2',
+          title: '共用配图卡片',
+          summary: '导语',
+          pitfallMd: `易错 ![图](${summaryImg.url})`,
+          questionIds: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+    const deleted1 = await json(
+      await request('/api/admin/methods/media-clean-m1', { method: 'DELETE' }, cookie),
+    );
+    expect(deleted1.data).toEqual({ deleted: true, mediaDeleted: 1 });
+    expect(media.store.has(stepImg.key)).toBe(false);
+    expect(media.store.has(summaryImg.key)).toBe(true);
+
+    const deleted2 = await json(
+      await request('/api/admin/methods/media-clean-m2', { method: 'DELETE' }, cookie),
+    );
+    expect(deleted2.data).toEqual({ deleted: true, mediaDeleted: 1 });
+    expect(media.store.has(summaryImg.key)).toBe(false);
+  });
+
+  it('still deletes content when the R2 bucket binding is missing', async () => {
+    const cookie = await setupAdmin('media-cleanup-nobucket@example.com');
+    const media = createFakeMedia();
+    env = { ...env, MEDIA: media.bucket };
+    const uploaded = (
+      await json(
+        await request(
+          '/api/admin/uploads',
+          { method: 'POST', body: imageForm('file', pngBytes) },
+          cookie,
+        ),
+      )
+    ).data as { key: string; url: string };
+
+    await request(
+      '/api/admin/questions',
+      {
+        method: 'POST',
+        json: {
+          id: 'media-nobucket-q',
+          kpId: 'kp-func',
+          type: 'blank',
+          difficulty: 'basic',
+          stemMd: `图 ![图](${uploaded.url})`,
+          answer: '1',
+          solutionMd: '解析',
+          tags: [],
+          status: 'draft',
+        },
+      },
+      cookie,
+    );
+
+    env = { ...env, MEDIA: undefined };
+    const res = await request('/api/admin/questions/media-nobucket-q', { method: 'DELETE' }, cookie);
+    expect(res.status).toBe(200);
+    expect((await json(res)).data).toEqual({ deleted: true, mediaDeleted: 0 });
+    expect(media.store.has(uploaded.key)).toBe(true);
   });
 });

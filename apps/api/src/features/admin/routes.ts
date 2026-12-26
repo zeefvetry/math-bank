@@ -102,7 +102,7 @@ adminRoutes.get('/questions/:id', async (c) => {
 adminRoutes.put('/questions/:id', async (c) => {
   requireAdmin(c);
   const body = await readJson(c);
-  return ok(c, await updateAdminQuestion(c.env.DB, c.req.param('id'), body));
+  return ok(c, await updateAdminQuestion(c.env, c.req.param('id'), body));
 });
 
 adminRoutes.patch('/questions/:id/status', async (c) => {
@@ -113,8 +113,7 @@ adminRoutes.patch('/questions/:id/status', async (c) => {
 
 adminRoutes.delete('/questions/:id', async (c) => {
   requireAdmin(c);
-  await deleteAdminQuestion(c.env.DB, c.req.param('id'));
-  return ok(c, { deleted: true });
+  return ok(c, await deleteAdminQuestion(c.env, c.req.param('id')));
 });
 
 // ---------- 方法卡片管理 ----------
@@ -138,7 +137,7 @@ adminRoutes.get('/methods/:id', async (c) => {
 adminRoutes.put('/methods/:id', async (c) => {
   requireAdmin(c);
   const body = await readJson(c);
-  return ok(c, await updateAdminMethod(c.env.DB, c.req.param('id'), body));
+  return ok(c, await updateAdminMethod(c.env, c.req.param('id'), body));
 });
 
 adminRoutes.patch('/methods/:id/status', async (c) => {
@@ -149,8 +148,7 @@ adminRoutes.patch('/methods/:id/status', async (c) => {
 
 adminRoutes.delete('/methods/:id', async (c) => {
   requireAdmin(c);
-  await deleteAdminMethod(c.env.DB, c.req.param('id'));
-  return ok(c, { deleted: true });
+  return ok(c, await deleteAdminMethod(c.env, c.req.param('id')));
 });
 
 // ---------- 注册用户管理 ----------

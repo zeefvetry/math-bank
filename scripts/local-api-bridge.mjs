@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { build } from 'esbuild';
@@ -62,6 +62,13 @@ const localMediaBucket = {
         return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength);
       },
     };
+  },
+  async delete(keys) {
+    for (const key of Array.isArray(keys) ? keys : [keys]) {
+      if (typeof key !== 'string' || !key.startsWith('questions/') || key.includes('..')) continue;
+      rmSync(path.join(mediaDir, key), { force: true });
+      rmSync(path.join(mediaMetaDir, `${key}.json`), { force: true });
+    }
   },
 };
 

@@ -137,6 +137,50 @@ export async function getMedia(
   };
 }
 
+/** 从内容文本中匹配本站媒体路径（排除外站域名拼接的 URL，避免误判引用） */
+const MEDIA_URL_PATTERN =
+  /(?<![A-Za-z0-9_.:-])\/api\/media\/(questions\/[a-f0-9-]{16,64}\.(?:png|jpg|webp|gif))(?![A-Za-z0-9_.-])/gi;
+
+/** 提取文本内容（题干、解析、选项 JSON 等）引用的 R2 图片 key，小写去重 */
+export function extractMediaKeys(text: string | null | undefined): string[] {
+  if (!text) return [];
+  const keys = new Set<string>();
+  for (const match of text.matchAll(MEDIA_URL_PATTERN)) {
+    const key = match[1].toLowerCase();
+    if (MEDIA_KEY_PATTERN.test(key) && !key.includes('..')) keys.add(key);
+  }
+  return [...keys];
+}
+
+/** 删除已确认无引用的 R2 图片对象；未绑定 R2 或删除失败只记录日志，不影响内容操作 */
+export async function deleteMediaObjects(
+  media: R2Bucket | undefined,
+  keys: string[],
+): Promise<string[]> {
+  const valid = [
+    ...new Set(keys.filter((key) => MEDIA_KEY_PATTERN.test(key) && !key.includes('..'))),
+  ];
+  if (valid.length === 0) return [];
+  if (!media) {
+    log('warn', 'Skip R2 media cleanup: MEDIA bucket is not bound', undefined, {
+      count: valid.length,
+      keys: valid,
+    });
+    return [];
+  }
+  try {
+    await media.delete(valid);
+    log('info', 'Deleted unreferenced R2 media objects', undefined, { keys: valid });
+    return valid;
+  } catch (err) {
+    log('error', 'R2 delete failed during media cleanup', undefined, {
+      keys: valid,
+      detail: err instanceof Error ? err.message : String(err),
+    });
+    return [];
+  }
+}
+
 // ---------- 图片转 LaTeX（Workers AI 视觉模型） ----------
 
 export const OCR_PROMPT = String.raw`你是一个数学公式 OCR 引擎。请准确识别图片中的数学公式，只输出 LaTeX 源码本身：
