@@ -22,7 +22,11 @@ async function fetchWithRetry(path, init = {}, retries = 2) {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      return await fetch(`${baseUrl}${path}`, { redirect: 'manual', ...init });
+      return await fetch(`${baseUrl}${path}`, {
+        redirect: 'manual',
+        signal: AbortSignal.timeout(15000),
+        ...init,
+      });
     } catch (err) {
       lastError = err;
       if (attempt < retries) await delay(1500 * (attempt + 1));
