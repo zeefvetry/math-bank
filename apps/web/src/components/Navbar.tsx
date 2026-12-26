@@ -7,6 +7,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 const APP_LINKS = [
   { href: '#/bank', label: '题库' },
+  { href: '#/methods', label: '方法卡片' },
   { href: '#/practice', label: '刷题' },
   { href: '#/library?tab=wrong', label: '错题本' },
   { href: '#/stats', label: '统计' },

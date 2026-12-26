@@ -2,6 +2,7 @@ import type {
   ApiResponse,
   Difficulty,
   KnowledgePoint,
+  MethodCard,
   Question,
   QuestionType,
   UserProfile,
@@ -110,6 +111,7 @@ export const api = {
     request<MergeResult>('/auth/merge', { method: 'POST', body: JSON.stringify(payload) }),
 
   knowledgePoints: () => request<KnowledgePoint[]>('/knowledge-points'),
+  methods: () => request<MethodCard[]>('/methods'),
   questions: async (filters: QuestionFilters): Promise<QuestionListResult> => {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(filters)) {

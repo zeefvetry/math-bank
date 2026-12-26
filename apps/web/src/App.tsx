@@ -8,6 +8,7 @@ import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
 import { QuestionBankPage } from './pages/QuestionBankPage';
+import { MethodsPage } from './pages/MethodsPage';
 import { QuestionDetailPage } from './pages/QuestionDetailPage';
 import { PracticePage } from './pages/PracticePage';
 import { LibraryPage } from './pages/LibraryPage';
@@ -33,6 +34,7 @@ function Shell() {
           </>
         )}
         {route.name === 'bank' && <QuestionBankPage />}
+        {route.name === 'methods' && <MethodsPage focusId={route.id} />}
         {route.name === 'question' && <QuestionDetailPage id={route.id} />}
         {route.name === 'practice' && <PracticePage />}
         {route.name === 'library' && <LibraryPage initialTab={route.tab} />}

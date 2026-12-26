@@ -21,6 +21,11 @@ describe('parseRoute', () => {
     expect(parseRoute('/questions/analytic-01')).toEqual({ name: 'question', id: 'analytic-01' });
   });
 
+  it('解析方法卡片与定位卡片路由', () => {
+    expect(parseRoute('/methods')).toEqual({ name: 'methods' });
+    expect(parseRoute('/methods/method-03')).toEqual({ name: 'methods', id: 'method-03' });
+  });
+
   it('解析刷题、错题本与统计路由', () => {
     expect(parseRoute('/practice')).toEqual({ name: 'practice' });
     expect(parseRoute('/library?tab=favorites')).toEqual({ name: 'library', tab: 'favorites' });

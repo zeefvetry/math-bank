@@ -30,6 +30,7 @@ export function useHashRoute(): string {
 export function parseRoute(path: string):
   | { name: 'home' }
   | { name: 'bank'; query: URLSearchParams }
+  | { name: 'methods'; id?: string }
   | { name: 'question'; id: string }
   | { name: 'practice' }
   | { name: 'library'; tab: 'wrong' | 'favorites' }
@@ -40,6 +41,9 @@ export function parseRoute(path: string):
   const query = new URLSearchParams(rawQuery);
   if (clean === '/') return { name: 'home' };
   if (clean === '/bank') return { name: 'bank', query };
+  if (clean === '/methods') return { name: 'methods' };
+  const methodMatch = clean.match(/^\/methods\/([^/]+)$/);
+  if (methodMatch) return { name: 'methods', id: decodeURIComponent(methodMatch[1]) };
   if (clean === '/practice') return { name: 'practice' };
   if (clean === '/library') {
     return { name: 'library', tab: query.get('tab') === 'favorites' ? 'favorites' : 'wrong' };

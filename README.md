@@ -9,19 +9,20 @@
 - [x] Phase 3：登录注册、游客数据合并、题库筛选/搜索/分页、KaTeX 题目详情与收藏
 - [x] Phase 4：刷题模式（顺序/随机、即时判分、答题卡、进度保存）、错题本/收藏夹与学习统计
 - [x] Phase 5：GitHub Actions CI/CD、Cloudflare 全栈部署与线上验收脚本
+- [x] 题库扩展：35 题（新增指数对数比较大小 5 题）与 6 张“方法卡片”（指数对数放缩技巧，独立页面 `#/methods`）
 
 ## 目录结构
 
 ```
 apps/web          前端（React + Vite + Tailwind v4），构建产物 apps/web/dist 由 Worker 静态托管
 apps/api          Worker 入口（Hono），feature-first 分层
-  src/features/   auth / questions / practice / library
+  src/features/   auth / questions / methods / practice / library
   src/lib/        crypto / cookie / response / question-mapper
   test/           node:sqlite D1 测试适配层
   wrangler.jsonc  Worker 配置：assets（../web/dist）+ D1 + KV
 packages/shared   前后端共享类型与判分逻辑
 db/migrations     D1 迁移脚本
-db/seed.sql       30 道原创题 seed（INSERT OR IGNORE，可重复执行）
+db/seed.sql       35 题 + 6 张方法卡片 seed（INSERT OR IGNORE，可重复执行）
 .github/workflows ci.yml（质量门禁）与 deploy.yml（手动生产部署）
 scripts           图标构建、本地 API 桥接、部署与验收脚本
 ```
@@ -33,7 +34,7 @@ scripts           图标构建、本地 API 桥接、部署与验收脚本
                     ├─ 非 /api/*          → Workers Static Assets（apps/web/dist + _headers）
                     │                       run_worker_first 仅拦截 /api/*，其余直接命中静态资源
                     └─ /api/*             → Hono 应用（同一 Worker、同源，无跨域 Cookie 问题）
-                                              ├─ D1  math-quest-db（迁移 + 30 题 seed）
+                                              ├─ D1  math-quest-db（迁移 + 35 题与方法卡片 seed）
                                               ├─ KV  math-quest-sessions（会话缓存）
                                               └─ Turnstile siteverify（APP_ENV=prod 时强制）
 ```
@@ -69,6 +70,7 @@ D1 迁移（在支持 workerd 的环境）：
 | GET | `/api/knowledge-points` | 知识点列表 |
 | GET | `/api/questions` | 支持 `kpId/type/difficulty/q/page/pageSize` |
 | GET | `/api/questions/:id` | 题目详情 |
+| GET | `/api/methods` | 方法卡片列表（结构化的解题方法/放缩技巧） |
 | POST | `/api/auth/register`、`/api/auth/login`、`/api/auth/logout` | 注册、登录、登出 |
 | GET | `/api/auth/me` | 当前用户 |
 | POST | `/api/auth/merge` | 游客错题与收藏合并 |
@@ -108,7 +110,7 @@ D1（`math-quest-db`）与 KV（`math-quest-sessions`）的资源 ID 已预置�
 
 在该 Worker 项目 → **Settings → Variables and Secrets** 添加 `CLOUDFLARE_API_TOKEN`（类型选 Secret），其余变量按上表可选配置。
 
-`npm run workers:deploy` 的步骤：生成 `apps/api/wrangler.pages.jsonc`（注入 `APP_ENV` 与 `ALLOWED_ORIGINS`，保留 `assets` 配置）→ D1 远程迁移 → 30 题幂等 seed →（可选）上传 Turnstile Secret → `wrangler deploy`（同时上传 `apps/web/dist` 静态资源与 Worker 代码）→ 输出站点地址 `https://math-bank.<subdomain>.workers.dev`。
+`npm run workers:deploy` 的步骤：生成 `apps/api/wrangler.pages.jsonc`（注入 `APP_ENV` 与 `ALLOWED_ORIGINS`，保留 `assets` 配置）→ D1 远程迁移 → 35 题与 6 张方法卡片幂等 seed →（可选）上传 Turnstile Secret → `wrangler deploy`（同时上传 `apps/web/dist` 静态资源与 Worker 代码）→ 输出站点地址 `https://math-bank.<subdomain>.workers.dev`。
 
 保存后点 **Retry deployment**，构建日志最后会打印 `部署完成，站点地址：https://...`。该地址前端页面与 `/api/*` 由同一个 Worker 提供；可先在本地运行 `npm run pages:deploy -- --dry-run` 校验配置生成。
 

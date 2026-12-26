@@ -24,6 +24,27 @@ export interface Question {
   tags: string[];
 }
 
+export interface MethodFormula {
+  /** LaTeX 源码（不含 $ 定界符），前端以展示模式渲染 */
+  latex: string;
+  /** 公式说明，可含行内 $...$ 公式 */
+  caption?: string;
+}
+
+/** 方法卡片：一条解题方法/放缩技巧的结构化笔记 */
+export interface MethodCard {
+  id: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  steps: string[];
+  formulas: MethodFormula[];
+  exampleMd: string;
+  pitfallMd: string;
+  questionIds: string[];
+  sortOrder: number;
+}
+
 export interface ApiResponse<T> {
   data: T | null;
   error: { code: string; message: string } | null;

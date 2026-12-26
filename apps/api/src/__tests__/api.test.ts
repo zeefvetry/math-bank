@@ -139,6 +139,45 @@ describe('questions API', () => {
   });
 });
 
+describe('methods API', () => {
+  it('lists the 6 method cards with LaTeX content and valid related questions', async () => {
+    const res = await request('/api/methods');
+    expect(res.status).toBe(200);
+    const payload = await json(res);
+    expect(payload.data).toHaveLength(6);
+    expect(payload.data[0].id).toBe('method-01');
+    expect(payload.data[5].id).toBe('method-06');
+
+    for (const method of payload.data) {
+      expect(method.title.length).toBeGreaterThan(0);
+      expect(method.tagline.length).toBeGreaterThan(0);
+      expect(method.steps.length).toBeGreaterThanOrEqual(3);
+      expect(method.formulas.length).toBeGreaterThanOrEqual(2);
+      expect(method.exampleMd.length).toBeGreaterThan(0);
+      expect(method.pitfallMd.length).toBeGreaterThan(0);
+
+      const texts = [
+        method.summary,
+        method.exampleMd,
+        method.pitfallMd,
+        ...method.steps,
+        ...method.formulas.map((f: any) => f.latex),
+        ...method.formulas.filter((f: any) => f.caption).map((f: any) => f.caption),
+      ];
+      for (const text of texts) {
+        expect(text).not.toContain('\\\\');
+      }
+      for (const formula of method.formulas) {
+        expect(formula.latex.length).toBeGreaterThan(0);
+      }
+      for (const qid of method.questionIds) {
+        const question = await request(`/api/questions/${qid}`);
+        expect(question.status).toBe(200);
+      }
+    }
+  });
+});
+
 describe('auth API', () => {
   it('registers, authenticates, and logs out', async () => {
     const register = await request('/api/auth/register', {
