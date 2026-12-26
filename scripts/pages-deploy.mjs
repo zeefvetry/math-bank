@@ -21,9 +21,10 @@
  *   SYNC_PAGES_ENV            设为 1 时调用 set-pages-env.mjs 同步 API_ORIGIN
  */
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { parseWorkerUrl } from './lib/worker-url.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(root, 'apps/api/wrangler.jsonc');
@@ -40,13 +41,20 @@ function fail(message) {
 }
 
 function runWrangler(args, options = {}) {
-  return execFileSync(process.execPath, [wranglerCli, ...args], {
+  const capture = Boolean(options.capture);
+  const result = spawnSync(process.execPath, [wranglerCli, ...args], {
     cwd: root,
     env: process.env,
     encoding: 'utf8',
-    stdio: options.capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
-    ...options,
+    stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
   });
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    const error = new Error(`wrangler ${args.join(' ')} 失败（退出码 ${result.status}）`);
+    error.stderr = result.stderr || '';
+    throw error;
+  }
+  return { stdout: result.stdout || '', stderr: result.stderr || '' };
 }
 
 const dryRun = process.argv.includes('--dry-run');
@@ -121,12 +129,11 @@ try {
     }
 
     info('部署 Workers API');
-    const output = runWrangler(['deploy', '--config', target], { capture: true });
-    process.stdout.write(output.stdout || '');
-    if (output.stderr) process.stderr.write(output.stderr);
+    const { stdout, stderr } = runWrangler(['deploy', '--config', target], { capture: true });
+    process.stdout.write(stdout);
+    if (stderr) process.stderr.write(stderr);
 
-    const match = `${output.stdout ?? ''}\n${output.stderr ?? ''}`.match(/https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/);
-    const workerUrl = match?.[0];
+    const workerUrl = parseWorkerUrl(`${stdout}\n${stderr}`);
     if (!workerUrl) {
       fail('无法从 Wrangler 部署输出解析 Worker URL');
     }
