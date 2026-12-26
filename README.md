@@ -85,13 +85,46 @@ D1 迁移（在支持 workerd 的环境）：
 
 | 名称 | 位置 | 用途 |
 | --- | --- | --- |
-| `APP_ENV` | `wrangler.ci.jsonc` vars | 由 CI 注入 `prod`，启用 HSTS 与强制 Turnstile |
-| `ALLOWED_ORIGINS` | `wrangler.ci.jsonc` vars | 由 CI 注入 Pages 域名，用于 CORS 白名单 |
+| `APP_ENV` | `wrangler.ci.jsonc` / `wrangler.pages.jsonc` vars | 由部署脚本注入 `prod`（启用 HSTS 与强制 Turnstile），未配置 Turnstile 时降级为 `staging` |
+| `ALLOWED_ORIGINS` | 同上 | 由部署脚本注入 Pages 域名，用于 CORS 白名单 |
 | `TURNSTILE_SECRET_KEY` | Worker Secret | Turnstile 服务端校验密钥（`APP_ENV=prod` 必需） |
-| `API_ORIGIN` | Pages 环境变量 | Pages Function 同源代理的目标 Worker 地址，由 `set-pages-env.mjs` 自动同步 |
+| `API_ORIGIN` | Pages 环境变量 | Pages Function 同源代理的目标 Worker 地址，由 `set-pages-env.mjs` 或 Pages 环境变量配置 |
 | `VITE_TURNSTILE_SITE_KEY` | 构建时环境变量 | 前端 invisible Turnstile 站点密钥，与服务端 Secret Key 配套 |
 
-## 生产部署（GitHub Actions → Cloudflare）
+## 生产部署（Cloudflare Pages Git 集成，推荐）
+
+在 Cloudflare Dashboard → **Workers & Pages → 创建 Pages → 连接 GitHub**，构建设置：
+
+| 设置项 | 值 |
+| --- | --- |
+| Root directory | `/`（留空） |
+| Framework preset | None（或 Vite） |
+| Build command | `npm run build` |
+| Build output directory | `apps/web/dist` |
+| Deploy command | `npm run pages:deploy` |
+
+> ⚠️ 不要使用自动探测出的 `npx wrangler deploy`：本仓库是 monorepo，根目录没有 Worker 配置，Wrangler 会报 `application detection logic has been run in the root of a workspace`。专用脚本通过 `--config apps/api/wrangler.pages.jsonc` 明确指向 Worker 项目。
+
+在 Pages 项目 → **Settings → Environment variables** 中配置（生产与预览环境均需设置 `API_ORIGIN`）：
+
+| Key | 类型 | 说明 |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Secret | 必需，权限：`Account / D1:Edit`、`Workers Scripts:Edit`、`Workers KV Storage:Edit`、`Cloudflare Pages:Edit`、`Account Settings:Read` |
+| `CLOUDFLARE_ACCOUNT_ID` | 文本 | 可选，配合 `SYNC_PAGES_ENV=1` 自动同步 `API_ORIGIN` |
+| `API_ORIGIN` | 文本 | 首次部署日志打印的 Worker URL，例如 `https://math-quest-api.<subdomain>.workers.dev` |
+| `TURNSTILE_SECRET_KEY` | Secret | 可选，与 `VITE_TURNSTILE_SITE_KEY` 成对配置后自动启用 `APP_ENV=prod` |
+| `VITE_TURNSTILE_SITE_KEY` | 文本 | 可选，前端 invisible Turnstile 站点密钥 |
+| `SYNC_PAGES_ENV` | 文本 | 可选，设为 `1` 时调用 `set-pages-env.mjs` 同步 `API_ORIGIN`（需 `CLOUDFLARE_ACCOUNT_ID`） |
+
+`npm run pages:deploy` 在 Pages 部署阶段依次完成：生成 `apps/api/wrangler.pages.jsonc` → D1 远程迁移与 30 题幂等 seed → 上传 Turnstile Secret（如已配置）→ 部署 `math-quest-api` Worker → 输出 Worker URL。D1 / KV 资源 ID 已预置在 `apps/api/wrangler.jsonc`，无需重复填写；可先运行 `npm run pages:deploy -- --dry-run` 校验配置生成。
+
+上线分两步：
+1. 首次部署完成 Worker 与 D1 初始化，从构建日志复制 Worker URL。
+2. 将 URL 填入 Pages 环境变量 `API_ORIGIN` 并重新部署，Pages Function `/api/*` 同源代理生效，运行 `npm run verify:prod -- https://<project>.pages.dev` 验收。
+
+使用 Pages Git 集成时无需再启用 `deploy.yml`（避免 Pages 重复部署）；`ci.yml` 可作为 PR 质量门禁保留。
+
+## 备选：GitHub Actions 全自动部署
 
 ### 1. 准备 Cloudflare 凭据
 

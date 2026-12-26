@@ -4,6 +4,7 @@ build/
 coverage/
 .wrangler/
 apps/api/wrangler.ci.jsonc
+apps/api/wrangler.pages.jsonc
 worker-deploy.log
 .data/
 .dev.vars

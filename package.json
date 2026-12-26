@@ -15,6 +15,7 @@
     "test": "npm run test -w @math-quest/web && npm run test -w @math-quest/api && npm run test:functions",
     "test:functions": "node scripts/verify-proxy.mjs",
     "verify:prod": "node scripts/verify-production.mjs",
+    "pages:deploy": "node scripts/pages-deploy.mjs",
     "preview": "npm run preview -w @math-quest/web -- --host 127.0.0.1 --port 4173",
     "icons": "node scripts/build-icons.mjs"
   },
