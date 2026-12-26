@@ -228,7 +228,7 @@ export function QuestionBankPage() {
             </p>
           </div>
           <div className="text-sm text-muted">
-            共 <span className="font-semibold text-accent">{result?.total ?? '—'}</span> 道原创题
+            共 <span className="font-semibold text-accent">{result?.total ?? '—'}</span> 道题
           </div>
         </div>
 

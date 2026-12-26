@@ -19,7 +19,7 @@ export function Hero({ onAuthClick }: { onAuthClick: () => void }) {
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-surface/80 px-3.5 py-1.5 text-xs font-medium text-accent backdrop-blur-sm">
               <BookOpenCheck className="h-3.5 w-3.5" />
-              紧扣新课标 · 原创高中数学题库
+              紧扣新课标 · 高中数学精选题库
             </span>
 
             <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">

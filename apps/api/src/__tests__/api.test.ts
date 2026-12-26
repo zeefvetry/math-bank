@@ -75,13 +75,13 @@ describe('API infrastructure', () => {
 });
 
 describe('questions API', () => {
-  it('lists knowledge points and 30 seeded questions with balanced LaTeX', async () => {
+  it('lists knowledge points and 35 seeded questions with balanced LaTeX', async () => {
     const kps = await json(await request('/api/knowledge-points'));
     expect(kps.data).toHaveLength(6);
 
     const all = await json(await request('/api/questions?pageSize=50'));
-    expect(all.data).toHaveLength(30);
-    expect(all.meta.total).toBe(30);
+    expect(all.data).toHaveLength(35);
+    expect(all.meta.total).toBe(35);
 
     for (const q of all.data) {
       expect(q.stemMd.split('$').length % 2).toBe(1);
@@ -97,6 +97,13 @@ describe('questions API', () => {
     expect(solid.data.stemMd).toContain('$PA\\perp$');
     const analytic = await json(await request('/api/questions/analytic-03'));
     expect(analytic.data.stemMd).toContain('\\dfrac{x^2}{9}');
+
+    // 整理自元宝分享的 5 道指对比较大小题
+    const log3 = await json(await request('/api/questions/log-03'));
+    expect(log3.data.answer).toBe('$a>2>b$');
+    expect(log3.data.kpId).toBe('kp-func');
+    const funcAll = await json(await request('/api/questions?kpId=kp-func&pageSize=50'));
+    expect(funcAll.data).toHaveLength(10);
 
     const paged = await json(await request('/api/questions?page=2&pageSize=10'));
     expect(paged.data).toHaveLength(10);

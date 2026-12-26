@@ -10,7 +10,7 @@ export function Footer() {
           <span className="text-xs text-muted">· 高中数学题库</span>
         </div>
         <p className="text-center text-xs text-muted">
-          题目均为原创或公有领域内容 · 基于 Cloudflare Pages + Workers 构建
+          题目持续整理入库 · 基于 Cloudflare Workers 构建
         </p>
       </div>
     </footer>

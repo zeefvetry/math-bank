@@ -98,3 +98,21 @@ INSERT OR IGNORE INTO questions (id, kp_id, type, difficulty, stem_md, options_j
   ('trig-05', 'kp-trig', 'solution', 'challenge', '已知向量 $\vec{a}=(1,\sqrt{3})$，求与 $\vec{a}$ 同向的单位向量，以及 $\vec{a}$ 与 $x$ 轴正方向的夹角。',
    NULL, '单位向量 $\left(\dfrac{1}{2},\dfrac{\sqrt{3}}{2}\right)$，夹角 $60^\circ$',
    '$|\vec{a}|=\sqrt{1^2+(\sqrt{3})^2}=2$，故同向单位向量为 $\dfrac{\vec{a}}{|\vec{a}|}=\left(\dfrac{1}{2},\dfrac{\sqrt{3}}{2}\right)$。设夹角为 $\theta\in[0,\pi]$，则 $\cos\theta=\dfrac{1}{2}$，故 $\theta=60^\circ$。', '原创', '["单位向量", "向量夹角"]');
+
+-- 指数对数比较大小（整理自元宝分享《指数对数放缩技巧与练习》）
+INSERT OR IGNORE INTO questions (id, kp_id, type, difficulty, stem_md, options_json, answer, solution_md, source, tags_json) VALUES
+  ('log-01', 'kp-func', 'blank', 'basic', '设 $a=\log_3 2$，$b=\ln 2$，$c=5^{-\frac{1}{2}}$，则 $a,b,c$ 的大小关系为 ________。',
+   NULL, '$c<a<b$',
+   '先与中间量 $\frac{1}{2}$ 比较：$c=5^{-\frac{1}{2}}=\frac{1}{\sqrt5}$，因为 $\sqrt5>2$，所以 $c<\frac{1}{2}$；$a=\log_3 2$，因为 $3^{\frac{1}{2}}=\sqrt3<2$，所以 $a>\frac{1}{2}$。再比较 $a,b$：$a=\frac{\ln 2}{\ln 3}<\ln 2=b$（因为 $\ln 3>1$），且 $b=\ln 2<1$。故 $c<\frac{1}{2}<a<b$，即 $c<a<b$。', '元宝分享整理', '["对数比较大小", "中间量", "换底公式"]'),
+  ('log-02', 'kp-func', 'blank', 'basic', '已知 $a=\log_2 3$，$b=\log_3 5$，$c=\frac{3}{2}$，则 $a,b,c$ 的大小关系为 ________。',
+   NULL, '$b<c<a$',
+   '与中间量 $\frac{3}{2}$ 比较：$a=\log_2 3>\log_2 2^{\frac{3}{2}}=\frac{3}{2}$，因为 $3>2^{\frac{3}{2}}=2\sqrt2$；$b=\log_3 5<\log_3 3^{\frac{3}{2}}=\frac{3}{2}$，因为 $5<3^{\frac{3}{2}}=3\sqrt3$。故 $b<c<a$。', '元宝分享整理', '["对数比较大小", "中间量"]'),
+  ('log-03', 'kp-func', 'blank', 'intermediate', '若 $2^a+3^a=5^b$，且 $a=\log_2 5$，则 $a,b,2$ 的大小关系为 ________。',
+   NULL, '$a>2>b$',
+   '由 $a=\log_2 5>\log_2 4=2$ 得 $a>2$。又 $2^a=5$，且 $a=\log_2 5<\log_2\left(4\sqrt2\right)=\frac{5}{2}$，所以 $3^a<3^{\frac{5}{2}}=9\sqrt3<16$，从而 $5^b=2^a+3^a<5+16=21<25=5^2$，故 $b<2$。综上 $a>2>b$。', '元宝分享整理', '["指数比较大小", "放缩", "同构"]'),
+  ('log-04', 'kp-func', 'blank', 'intermediate', '比较大小：$a=0.3^{0.4}$，$b=0.4^{0.3}$，$c=\log_{0.4}0.3$，则 $a,b,c$ 的大小关系为 ________。',
+   NULL, '$a<b<c$',
+   '先与 $1$ 比较：$c=\log_{0.4}0.3>\log_{0.4}0.4=1$（底数 $0.4\in(0,1)$，对数函数单调递减，且 $0.3<0.4$）；而 $a=0.3^{0.4}<0.3^0=1$，$b=0.4^{0.3}<0.4^0=1$，故 $c$ 最大。再比较 $a,b$：$a<b\iff\ln a<\ln b\iff 0.4\ln 0.3<0.3\ln 0.4\iff\ln\left(0.3^4\right)<\ln\left(0.4^3\right)$，而 $0.3^4=0.0081<0.064=0.4^3$，故 $a<b$。综上 $a<b<c$。', '元宝分享整理', '["指数比较大小", "对数比较大小", "中间量"]'),
+  ('log-05', 'kp-func', 'blank', 'basic', '已知 $x=\ln\pi$，$y=\log_5 2$，$z=\mathrm{e}^{-\frac{1}{2}}$，则 $x,y,z$ 的大小关系为 ________。',
+   NULL, '$y<z<x$',
+   '与中间量 $\frac{1}{2}$、$1$ 比较：$x=\ln\pi>\ln\mathrm{e}=1$；$y=\log_5 2<\log_5\sqrt5=\frac{1}{2}$，因为 $2<\sqrt5$；$z=\mathrm{e}^{-\frac{1}{2}}=\frac{1}{\sqrt{\mathrm{e}}}$，因为 $\sqrt{\mathrm{e}}<2$（即 $\mathrm{e}<4$），所以 $z>\frac{1}{2}$，且 $z<1$。故 $y<\frac{1}{2}<z<1<x$，即 $y<z<x$。', '元宝分享整理', '["指对幂比较大小", "中间量"]');
