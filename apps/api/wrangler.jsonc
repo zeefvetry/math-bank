@@ -8,14 +8,14 @@
     {
       "binding": "DB",
       "database_name": "math-quest-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "757a131a-e9a8-43c6-888c-b2939541c0b3",
       "migrations_dir": "../../db/migrations"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "SESSIONS",
-      "id": "00000000000000000000000000000000"
+      "id": "a3ec9c6aa6c1488f944201681d77128c"
     }
   ],
   "vars": {

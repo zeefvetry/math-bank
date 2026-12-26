@@ -16,23 +16,27 @@ const namespaceId = process.env.CLOUDFLARE_KV_NAMESPACE_ID?.trim();
 const allowedOrigins = process.env.ALLOWED_ORIGINS?.trim() ?? '';
 const workerName = process.env.API_WORKER_NAME?.trim() || 'math-quest-api';
 
+// 去掉 JSONC 行注释后再解析
+const raw = readFileSync(source, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+const config = JSON.parse(raw);
+
+const defaultDatabaseId = config.d1_databases?.find((db) => db.binding === 'DB')?.database_id;
+const defaultNamespaceId = config.kv_namespaces?.find((kv) => kv.binding === 'SESSIONS')?.id;
+const finalDatabaseId = databaseId || defaultDatabaseId;
+const finalNamespaceId = namespaceId || defaultNamespaceId;
+
 const failures = [];
-if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId ?? '')) {
-  failures.push('CLOUDFLARE_D1_DATABASE_ID 必须是有效的 D1 UUID');
+if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(finalDatabaseId ?? '')) {
+  failures.push('D1 database_id 无效：请设置 CLOUDFLARE_D1_DATABASE_ID 或更新 apps/api/wrangler.jsonc');
 }
-if (!/^[0-9a-f]{32}$/i.test(namespaceId ?? '')) {
-  failures.push('CLOUDFLARE_KV_NAMESPACE_ID 必须是 32 位十六进制 KV Namespace ID');
+if (!/^[0-9a-f]{32}$/i.test(finalNamespaceId ?? '')) {
+  failures.push('KV namespace id 无效：请设置 CLOUDFLARE_KV_NAMESPACE_ID 或更新 apps/api/wrangler.jsonc');
 }
 if (failures.length) {
   console.error('[prepare-wrangler] 配置校验失败：');
   for (const item of failures) console.error(`  - ${item}`);
-  console.error('请先运行 node scripts/init-cloudflare.mjs 或在 Cloudflare Dashboard 中查询 ID。');
   process.exit(1);
 }
-
-// 去掉 JSONC 行注释后再解析
-const raw = readFileSync(source, 'utf8').replace(/^\s*\/\/.*$/gm, '');
-const config = JSON.parse(raw);
 
 config.name = workerName;
 config.vars = {
@@ -41,10 +45,10 @@ config.vars = {
   ALLOWED_ORIGINS: allowedOrigins,
 };
 config.d1_databases = config.d1_databases.map((db) => (
-  db.binding === 'DB' ? { ...db, database_id: databaseId } : db
+  db.binding === 'DB' ? { ...db, database_id: finalDatabaseId } : db
 ));
 config.kv_namespaces = config.kv_namespaces.map((kv) => (
-  kv.binding === 'SESSIONS' ? { ...kv, id: namespaceId } : kv
+  kv.binding === 'SESSIONS' ? { ...kv, id: finalNamespaceId } : kv
 ));
 
 writeFileSync(target, `${JSON.stringify(config, null, 2)}\n`, 'utf8');

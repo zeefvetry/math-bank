@@ -119,9 +119,9 @@ CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=<account_id> \
 | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | 上一步创建的 API Token |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID |
-| `CLOUDFLARE_D1_DATABASE_ID` | D1 数据库 UUID |
-| `CLOUDFLARE_KV_NAMESPACE_ID` | KV Namespace ID（32 位十六进制） |
-| `TURNSTILE_SECRET_KEY` | Turnstile Secret Key |
+| `CLOUDFLARE_D1_DATABASE_ID` | 可选覆盖：D1 数据库 UUID（已预置在 `apps/api/wrangler.jsonc`，也可填在 Variables） |
+| `CLOUDFLARE_KV_NAMESPACE_ID` | 可选覆盖：KV Namespace ID（已预置，也可填在 Variables） |
+| `TURNSTILE_SECRET_KEY` | Turnstile Secret Key（`APP_ENV=prod` 必需） |
 
 **Variables**
 

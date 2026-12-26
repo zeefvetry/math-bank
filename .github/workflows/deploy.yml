@@ -29,8 +29,8 @@ jobs:
 
       - name: Prepare production wrangler config
         env:
-          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
-          CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID || vars.CLOUDFLARE_D1_DATABASE_ID }}
+          CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID || vars.CLOUDFLARE_KV_NAMESPACE_ID }}
           ALLOWED_ORIGINS: https://${{ vars.PAGES_PROJECT_NAME || 'math-quest-web' }}.pages.dev
           API_WORKER_NAME: ${{ vars.API_WORKER_NAME || 'math-quest-api' }}
         run: node scripts/prepare-wrangler.mjs
