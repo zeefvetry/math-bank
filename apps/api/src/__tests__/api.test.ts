@@ -87,7 +87,16 @@ describe('questions API', () => {
       expect(q.stemMd.split('$').length % 2).toBe(1);
       expect(q.solutionMd.split('$').length % 2).toBe(1);
       expect(q.answer.length).toBeGreaterThan(0);
+      // LaTeX 命令必须是单个反斜杠（双反斜杠会被 KaTeX 当成换行，显示成纯字母）
+      for (const text of [q.stemMd, q.solutionMd, q.answer, ...(q.optionsJson ?? [])]) {
+        expect(text).not.toContain('\\\\');
+      }
     }
+
+    const solid = await json(await request('/api/questions/solid-05'));
+    expect(solid.data.stemMd).toContain('$PA\\perp$');
+    const analytic = await json(await request('/api/questions/analytic-03'));
+    expect(analytic.data.stemMd).toContain('\\dfrac{x^2}{9}');
 
     const paged = await json(await request('/api/questions?page=2&pageSize=10'));
     expect(paged.data).toHaveLength(10);
