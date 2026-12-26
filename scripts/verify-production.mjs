@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 线上验收脚本：检查静态资源、安全响应头、同源 API、D1 数据与管理接口鉴权。
+ * 线上验收脚本：检查静态资源、安全响应头、同源 API、D1 数据、管理接口与媒体/OCR 鉴权。
  * 用法：node scripts/verify-production.mjs https://<worker>.<subdomain>.workers.dev
  */
 import { setTimeout as delay } from 'node:timers/promises';
@@ -138,6 +138,19 @@ await check('管理接口要求管理员身份', async () => {
     body: JSON.stringify({ setupKey: 'invalid-probe' }),
   });
   assert(setup.status === 401, `未登录调用激活接口应返回 401，实际 ${setup.status}`);
+});
+
+await check('媒体读取、图片上传与 OCR 接口鉴权', async () => {
+  const media = await fetchWithRetry('/api/media/questions/00000000-0000-0000-0000-000000000000.png');
+  assert(media.status === 401, `未登录读取题库图片应返回 401，实际 ${media.status}`);
+  const mediaPayload = await media.json().catch(() => null);
+  assert(mediaPayload?.error?.code === 'UNAUTHORIZED', '媒体接口错误码异常');
+  for (const path of ['/api/admin/uploads', '/api/admin/ocr']) {
+    const response = await fetchWithRetry(path, { method: 'POST' });
+    assert(response.status === 401, `未登录调用 ${path} 应返回 401，实际 ${response.status}`);
+    const payload = await response.json().catch(() => null);
+    assert(payload?.error?.code === 'UNAUTHORIZED', `${path} 错误码异常`);
+  }
 });
 
 const failed = checks.filter((item) => !item.ok);

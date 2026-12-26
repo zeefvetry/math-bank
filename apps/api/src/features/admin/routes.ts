@@ -3,6 +3,7 @@ import { badRequest } from '../../errors';
 import { ok } from '../../lib/response';
 import type { AppEnv } from '../../middleware';
 import { requireAdmin, requireUser } from '../auth/middleware';
+import { recognizeFormula, uploadImage } from '../media/service';
 import {
   activateAdmin,
   createAdminMethod,
@@ -31,6 +32,18 @@ async function readJson(c: { req: { json: () => Promise<unknown> } }): Promise<u
   return body;
 }
 
+/** 从 multipart 表单中取出文件字段（兼容 Workers 与 Node 的类型声明差异） */
+function formFile(form: FormData | null, names: string[]): File | null {
+  if (!form) return null;
+  for (const name of names) {
+    const value = form.get(name);
+    if (value && typeof value === 'object' && 'arrayBuffer' in value && 'type' in value) {
+      return value as File;
+    }
+  }
+  return null;
+}
+
 /** 登录用户凭激活码将自己的账号提升为管理员（仅用于首次开通/找回管理入口） */
 adminRoutes.post('/setup', async (c) => {
   const user = requireUser(c);
@@ -42,6 +55,24 @@ adminRoutes.post('/setup', async (c) => {
 adminRoutes.get('/overview', async (c) => {
   requireAdmin(c);
   return ok(c, await getAdminOverview(c.env.DB));
+});
+
+// ---------- 图片上传（R2）与图片转 LaTeX（Workers AI） ----------
+
+adminRoutes.post('/uploads', async (c) => {
+  requireAdmin(c);
+  const form = await c.req.formData().catch(() => null);
+  const file = formFile(form, ['file']);
+  if (!file) throw badRequest('请选择要上传的图片文件');
+  return ok(c, await uploadImage(c.env, file));
+});
+
+adminRoutes.post('/ocr', async (c) => {
+  requireAdmin(c);
+  const form = await c.req.formData().catch(() => null);
+  const file = formFile(form, ['image', 'file']);
+  if (!file) throw badRequest('请选择要识别的题目图片');
+  return ok(c, await recognizeFormula(c.env, c.get('config').ocrModel, file));
 });
 
 // ---------- 题目管理 ----------

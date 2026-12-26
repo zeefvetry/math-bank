@@ -10,6 +10,8 @@ export type ErrorCode =
   | 'CONFLICT'
   | 'RATE_LIMITED'
   | 'TURNSTILE_FAILED'
+  | 'SERVICE_UNAVAILABLE'
+  | 'UPSTREAM_ERROR'
   | 'INTERNAL_ERROR';
 
 export class AppError extends Error {
@@ -28,6 +30,9 @@ export const unauthorized = (message = '请先登录') => new AppError('UNAUTHOR
 export const forbidden = (message = '无权限执行此操作') => new AppError('FORBIDDEN', message, 403);
 export const notFound = (message = '资源不存在') => new AppError('NOT_FOUND', message, 404);
 export const conflict = (message: string) => new AppError('CONFLICT', message, 409);
+export const serviceUnavailable = (message: string) =>
+  new AppError('SERVICE_UNAVAILABLE', message, 503);
+export const upstreamError = (message: string) => new AppError('UPSTREAM_ERROR', message, 502);
 
 export function handleError(err: unknown, c: Context): Response {
   const requestId = c.get('requestId') as string | undefined;

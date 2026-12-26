@@ -43,6 +43,11 @@ check('dry-run 生成单 Worker 配置：静态资源 + D1/KV + prod', () => {
   assert(output.includes('"run_worker_first"'));
   assert(output.includes('757a131a-e9a8-43c6-888c-b2939541c0b3'));
   assert(output.includes('a3ec9c6aa6c1488f944201681d77128c'));
+  // R2 媒体桶与 Workers AI 绑定必须保留到生产配置
+  assert(output.includes('"binding": "MEDIA"'));
+  assert(output.includes('"bucket_name": "math-quest-media"'));
+  assert(output.includes('"ai": {'));
+  assert(output.includes('"binding": "AI"'));
 });
 
 check('Turnstile 缺失时自动降级为 staging', () => {

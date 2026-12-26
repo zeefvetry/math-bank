@@ -7,9 +7,11 @@ import type {
   KnowledgePoint,
   MethodCard,
   MethodInput,
+  OcrResult,
   Question,
   QuestionInput,
   QuestionType,
+  UploadedImage,
   UserProfile,
   UserRole,
 } from '@math-quest/shared';
@@ -26,17 +28,21 @@ export class ApiError extends Error {
 }
 
 async function requestRaw<T>(path: string, init: RequestInit = {}): Promise<ApiResponse<T>> {
+  const isFormData = typeof FormData !== 'undefined' && init.body instanceof FormData;
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       ...init,
       credentials: 'include',
       headers: {
-        ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(init.body && !isFormData ? { 'Content-Type': 'application/json' } : {}),
         ...init.headers,
       },
     });
-  } catch {
+  } catch (err) {
+    if (err instanceof DOMException && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
+      throw new ApiError('TIMEOUT', '请求超时，请稍后重试', 0);
+    }
     throw new ApiError('NETWORK_ERROR', '网络连接失败，请检查服务是否可用', 0);
   }
 
@@ -278,5 +284,26 @@ export const api = {
         method: 'POST',
         body: JSON.stringify({ newPassword }),
       }),
+
+    /** 上传题目/方法配图到 R2，返回同源访问地址 /api/media/... */
+    uploadImage: (file: File) => {
+      const form = new FormData();
+      form.append('file', file);
+      return request<UploadedImage>('/admin/uploads', {
+        method: 'POST',
+        body: form,
+        signal: AbortSignal.timeout(60000),
+      });
+    },
+    /** 图片识别转 LaTeX（Workers AI 视觉模型） */
+    ocr: (file: File) => {
+      const form = new FormData();
+      form.append('image', file);
+      return request<OcrResult>('/admin/ocr', {
+        method: 'POST',
+        body: form,
+        signal: AbortSignal.timeout(90000),
+      });
+    },
   },
 };

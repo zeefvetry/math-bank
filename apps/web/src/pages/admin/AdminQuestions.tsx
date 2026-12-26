@@ -497,7 +497,7 @@ function QuestionEditor({
   return (
     <Modal
       title={isCreate ? '新建题目' : `编辑题目 · ${question?.id}`}
-      subtitle="题干、选项、答案与解析均支持 $...$ 行内公式、$$...$$ 独立公式与 KaTeX 排版；新建内容默认为草稿。"
+      subtitle="题干与解析支持 $...$、$$...$$ 与换行；可用工具栏「公式面板」可视化输入或拍照识别公式，「上传图片」插入配图；新建内容默认为草稿。"
       onClose={onClose}
       widthClass="max-w-5xl"
     >
@@ -776,7 +776,7 @@ function QuestionEditor({
             ) : null}
 
             <p className="mt-3 text-[11px] leading-5 text-muted">
-              行内公式用 $...$ 包裹，独立成行公式用 $$...$$；LaTeX 命令使用单个反斜杠（如 \frac），写入数据库后由 KaTeX 渲染。
+              行内公式用 $...$ 包裹，独立成行公式用 $$...$$；LaTeX 命令使用单个反斜杠（如 \frac）。点击「公式面板」可用 MathLive 符号键盘或拍照识别，题干预览会实时渲染；图片上传后插入为 ![说明](/api/media/...)，仅登录用户可见。
             </p>
           </div>
         </aside>

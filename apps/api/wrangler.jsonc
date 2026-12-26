@@ -24,6 +24,15 @@
       "id": "a3ec9c6aa6c1488f944201681d77128c"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "math-quest-media"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
   "vars": {
     "APP_ENV": "dev"
   }

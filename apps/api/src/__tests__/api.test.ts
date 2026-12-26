@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import app from '../index';
 import type { Bindings } from '../config';
 import { createTestDb } from '../../test/sqlite-d1';
+import { normalizeOcrLatex } from '../features/media/service';
 
 let env: Bindings;
 let ipCounter = 0;
@@ -936,5 +937,254 @@ describe('admin API', () => {
       cookie,
     );
     expect(rejected.status).toBe(400);
+  });
+});
+
+describe('media upload, serving and OCR API', () => {
+  const pngBytes = new Uint8Array([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
+  ]);
+
+  function createFakeMedia() {
+    const store = new Map<string, { bytes: Uint8Array; contentType: string }>();
+    const bucket = {
+      async put(
+        key: string,
+        value: ArrayBuffer | ArrayBufferView | string,
+        options?: { httpMetadata?: { contentType?: string } },
+      ) {
+        let bytes: Uint8Array;
+        if (typeof value === 'string') bytes = new TextEncoder().encode(value);
+        else if (value instanceof ArrayBuffer) bytes = new Uint8Array(value.slice(0));
+        else {
+          const view = value as ArrayBufferView;
+          bytes = new Uint8Array(view.buffer.slice(view.byteOffset, view.byteOffset + view.byteLength));
+        }
+        store.set(key, {
+          bytes: new Uint8Array(bytes),
+          contentType: options?.httpMetadata?.contentType ?? 'application/octet-stream',
+        });
+      },
+      async get(key: string) {
+        const item = store.get(key);
+        if (!item) return null;
+        const copy = new Uint8Array(item.bytes);
+        return {
+          body: new Response(copy).body,
+          httpMetadata: { contentType: item.contentType },
+          httpEtag: `"${key}"`,
+          async arrayBuffer() {
+            return copy.buffer.slice(0);
+          },
+        };
+      },
+    };
+    return { store, bucket: bucket as unknown as R2Bucket };
+  }
+
+  async function setupAdmin(email: string): Promise<string> {
+    const reg = await request('/api/auth/register', {
+      method: 'POST',
+      json: { email, password: 'Math2026abc', displayName: '媒体管理员' },
+    });
+    const cookie = sessionCookie(reg);
+    const res = await request(
+      '/api/admin/setup',
+      { method: 'POST', json: { setupKey: 'mathquest-dev-admin' } },
+      cookie,
+    );
+    expect(res.status).toBe(200);
+    return cookie;
+  }
+
+  function imageForm(field: string, bytes: Uint8Array, name = 'formula.png', type = 'image/png') {
+    const form = new FormData();
+    form.append(field, new File([bytes.buffer as ArrayBuffer], name, { type }));
+    return form;
+  }
+
+  it('requires login to read media and admin role to upload or run OCR', async () => {
+    expect((await request('/api/media/questions/00000000-0000-0000-0000-000000000000.png')).status).toBe(401);
+
+    const reader = await registerUser('media-reader@example.com');
+    const unbound = await request(
+      '/api/media/questions/00000000-0000-0000-0000-000000000000.png',
+      {},
+      reader,
+    );
+    expect(unbound.status).toBe(503);
+
+    env = { ...env, MEDIA: createFakeMedia().bucket };
+    const missing = await request(
+      '/api/media/questions/00000000-0000-0000-0000-000000000000.png',
+      {},
+      reader,
+    );
+    expect(missing.status).toBe(404);
+
+    const uploadForbidden = await request(
+      '/api/admin/uploads',
+      { method: 'POST', body: imageForm('file', pngBytes) },
+      reader,
+    );
+    expect(uploadForbidden.status).toBe(403);
+    expect((await json(uploadForbidden)).error.code).toBe('FORBIDDEN');
+
+    const ocrForbidden = await request(
+      '/api/admin/ocr',
+      { method: 'POST', body: imageForm('image', pngBytes) },
+      reader,
+    );
+    expect(ocrForbidden.status).toBe(403);
+
+    const anonUpload = await request('/api/admin/uploads', { method: 'POST' });
+    expect(anonUpload.status).toBe(401);
+    const anonOcr = await request('/api/admin/ocr', { method: 'POST' });
+    expect(anonOcr.status).toBe(401);
+  });
+
+  it('returns 503 when R2 media bucket is not bound', async () => {
+    const cookie = await setupAdmin('media-nobucket@example.com');
+    const res = await request(
+      '/api/admin/uploads',
+      { method: 'POST', body: imageForm('file', pngBytes) },
+      cookie,
+    );
+    expect(res.status).toBe(503);
+    expect((await json(res)).error.code).toBe('SERVICE_UNAVAILABLE');
+  });
+
+  it('uploads a validated image to R2 and serves it only after login', async () => {
+    const cookie = await setupAdmin('media-upload@example.com');
+    const media = createFakeMedia();
+    env = { ...env, MEDIA: media.bucket };
+
+    const badType = await request(
+      '/api/admin/uploads',
+      { method: 'POST', body: imageForm('file', new TextEncoder().encode('not an image'), 'x.png') },
+      cookie,
+    );
+    expect(badType.status).toBe(400);
+
+    const badMime = await request(
+      '/api/admin/uploads',
+      { method: 'POST', body: imageForm('file', pngBytes, 'x.txt', 'text/plain') },
+      cookie,
+    );
+    expect(badMime.status).toBe(400);
+
+    const tooBig = await request(
+      '/api/admin/uploads',
+      { method: 'POST', body: imageForm('file', new Uint8Array(5 * 1024 * 1024 + 1), 'big.png') },
+      cookie,
+    );
+    expect(tooBig.status).toBe(400);
+
+    const uploaded = await json(
+      await request(
+        '/api/admin/uploads',
+        { method: 'POST', body: imageForm('file', pngBytes) },
+        cookie,
+      ),
+    );
+    expect(uploaded.data.url).toMatch(/^\/api\/media\/questions\/[a-f0-9-]+\.png$/);
+    expect(uploaded.data.contentType).toBe('image/png');
+    expect(uploaded.data.size).toBe(pngBytes.length);
+    expect(media.store.has(uploaded.data.key)).toBe(true);
+
+    const served = await request(uploaded.data.url, {}, cookie);
+    expect(served.status).toBe(200);
+    expect(served.headers.get('content-type')).toBe('image/png');
+    expect(new Uint8Array(await served.arrayBuffer())[0]).toBe(0x89);
+
+    const traversal = await request('/api/media/questions%2F..%2Fsecret.png', {}, cookie);
+    expect(traversal.status).toBe(404);
+    const missing = await request('/api/media/questions/00000000-0000-0000-0000-000000000000.png', {}, cookie);
+    expect(missing.status).toBe(404);
+  });
+
+  it('cleans OCR output from fences, dollar delimiters and double-escaped commands', () => {
+    expect(normalizeOcrLatex('```latex\n\\frac{\\sqrt{3}}{2}\n```')).toBe('\\frac{\\sqrt{3}}{2}');
+    expect(normalizeOcrLatex('$$x^2+y^2=1$$')).toBe('x^2+y^2=1');
+    expect(normalizeOcrLatex('公式：$\\log_2 3>\\frac{3}{2}$')).toBe('\\log_2 3>\\frac{3}{2}');
+    expect(normalizeOcrLatex('\\\\frac{1}{2}+\\\\sqrt{2}')).toBe('\\frac{1}{2}+\\sqrt{2}');
+    expect(normalizeOcrLatex('\\begin{aligned}a&=1\\\\ b&=2\\end{aligned}')).toBe(
+      '\\begin{aligned}a&=1\\\\ b&=2\\end{aligned}',
+    );
+  });
+
+  it('recognizes formulas through Workers AI and returns cleaned LaTeX', async () => {
+    const cookie = await setupAdmin('media-ocr@example.com');
+    const calls: Array<{ model: string; inputs: Record<string, unknown> }> = [];
+    env = {
+      ...env,
+      AI: {
+        async run(model, inputs) {
+          calls.push({ model, inputs });
+          return {
+            choices: [
+              { message: { content: '```latex\n\\frac{\\sqrt{3}}{2}\n```' } },
+            ],
+          };
+        },
+      },
+    };
+
+    const res = await request(
+      '/api/admin/ocr',
+      { method: 'POST', body: imageForm('image', pngBytes) },
+      cookie,
+    );
+    expect(res.status).toBe(200);
+    const payload = await json(res);
+    expect(payload.data).toEqual({ latex: '\\frac{\\sqrt{3}}{2}', model: '@cf/qwen/qwen3.8-27b' });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].model).toBe('@cf/qwen/qwen3.8-27b');
+    expect(calls[0].inputs.reasoning_effort).toBe('low');
+    const messages = calls[0].inputs.messages as Array<{
+      role: string;
+      content: Array<{ type: string; image_url?: { url: string }; text?: string }>;
+    }>;
+    const imagePart = messages[0].content.find((part) => part.type === 'image_url');
+    expect(imagePart?.image_url?.url.startsWith('data:image/png;base64,')).toBe(true);
+
+    // 兼容 { response } 返回格式，并支持自定义 OCR_MODEL
+    env = {
+      ...env,
+      OCR_MODEL: 'custom/model',
+      AI: {
+        async run() {
+          return { response: '$$x^2$$' };
+        },
+      },
+    };
+    const custom = await json(
+      await request('/api/admin/ocr', { method: 'POST', body: imageForm('image', pngBytes) }, cookie),
+    );
+    expect(custom.data).toEqual({ latex: 'x^2', model: 'custom/model' });
+
+    env = { ...env, AI: undefined };
+    const noAi = await request(
+      '/api/admin/ocr',
+      { method: 'POST', body: imageForm('image', pngBytes) },
+      cookie,
+    );
+    expect(noAi.status).toBe(503);
+
+    env = {
+      ...env,
+      AI: {
+        async run() {
+          throw new Error('model unavailable');
+        },
+      },
+    };
+    const failed = await request(
+      '/api/admin/ocr',
+      { method: 'POST', body: imageForm('image', pngBytes) },
+      cookie,
+    );
+    expect(failed.status).toBe(502);
+    expect((await json(failed)).error.code).toBe('UPSTREAM_ERROR');
   });
 });

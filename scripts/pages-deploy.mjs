@@ -4,13 +4,18 @@
  *
  * 单 Worker 全栈部署：同一个 Worker 同时托管
  *   - 静态站点：apps/web/dist（Workers Static Assets，run_worker_first 仅拦截 /api/*）
- *   - 后端 API：/api/*（Hono + D1 + KV）
+ *   - 后端 API：/api/*（Hono + D1 + KV + R2 媒体桶 + Workers AI）
  *
  * 步骤：
- *   1. 生成 apps/api/wrangler.pages.jsonc（注入 APP_ENV / ALLOWED_ORIGINS，保留 assets 配置）
- *   2. D1 远程迁移 + 幂等 seed（30 道原创题）
+ *   1. 生成 apps/api/wrangler.pages.jsonc（注入 APP_ENV / ALLOWED_ORIGINS，保留 assets、R2、AI 绑定）
+ *   2. D1 远程迁移 + 幂等 seed（35 题 + 6 张方法卡片）
  *   3. 上传 Turnstile Secret（如已配置）与管理员激活码 ADMIN_SETUP_KEY
  *   4. 部署 Worker（含静态资源），输出站点地址
+ *
+ * 前置资源（均已写入 apps/api/wrangler.jsonc，需在 Cloudflare 账号中提前创建）：
+ *   - D1 数据库 math-quest-db、KV 命名空间 SESSIONS
+ *   - R2 存储桶 math-quest-media（MEDIA 绑定，存放题目配图）
+ *   - Workers AI（AI 绑定，免费额度内用于图片转 LaTeX）
  *
  * 必需环境变量（Worker 项目 Settings → Variables and Secrets，类型选 Secret）：
  *   CLOUDFLARE_API_TOKEN   需 D1:Edit、Workers Scripts:Edit、Workers KV Storage:Edit 权限
@@ -20,6 +25,7 @@
  *   TURNSTILE_SECRET_KEY     Turnstile Secret Key（与 VITE_TURNSTILE_SITE_KEY 成对配置后启用 APP_ENV=prod）
  *   VITE_TURNSTILE_SITE_KEY  Turnstile Site Key（构建前端时注入）
  *   ADMIN_SETUP_KEY          自定义管理员激活码（可选；不填则每次部署自动生成并打印在构建日志）
+ *   OCR_MODEL                图片转 LaTeX 使用的 Workers AI 模型（可选；默认 @cf/qwen/qwen3.8-27b）
  */
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -79,6 +85,7 @@ if (turnstileSecret && !turnstileSite) {
   info('未配置完整的 Turnstile 密钥对，APP_ENV 使用 staging；补齐两项密钥后自动切换为 prod');
 }
 
+const ocrModel = process.env.OCR_MODEL?.trim();
 const customSetupKey = process.env.ADMIN_SETUP_KEY?.trim();
 const setupKey = customSetupKey || randomBytes(16).toString('hex');
 const raw = readFileSync(source, 'utf8').replace(/^\s*\/\/.*$/gm, '');
@@ -94,9 +101,14 @@ config.vars = {
     .map((s) => s.trim())
     .filter(Boolean)
     .join(','),
+  ...(ocrModel ? { OCR_MODEL: ocrModel } : {}),
 };
 writeFileSync(target, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
-info(`已生成生产配置：worker=${config.name}, APP_ENV=${appEnv}, assets=${config.assets?.directory ?? '(未配置)'}`);
+const mediaBucket = config.r2_buckets?.find((bucket) => bucket.binding === 'MEDIA')?.bucket_name;
+info(
+  `已生成生产配置：worker=${config.name}, APP_ENV=${appEnv}, assets=${config.assets?.directory ?? '(未配置)'}` +
+    `, r2=${mediaBucket ?? '(未配置)'}, ai=${config.ai?.binding ?? '(未配置)'}`,
+);
 
 try {
   if (dryRun) {

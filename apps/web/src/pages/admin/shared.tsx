@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react';
 import { CONTENT_STATUS_LABELS, type ContentStatus } from '@math-quest/shared';
 
@@ -40,6 +40,10 @@ export function Field({
   );
 }
 
+// 弹窗打开顺序栈：嵌套弹窗（如编辑题目时打开公式面板）只有最上层响应 ESC 并恢复页面滚动
+const modalStack: symbol[] = [];
+let savedBodyOverflow: string | null = null;
+
 export function Modal({
   title,
   subtitle,
@@ -53,18 +57,33 @@ export function Modal({
   children: ReactNode;
   widthClass?: string;
 }) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
+    const id = Symbol('modal');
+    if (modalStack.length === 0) {
+      savedBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    }
+    modalStack.push(id);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key !== 'Escape') return;
+      if (modalStack[modalStack.length - 1] !== id) return;
+      e.preventDefault();
+      onCloseRef.current();
     };
     window.addEventListener('keydown', onKey);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = previous;
+      const index = modalStack.indexOf(id);
+      if (index !== -1) modalStack.splice(index, 1);
+      if (modalStack.length === 0 && savedBodyOverflow !== null) {
+        document.body.style.overflow = savedBodyOverflow;
+        savedBodyOverflow = null;
+      }
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div

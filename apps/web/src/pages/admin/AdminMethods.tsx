@@ -14,6 +14,7 @@ import type { ContentStatus, MethodCard, MethodInput } from '@math-quest/shared'
 import { api, ApiError } from '../../lib/api';
 import { Formula } from '../../components/Formula';
 import { RichText } from '../../components/RichText';
+import { FormulaField } from './FormulaField';
 import { LatexTextarea } from './LatexTextarea';
 import {
   ConfirmDialog,
@@ -382,7 +383,7 @@ function MethodEditor({
   return (
     <Modal
       title={isCreate ? '新建方法卡片' : `编辑方法卡片 · ${method?.id}`}
-      subtitle="步骤每行一条；公式填 LaTeX 源码（不含 $ 定界符），前端以展示模式渲染；导语/步骤/小例子/易错提醒支持 $...$ 与 $$...$$。"
+      subtitle="导语/步骤/小例子/易错提醒支持 $...$、$$...$$，可用「公式面板」按键或图片识别录入；关键公式填 LaTeX 源码（不含 $），点击输入框右侧 ∑ 也可打开公式面板。"
       onClose={onClose}
       widthClass="max-w-5xl"
     >
@@ -490,13 +491,11 @@ function MethodEditor({
                   key={index}
                   className="grid gap-2 rounded-xl border border-line bg-surface-soft/40 p-2.5 sm:grid-cols-[1fr_1fr_auto]"
                 >
-                  <input
-                    type="text"
+                  <FormulaField
                     value={row.latex}
-                    onChange={(e) => patchFormula(index, { latex: e.target.value })}
+                    onChange={(latex) => patchFormula(index, { latex })}
                     placeholder="如 \ln x \le x-1"
-                    aria-label={`公式 ${index + 1} 的 LaTeX`}
-                    className={`${inputClass} font-mono text-[12px]`}
+                    ariaLabel={`公式 ${index + 1} 的 LaTeX`}
                   />
                   <input
                     type="text"
@@ -645,7 +644,7 @@ function MethodEditor({
             ) : null}
 
             <p className="mt-3 text-[11px] leading-5 text-muted">
-              公式源码不要带 $ 定界符，LaTeX 使用单个反斜杠；步骤、导语里的行内公式用 $...$ 包裹，独立成行用 $$...$$。
+              关键公式源码不要带 $ 定界符（点输入框右侧 ∑ 可打开公式面板或拍照识别）；步骤、导语里的行内公式用 $...$ 包裹，独立成行用 $$...$$；LaTeX 命令使用单个反斜杠。
             </p>
           </div>
         </aside>

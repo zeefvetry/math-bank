@@ -143,3 +143,19 @@ export const USER_ROLE_LABELS: Record<UserRole, string> = {
   user: '普通用户',
   admin: '管理员',
 };
+
+/** 管理后台：上传到 R2 的题目/方法配图 */
+export interface UploadedImage {
+  /** R2 对象键，如 questions/<uuid>.png */
+  key: string;
+  /** 同源读取路径 /api/media/<key>（需登录） */
+  url: string;
+  size: number;
+  contentType: string;
+}
+
+/** 管理后台：图片识别转 LaTeX 结果 */
+export interface OcrResult {
+  latex: string;
+  model: string;
+}

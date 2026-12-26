@@ -13,6 +13,7 @@ import { attachUser } from './features/auth/middleware';
 import { adminRoutes } from './features/admin/routes';
 import { authRoutes } from './features/auth/routes';
 import { libraryRoutes } from './features/library/routes';
+import { mediaRoutes } from './features/media/routes';
 import { methodRoutes } from './features/methods/routes';
 import { practiceRoutes } from './features/practice/routes';
 import { questionRoutes } from './features/questions/routes';
@@ -38,6 +39,7 @@ app.get('/api/ready', async (c) => {
 app.route('/api/auth', authRoutes);
 app.route('/api/admin', adminRoutes);
 app.route('/api', questionRoutes);
+app.route('/api', mediaRoutes);
 app.route('/api', methodRoutes);
 app.route('/api', practiceRoutes);
 app.route('/api', libraryRoutes);

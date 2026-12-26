@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { build } from 'esbuild';
@@ -14,6 +14,56 @@ const dbPath = path.join(dataDir, 'dev.sqlite');
 
 let appPromise;
 let adapter;
+
+const mediaDir = path.join(dataDir, 'media');
+const mediaMetaDir = path.join(dataDir, 'media-meta');
+
+async function valueToBuffer(value) {
+  if (typeof value === 'string') return Buffer.from(value);
+  if (value instanceof ArrayBuffer) return Buffer.from(value);
+  if (ArrayBuffer.isView(value)) {
+    return Buffer.from(value.buffer, value.byteOffset, value.byteLength);
+  }
+  if (value && typeof value.arrayBuffer === 'function') {
+    return Buffer.from(await value.arrayBuffer());
+  }
+  return Buffer.alloc(0);
+}
+
+/** 本地预览用 R2 模拟：对象字节存 .data/media，元数据存 .data/media-meta */
+const localMediaBucket = {
+  async put(key, value, options = {}) {
+    const filePath = path.join(mediaDir, key);
+    mkdirSync(path.dirname(filePath), { recursive: true });
+    writeFileSync(filePath, await valueToBuffer(value));
+    const metaPath = path.join(mediaMetaDir, `${key}.json`);
+    mkdirSync(path.dirname(metaPath), { recursive: true });
+    writeFileSync(metaPath, JSON.stringify({ httpMetadata: options.httpMetadata ?? {} }), 'utf8');
+  },
+  async get(key) {
+    const filePath = path.join(mediaDir, key);
+    if (!existsSync(filePath)) return null;
+    const buffer = readFileSync(filePath);
+    let httpMetadata = {};
+    try {
+      const metaPath = path.join(mediaMetaDir, `${key}.json`);
+      if (existsSync(metaPath)) {
+        httpMetadata = JSON.parse(readFileSync(metaPath, 'utf8')).httpMetadata ?? {};
+      }
+    } catch {
+      httpMetadata = {};
+    }
+    return {
+      body: new Response(buffer).body,
+      httpMetadata,
+      size: buffer.length,
+      httpEtag: `"local-${buffer.length}"`,
+      async arrayBuffer() {
+        return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength);
+      },
+    };
+  },
+};
 
 function normalizeParams(params) {
   return params.map((p) => (p === undefined ? null : p));
@@ -116,6 +166,7 @@ export async function handleLocalApi(req, res, next) {
       DB: getDb(),
       APP_ENV: 'dev',
       ADMIN_SETUP_KEY: process.env.ADMIN_SETUP_KEY || 'mathquest-dev-admin',
+      MEDIA: localMediaBucket,
     });
     res.statusCode = webResponse.status;
     webResponse.headers.forEach((value, key) => res.setHeader(key, value));
