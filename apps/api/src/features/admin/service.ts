@@ -62,7 +62,7 @@ export const questionInputSchema = z
     stemMd: latexText(1, 4000, '题干'),
     optionsJson: z.array(latexText(1, 300, '选项')).max(8, '选项最多 8 个').nullable().optional(),
     answer: latexText(1, 600, '答案'),
-    solutionMd: latexText(1, 8000, '解析'),
+    solutionMd: latexText(1, 20000, '解析'),
     source: optionalLatexText(80, '来源'),
     tags: z.array(z.string().trim().min(1).max(30)).max(20, '标签最多 20 个').default([]),
     status: contentStatus.default('draft'),
