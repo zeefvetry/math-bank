@@ -20,6 +20,7 @@ import { QuestionCard } from '../components/QuestionCard';
 
 interface Filters {
   kpId: string;
+  source: string;
   type: QuestionType | '';
   difficulty: Difficulty | '';
   q: string;
@@ -35,6 +36,7 @@ function readInitialFilters(): Filters {
   const page = Number(params.get('page'));
   return {
     kpId: params.get('kp') ?? '',
+    source: params.get('source') ?? '',
     type: type === 'choice' || type === 'blank' || type === 'solution' ? type : '',
     difficulty:
       difficulty === 'basic' || difficulty === 'intermediate' || difficulty === 'challenge'
@@ -48,6 +50,7 @@ function readInitialFilters(): Filters {
 function syncUrl(filters: Filters): void {
   const params = new URLSearchParams();
   if (filters.kpId) params.set('kp', filters.kpId);
+  if (filters.source) params.set('source', filters.source);
   if (filters.type) params.set('type', filters.type);
   if (filters.difficulty) params.set('difficulty', filters.difficulty);
   if (filters.q.trim()) params.set('q', filters.q.trim());
@@ -63,6 +66,7 @@ export function QuestionBankPage() {
   const [filters, setFilters] = useState<Filters>(readInitialFilters);
   const [keyword, setKeyword] = useState(filters.q);
   const [knowledgePoints, setKnowledgePoints] = useState<KnowledgePoint[]>([]);
+  const [sources, setSources] = useState<string[]>([]);
   const [result, setResult] = useState<QuestionListResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -74,6 +78,10 @@ export function QuestionBankPage() {
       .knowledgePoints()
       .then(setKnowledgePoints)
       .catch(() => setKnowledgePoints([]));
+    api
+      .questionSources()
+      .then(setSources)
+      .catch(() => setSources([]));
   }, []);
 
   useEffect(() => {
@@ -91,6 +99,7 @@ export function QuestionBankPage() {
     api
       .questions({
         kpId: filters.kpId || undefined,
+        source: filters.source || undefined,
         type: filters.type || undefined,
         difficulty: filters.difficulty || undefined,
         q: filters.q || undefined,
@@ -120,12 +129,12 @@ export function QuestionBankPage() {
 
   const reset = () => {
     setKeyword('');
-    setFilters({ kpId: '', type: '', difficulty: '', q: '', page: 1 });
+    setFilters({ kpId: '', source: '', type: '', difficulty: '', q: '', page: 1 });
   };
 
   const totalPages = result ? Math.max(1, Math.ceil(result.total / PAGE_SIZE)) : 1;
-  const activeFilterCount = Number(Boolean(filters.kpId)) + Number(Boolean(filters.type)) +
-    Number(Boolean(filters.difficulty)) + Number(Boolean(filters.q));
+  const activeFilterCount = Number(Boolean(filters.kpId)) + Number(Boolean(filters.source)) +
+    Number(Boolean(filters.type)) + Number(Boolean(filters.difficulty)) + Number(Boolean(filters.q));
 
   const filterPanel = (
     <div className="space-y-6">
@@ -171,6 +180,40 @@ export function QuestionBankPage() {
           ))}
         </div>
       </div>
+
+      {sources.length > 0 && (
+        <div>
+          <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted">来源</h3>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => update({ source: '' })}
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                filters.source === ''
+                  ? 'border-accent bg-accent/10 text-accent'
+                  : 'border-line bg-surface text-muted hover:text-ink'
+              }`}
+            >
+              全部来源
+            </button>
+            {sources.map((source) => (
+              <button
+                key={source}
+                type="button"
+                onClick={() => update({ source })}
+                title={source}
+                className={`max-w-full break-words rounded-lg border px-2.5 py-1.5 text-left text-xs font-medium transition-colors ${
+                  filters.source === source
+                    ? 'border-accent bg-accent/10 text-accent'
+                    : 'border-line bg-surface text-muted hover:text-ink'
+                }`}
+              >
+                {source}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div>
         <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted">题型</h3>
@@ -224,7 +267,7 @@ export function QuestionBankPage() {
               精选题库
             </h1>
             <p className="mt-2 text-sm text-muted">
-              按知识板块、题型与难度精准定位，公式与解析逐题可查。
+              按知识板块、来源、题型与难度精准定位，公式与解析逐题可查。
             </p>
           </div>
           <div className="text-sm text-muted">
@@ -239,7 +282,7 @@ export function QuestionBankPage() {
               type="search"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              placeholder="搜索题干、答案、知识点或标签…"
+              placeholder="搜索题干、答案、知识点、标签或来源…"
               aria-label="搜索题目"
               className="w-full rounded-xl border border-line bg-surface py-3 pl-10 pr-4 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
             />

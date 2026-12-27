@@ -5,6 +5,7 @@ import { mapQuestion, QUESTION_SELECT, type QuestionRow } from '../../lib/questi
 
 export const questionQuerySchema = z.object({
   kpId: z.string().max(64).optional(),
+  source: z.string().trim().max(120).optional(),
   type: z.enum(['choice', 'blank', 'solution']).optional(),
   difficulty: z.enum(['basic', 'intermediate', 'challenge']).optional(),
   q: z.string().trim().max(100).optional(),
@@ -43,7 +44,7 @@ export async function listQuestions(
 ): Promise<{ items: Question[]; total: number; page: number; pageSize: number }> {
   const parsed = questionQuerySchema.safeParse(rawQuery);
   if (!parsed.success) throw badRequest(parsed.error.issues[0]?.message ?? '筛选参数无效');
-  const { kpId, type, difficulty, q, page, pageSize } = parsed.data;
+  const { kpId, source, type, difficulty, q, page, pageSize } = parsed.data;
 
   // 公开题库只返回已发布内容，草稿仅管理后台可见
   const clauses: string[] = ["q.status = 'published'"];
@@ -51,6 +52,10 @@ export async function listQuestions(
   if (kpId) {
     clauses.push('q.kp_id = ?');
     params.push(kpId);
+  }
+  if (source) {
+    clauses.push('q.source = ?');
+    params.push(source);
   }
   if (type) {
     clauses.push('q.type = ?');
@@ -61,9 +66,11 @@ export async function listQuestions(
     params.push(difficulty);
   }
   if (q) {
-    clauses.push('(q.stem_md LIKE ? OR q.answer LIKE ? OR q.solution_md LIKE ? OR q.tags_json LIKE ?)');
+    clauses.push(
+      '(q.stem_md LIKE ? OR q.answer LIKE ? OR q.solution_md LIKE ? OR q.tags_json LIKE ? OR q.source LIKE ?)',
+    );
     const pattern = `%${q}%`;
-    params.push(pattern, pattern, pattern, pattern);
+    params.push(pattern, pattern, pattern, pattern, pattern);
   }
   const where = `WHERE ${clauses.join(' AND ')}`;
   const countSql = `SELECT COUNT(*) AS total FROM questions q ${where}`;
@@ -82,6 +89,13 @@ export async function listQuestions(
     page,
     pageSize,
   };
+}
+
+export async function listQuestionSources(db: D1Database): Promise<string[]> {
+  const result = await db
+    .prepare("SELECT DISTINCT source FROM questions WHERE status = 'published' ORDER BY source")
+    .all<{ source: string }>();
+  return (result.results ?? []).map((row) => row.source).filter(Boolean);
 }
 
 export async function getQuestionById(db: D1Database, id: string): Promise<Question> {

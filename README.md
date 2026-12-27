@@ -10,6 +10,7 @@
 - [x] Phase 4：刷题模式（顺序/随机、即时判分、答题卡、进度保存）、错题本/收藏夹与学习统计
 - [x] Phase 5：GitHub Actions CI/CD、Cloudflare 全栈部署与线上验收脚本
 - [x] 题库扩展：35 题（新增指数对数比较大小 5 题）与 6 张“方法卡片”（指数对数放缩技巧，独立页面 `#/methods`）
+- [x] 题库筛选增强：按来源一键筛选（`GET /api/questions/sources` 动态汇总已发布来源，支持 `?source=` 与深链 `#/bank?source=...`），关键词搜索覆盖来源字段
 - [x] 管理后台：题目/方法卡片编辑与发布（草稿/发布/下架）、注册用户信息与学习情况、管理员重置用户密码、用户自助修改密码（`#/admin`）
 - [x] 访问控制：题库、方法卡片、刷题、错题本与学习统计仅限注册登录用户使用（服务端强制鉴权 + 前端统一登录引导），未登录仅可浏览落地页与登录/注册
 - [x] 图片与公式录入：R2 题目配图上传（`math-quest-media`，登录可见）、MathLive 可视化公式面板与符号键盘、拍照/上传图片经 Workers AI 识别为 LaTeX（后台 `#/admin` 题目与方法卡片编辑器）
@@ -74,7 +75,8 @@ D1 迁移（在支持 workerd 的环境）：
 | --- | --- | --- |
 | GET | `/api/health`、`/api/ready` | 健康检查与 D1 就绪检查 |
 | GET | `/api/knowledge-points` | 知识点列表（需登录） |
-| GET | `/api/questions` | 支持 `kpId/type/difficulty/q/page/pageSize`（需登录） |
+| GET | `/api/questions` | 支持 `kpId/source/type/difficulty/q/page/pageSize`（需登录；`q` 同时匹配题干、答案、解析、标签与来源） |
+| GET | `/api/questions/sources` | 已发布题目的来源列表（用于题库「来源」一键筛选，需登录） |
 | GET | `/api/questions/:id` | 题目详情（需登录） |
 | GET | `/api/methods` | 方法卡片列表（结构化的解题方法/放缩技巧，需登录） |
 | GET | `/api/media/*` | 读取 R2 中的题目/方法配图（需登录，仅允许 `questions/<uuid>.<ext>`） |

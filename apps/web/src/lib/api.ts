@@ -74,6 +74,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export interface QuestionFilters {
   kpId?: string;
+  source?: string;
   type?: QuestionType;
   difficulty?: Difficulty;
   q?: string;
@@ -189,6 +190,7 @@ export const api = {
     };
   },
   question: (id: string) => request<Question>(`/questions/${encodeURIComponent(id)}`),
+  questionSources: () => request<string[]>('/questions/sources'),
 
   favorites: () => request<Question[]>('/favorites'),
   addFavorite: (questionId: string) =>

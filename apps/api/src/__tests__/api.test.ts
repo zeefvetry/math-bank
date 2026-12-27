@@ -91,7 +91,12 @@ describe('questions API', () => {
   });
 
   it('requires login for knowledge points, bank list and question detail', async () => {
-    for (const path of ['/api/knowledge-points', '/api/questions', '/api/questions/func-03']) {
+    for (const path of [
+      '/api/knowledge-points',
+      '/api/questions',
+      '/api/questions/sources',
+      '/api/questions/func-03',
+    ]) {
       const res = await request(path);
       expect(res.status).toBe(401);
       expect((await json(res)).error.code).toBe('UNAUTHORIZED');
@@ -150,6 +155,38 @@ describe('questions API', () => {
 
     const search = await json(await request('/api/questions?q=椭圆', {}, cookie));
     expect(search.data.some((q: any) => q.id === 'analytic-03')).toBe(true);
+  });
+
+  it('filters by source, lists published sources and searches source names', async () => {
+    const sources = await json(await request('/api/questions/sources', {}, cookie));
+    expect(sources.data).toEqual(expect.arrayContaining(['原创', '元宝分享整理']));
+    expect(sources.data).toHaveLength(2);
+
+    const original = await json(
+      await request('/api/questions?source=原创&pageSize=50', {}, cookie),
+    );
+    expect(original.data).toHaveLength(30);
+    expect(original.meta.total).toBe(30);
+    expect(original.data.every((q: any) => q.source === '原创')).toBe(true);
+
+    const shared = await json(
+      await request('/api/questions?source=元宝分享整理&pageSize=50', {}, cookie),
+    );
+    expect(shared.data).toHaveLength(5);
+    expect(shared.data.every((q: any) => q.source === '元宝分享整理')).toBe(true);
+
+    const byKeyword = await json(
+      await request('/api/questions?q=元宝分享整理&pageSize=50', {}, cookie),
+    );
+    expect(byKeyword.data).toHaveLength(5);
+
+    const combined = await json(
+      await request('/api/questions?source=原创&kpId=kp-func&pageSize=50', {}, cookie),
+    );
+    expect(combined.data).toHaveLength(5);
+    expect(
+      combined.data.every((q: any) => q.source === '原创' && q.kpId === 'kp-func'),
+    ).toBe(true);
   });
 
   it('rejects invalid query parameters', async () => {

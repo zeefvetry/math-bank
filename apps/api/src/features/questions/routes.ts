@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { ok } from '../../lib/response';
 import type { AppEnv } from '../../middleware';
 import { requireUser } from '../auth/middleware';
-import { getQuestionById, listKnowledgePoints, listQuestions } from './service';
+import { getQuestionById, listKnowledgePoints, listQuestions, listQuestionSources } from './service';
 
 export const questionRoutes = new Hono<AppEnv>();
 
@@ -20,6 +20,11 @@ questionRoutes.get('/questions', async (c) => {
     pageSize: result.pageSize,
     total: result.total,
   });
+});
+
+questionRoutes.get('/questions/sources', async (c) => {
+  requireUser(c);
+  return ok(c, await listQuestionSources(c.env.DB));
 });
 
 questionRoutes.get('/questions/:id', async (c) => {
