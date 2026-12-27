@@ -138,6 +138,14 @@ await check('管理接口要求管理员身份', async () => {
     body: JSON.stringify({ setupKey: 'invalid-probe' }),
   });
   assert(setup.status === 401, `未登录调用激活接口应返回 401，实际 ${setup.status}`);
+  const importProbe = await fetchWithRetry('/api/admin/import', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content: '[]', dryRun: true }),
+  });
+  assert(importProbe.status === 401, `未登录调用批量导入接口应返回 401，实际 ${importProbe.status}`);
+  const importPayload = await importProbe.json().catch(() => null);
+  assert(importPayload?.error?.code === 'UNAUTHORIZED', '批量导入接口错误码异常');
 });
 
 await check('媒体读取、图片上传与 OCR 接口鉴权', async () => {

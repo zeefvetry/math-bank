@@ -1433,3 +1433,380 @@ describe('media upload, serving and OCR API', () => {
     expect(media.store.has(uploaded.key)).toBe(true);
   });
 });
+
+describe('admin batch import API', () => {
+  async function setupAdmin(email: string): Promise<string> {
+    const reg = await request('/api/auth/register', {
+      method: 'POST',
+      json: { email, password: 'Math2026abc', displayName: '导入管理员' },
+    });
+    const cookie = sessionCookie(reg);
+    const res = await request(
+      '/api/admin/setup',
+      { method: 'POST', json: { setupKey: 'mathquest-dev-admin' } },
+      cookie,
+    );
+    expect(res.status).toBe(200);
+    return cookie;
+  }
+
+  function blankQuestion(id: string, overrides: Record<string, unknown> = {}) {
+    return {
+      id,
+      kpId: 'kp-func',
+      type: 'blank',
+      difficulty: 'basic',
+      stemMd: '若 $x+1=2$，则 $x=$ ________。',
+      answer: '1',
+      solutionMd: '移项得 $x=1$。',
+      source: '批量导入',
+      tags: ['测试'],
+      ...overrides,
+    };
+  }
+
+  it('guards import route by role', async () => {
+    const anon = await request('/api/admin/import', {
+      method: 'POST',
+      json: { content: '[]' },
+    });
+    expect(anon.status).toBe(401);
+    const reader = await registerUser('import-reader@example.com');
+    const forbidden = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: '[]' } },
+      reader,
+    );
+    expect(forbidden.status).toBe(403);
+    expect((await json(forbidden)).error.code).toBe('FORBIDDEN');
+  });
+
+  it('previews and imports JSON drafts with generated IDs and forced draft status', async () => {
+    const cookie = await setupAdmin('admin-import-json@example.com');
+    const payload = {
+      questions: [
+        {
+          id: 'imp-json-q1',
+          kpId: 'kp-func',
+          type: 'choice',
+          difficulty: 'basic',
+          stemMd: '若 $x^2=4$，则 $x=$（  ）',
+          optionsJson: ['$2$', '$-2$', '$\\pm 2$', '$4$'],
+          answer: 'C',
+          solutionMd: '由 $x^2=4$ 得 $x=\\pm 2$。',
+          source: '批量导入测试',
+          tags: ['方程', '方程'],
+          status: 'published',
+        },
+        {
+          kp_id: 'kp-seq',
+          type: 'blank',
+          difficulty: 'intermediate',
+          stem_md: '等差数列中 $a_1=1$，$d=2$，则 $a_5=$ ________。',
+          answer: '9',
+          solution_md: '$a_5=a_1+4d=1+8=9$。',
+          tags_json: '["数列","数列"]',
+        },
+      ],
+      methods: [
+        {
+          id: 'imp-json-m1',
+          title: '批量导入方法',
+          tagline: '测试用方法卡片',
+          summary: '由 $x^2=4$ 可得 $x=\\pm 2$。',
+          steps: ['写出方程', '开平方'],
+          formulas: [{ latex: 'x^2=a', caption: '开平方' }],
+          exampleMd: '例：$x^2=9$ 的解为 $\\pm 3$。',
+          pitfallMd: '注意正负号。',
+          questionIds: ['imp-json-q1'],
+          sortOrder: 7,
+          status: 'published',
+        },
+      ],
+    };
+
+    const dry = await json(
+      await request(
+        '/api/admin/import',
+        { method: 'POST', json: { content: JSON.stringify(payload), dryRun: true } },
+        cookie,
+      ),
+    );
+    expect(dry.data.dryRun).toBe(true);
+    expect(dry.data.format).toBe('json');
+    expect(dry.data.questions).toEqual({ total: 2, willImport: 2, imported: 0, skipped: 0, failed: 0 });
+    expect(dry.data.methods).toEqual({ total: 1, willImport: 1, imported: 0, skipped: 0, failed: 0 });
+    expect(dry.data.knowledgePoints.total).toBe(0);
+    expect(dry.data.errors).toEqual([]);
+    expect(dry.data.createdIds).toEqual({ questions: [], methods: [], knowledgePoints: [] });
+    expect((await json(await request('/api/admin/questions?q=imp-json-q1', {}, cookie))).meta.total).toBe(0);
+
+    const imported = await json(
+      await request(
+        '/api/admin/import',
+        { method: 'POST', json: { content: JSON.stringify(payload) } },
+        cookie,
+      ),
+    );
+    expect(imported.data.dryRun).toBe(false);
+    expect(imported.data.questions).toEqual({ total: 2, willImport: 2, imported: 2, skipped: 0, failed: 0 });
+    expect(imported.data.methods).toEqual({ total: 1, willImport: 1, imported: 1, skipped: 0, failed: 0 });
+    expect(imported.data.createdIds.questions[0]).toBe('imp-json-q1');
+    expect(imported.data.createdIds.questions[1]).toMatch(/^q-[a-f0-9]{8}$/);
+    expect(imported.data.createdIds.methods).toEqual(['imp-json-m1']);
+
+    const q1 = await json(await request('/api/admin/questions/imp-json-q1', {}, cookie));
+    expect(q1.data.status).toBe('draft');
+    expect(q1.data.tags).toEqual(['方程']);
+    expect(q1.data.source).toBe('批量导入测试');
+    expect(q1.data.optionsJson).toHaveLength(4);
+
+    const generated = await json(
+      await request(`/api/admin/questions/${imported.data.createdIds.questions[1]}`, {}, cookie),
+    );
+    expect(generated.data.kpId).toBe('kp-seq');
+    expect(generated.data.status).toBe('draft');
+    expect(generated.data.source).toBe('原创');
+    expect(generated.data.tags).toEqual(['数列']);
+    expect(generated.data.optionsJson).toBeNull();
+
+    const method = await json(await request('/api/admin/methods/imp-json-m1', {}, cookie));
+    expect(method.data.status).toBe('draft');
+    expect(method.data.sortOrder).toBe(7);
+    expect(method.data.questionIds).toEqual(['imp-json-q1']);
+    expect(method.data.formulas[0].latex).toBe('x^2=a');
+
+    // 草稿不进入公开接口
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(35);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
+    const overview = await json(await request('/api/admin/overview', {}, cookie));
+    expect(overview.data.questions).toEqual({ total: 37, published: 35, draft: 2 });
+    expect(overview.data.methods).toEqual({ total: 7, published: 6, draft: 1 });
+  });
+
+  it('handles knowledge point dependencies, existing IDs and per-item validation errors', async () => {
+    const cookie = await setupAdmin('admin-import-validate@example.com');
+    const payload = {
+      knowledgePoints: [
+        { id: 'kp-new-root', name: '新板块' },
+        { id: 'kp-new-child', name: '新子类', parentId: 'kp-new-root', sortOrder: 2 },
+        { id: 'kp-func', name: '重复已有' },
+        { id: 'kp-bad-parent', name: '父级缺失', parentId: 'kp-missing' },
+      ],
+      questions: [
+        blankQuestion('imp-kp-q1', { kpId: 'kp-new-child' }),
+        blankQuestion('imp-bad-kp-q', { kpId: 'kp-nope' }),
+        blankQuestion('func-01', { stemMd: '尝试覆盖已有题目' }),
+        blankQuestion('imp-bad-choice', {
+          type: 'choice',
+          optionsJson: ['只有一个选项'],
+          answer: 'A',
+        }),
+      ],
+      methods: [
+        { id: 'imp-kp-m1', title: '引用新题', summary: '导语', questionIds: ['imp-kp-q1'] },
+        { id: 'imp-kp-m2', title: '引用缺失题', summary: '导语', questionIds: ['no-such-q'] },
+      ],
+    };
+
+    const res = await json(
+      await request(
+        '/api/admin/import',
+        { method: 'POST', json: { content: JSON.stringify(payload), dryRun: true } },
+        cookie,
+      ),
+    );
+    expect(res.data.knowledgePoints).toEqual({ total: 4, willImport: 2, imported: 0, skipped: 1, failed: 1 });
+    expect(res.data.questions).toEqual({ total: 4, willImport: 1, imported: 0, skipped: 1, failed: 2 });
+    expect(res.data.methods).toEqual({ total: 2, willImport: 1, imported: 0, skipped: 0, failed: 1 });
+    expect(res.data.errors).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: 'knowledgePoint',
+          id: 'kp-bad-parent',
+          message: '父级知识点不存在或存在循环引用：kp-missing',
+        }),
+        expect.objectContaining({ kind: 'question', id: 'imp-bad-kp-q', message: '知识点不存在：kp-nope' }),
+        expect.objectContaining({ kind: 'question', id: 'imp-bad-choice', message: '选择题至少需要 2 个选项' }),
+        expect.objectContaining({ kind: 'method', id: 'imp-kp-m2', message: '关联题目不存在：no-such-q' }),
+      ]),
+    );
+    expect(res.data.skipped).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ kind: 'knowledgePoint', id: 'kp-func', message: '知识点 ID 已存在，已跳过' }),
+        expect.objectContaining({ kind: 'question', id: 'func-01', message: '题目 ID 已存在，已跳过' }),
+      ]),
+    );
+
+    const imported = await json(
+      await request(
+        '/api/admin/import',
+        { method: 'POST', json: { content: JSON.stringify(payload) } },
+        cookie,
+      ),
+    );
+    expect(imported.data.knowledgePoints.imported).toBe(2);
+    expect(imported.data.questions.imported).toBe(1);
+    expect(imported.data.methods.imported).toBe(1);
+    expect(imported.data.createdIds.knowledgePoints).toEqual(['kp-new-root', 'kp-new-child']);
+
+    const kps = await json(await request('/api/knowledge-points', {}, cookie));
+    const child = kps.data.find((item: any) => item.id === 'kp-new-child');
+    expect(child).toMatchObject({ name: '新子类', parentId: 'kp-new-root', sortOrder: 2 });
+    expect(kps.data).toHaveLength(8);
+
+    const importedQuestion = await json(await request('/api/admin/questions/imp-kp-q1', {}, cookie));
+    expect(importedQuestion.data.kpId).toBe('kp-new-child');
+    expect(importedQuestion.data.status).toBe('draft');
+    const method = await json(await request('/api/admin/methods/imp-kp-m1', {}, cookie));
+    expect(method.data.status).toBe('draft');
+
+    // 既有已发布题目未被覆盖
+    const existing = await json(await request('/api/questions/func-01', {}, cookie));
+    expect(existing.data.stemMd).not.toBe('尝试覆盖已有题目');
+    expect(existing.data.status).toBe('published');
+  });
+
+  it('rejects duplicate IDs in one payload and reports malformed input', async () => {
+    const cookie = await setupAdmin('admin-import-errors@example.com');
+
+    const duplicate = await json(
+      await request(
+        '/api/admin/import',
+        {
+          method: 'POST',
+          json: {
+            content: JSON.stringify({
+              questions: [blankQuestion('imp-dup-01'), blankQuestion('imp-dup-01')],
+            }),
+            dryRun: true,
+          },
+        },
+        cookie,
+      ),
+    );
+    expect(duplicate.data.questions).toEqual({ total: 2, willImport: 1, imported: 0, skipped: 0, failed: 1 });
+    expect(duplicate.data.errors[0].message).toContain('题目 ID 在本次导入中重复');
+
+    const badJson = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: '[{"broken": true' } },
+      cookie,
+    );
+    expect(badJson.status).toBe(400);
+    expect((await json(badJson)).error.message).toContain('JSON 解析失败');
+
+    const noFields = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: '{"other": []}' } },
+      cookie,
+    );
+    expect(noFields.status).toBe(400);
+    expect((await json(noFields)).error.message).toContain('未找到 questions');
+
+    const badSuffix = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: 'INSERT INTO questions (id) VALUES (\'x\'); UPDATE questions SET status = \'published\';' } },
+      cookie,
+    );
+    expect(badSuffix.status).toBe(400);
+    expect((await json(badSuffix)).error.message).toContain('仅支持 INSERT');
+
+    const drop = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: 'DROP TABLE questions;' } },
+      cookie,
+    );
+    expect(drop.status).toBe(400);
+
+    const badColumn = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: "INSERT INTO questions (id, nope) VALUES ('x', 'y');" } },
+      cookie,
+    );
+    expect(badColumn.status).toBe(400);
+    expect((await json(badColumn)).error.message).toContain('不存在列 nope');
+
+    const tooMany = Array.from({ length: 201 }, (_, index) => blankQuestion(`imp-limit-${index}`));
+    const overLimit = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: JSON.stringify(tooMany), dryRun: true } },
+      cookie,
+    );
+    expect(overLimit.status).toBe(400);
+    expect((await json(overLimit)).error.message).toContain('单次最多导入 200 道题目');
+  });
+
+  it('parses and imports SQL INSERT statements with LaTeX, escaped quotes and NULLs', async () => {
+    const cookie = await setupAdmin('admin-import-sql@example.com');
+    const sql = String.raw`
+-- SQL 批量导入测试
+INSERT INTO knowledge_points (id, subject, stage, name, parent_id, sort_order) VALUES
+  ('kp-sql-new', '数学', '高中', 'SQL 导入知识点', NULL, 9);
+
+INSERT INTO questions (id, kp_id, type, difficulty, stem_md, options_json, answer, solution_md, source, tags_json, status)
+VALUES
+  ('imp-sql-q1', 'kp-sql-new', 'blank', 'basic', '计算 $\frac{1}{2}+\frac{1}{3}$ 的值。', NULL, '$\frac{5}{6}$', '通分得 $\frac{3}{6}+\frac{2}{6}=\frac{5}{6}$。', 'SQL 试卷''2026''', '["分数","通分"]', 'published'),
+  ('imp-sql-q2', 'kp-func', 'choice', 'intermediate', '函数 $f(x)=\sqrt{x}$ 的定义域是（  ）', '["$[0,+\\infty)$","$(-\\infty,0]$"]', 'A', '根号内非负。', 'SQL 脚本', '["定义域"]', 'draft');
+
+/* 方法卡片引用同一批导入的题目 */
+INSERT OR IGNORE INTO methods (id, title, tagline, summary, steps_json, formulas_json, example_md, pitfall_md, question_ids_json, sort_order)
+VALUES ('imp-sql-m1', 'SQL 导入方法', '含公式', '导语含 $a^2+b^2=c^2$。', '["第一步","第二步"]', '[{"latex":"a^2+b^2=c^2","caption":"勾股定理"}]', '例：$3^2+4^2=5^2$。', '注意斜边最大。', '["imp-sql-q1"]', 3);
+`;
+
+    const dry = await json(
+      await request(
+        '/api/admin/import',
+        { method: 'POST', json: { content: sql, format: 'auto', dryRun: true } },
+        cookie,
+      ),
+    );
+    expect(dry.data.format).toBe('sql');
+    expect(dry.data.knowledgePoints).toEqual({ total: 1, willImport: 1, imported: 0, skipped: 0, failed: 0 });
+    expect(dry.data.questions).toEqual({ total: 2, willImport: 2, imported: 0, skipped: 0, failed: 0 });
+    expect(dry.data.methods).toEqual({ total: 1, willImport: 1, imported: 0, skipped: 0, failed: 0 });
+    expect(dry.data.errors).toEqual([]);
+    expect((await json(await request('/api/admin/questions?q=imp-sql', {}, cookie))).meta.total).toBe(0);
+
+    const imported = await json(
+      await request('/api/admin/import', { method: 'POST', json: { content: sql } }, cookie),
+    );
+    expect(imported.data.createdIds).toEqual({
+      questions: ['imp-sql-q1', 'imp-sql-q2'],
+      methods: ['imp-sql-m1'],
+      knowledgePoints: ['kp-sql-new'],
+    });
+
+    const q1 = await json(await request('/api/admin/questions/imp-sql-q1', {}, cookie));
+    expect(q1.data.kpId).toBe('kp-sql-new');
+    expect(q1.data.status).toBe('draft');
+    expect(q1.data.stemMd).toBe('计算 $\\frac{1}{2}+\\frac{1}{3}$ 的值。');
+    expect(q1.data.answer).toBe('$\\frac{5}{6}$');
+    expect(q1.data.source).toBe("SQL 试卷'2026'");
+    expect(q1.data.tags).toEqual(['分数', '通分']);
+    expect(q1.data.optionsJson).toBeNull();
+
+    const q2 = await json(await request('/api/admin/questions/imp-sql-q2', {}, cookie));
+    expect(q2.data.optionsJson).toEqual(['$[0,+\\infty)$', '$(-\\infty,0]$']);
+    expect(q2.data.status).toBe('draft');
+
+    const method = await json(await request('/api/admin/methods/imp-sql-m1', {}, cookie));
+    expect(method.data.status).toBe('draft');
+    expect(method.data.sortOrder).toBe(3);
+    expect(method.data.questionIds).toEqual(['imp-sql-q1']);
+    expect(method.data.steps).toEqual(['第一步', '第二步']);
+    expect(method.data.formulas[0]).toEqual({ latex: 'a^2+b^2=c^2', caption: '勾股定理' });
+
+    // 导入后仍为草稿，公开端不可见
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(35);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
+
+    // SQL 中不支持事务控制等非 INSERT 语句
+    const transaction = await request(
+      '/api/admin/import',
+      { method: 'POST', json: { content: "BEGIN TRANSACTION; INSERT INTO questions (id) VALUES ('x'); COMMIT;" } },
+      cookie,
+    );
+    expect(transaction.status).toBe(400);
+  });
+});

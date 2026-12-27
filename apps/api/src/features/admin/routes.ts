@@ -4,6 +4,7 @@ import { ok } from '../../lib/response';
 import type { AppEnv } from '../../middleware';
 import { requireAdmin, requireUser } from '../auth/middleware';
 import { recognizeFormula, uploadImage } from '../media/service';
+import { importAdminDrafts } from './import';
 import {
   activateAdmin,
   createAdminMethod,
@@ -73,6 +74,14 @@ adminRoutes.post('/ocr', async (c) => {
   const file = formFile(form, ['image', 'file']);
   if (!file) throw badRequest('请选择要识别的题目图片');
   return ok(c, await recognizeFormula(c.env, c.get('config').ocrModel, file));
+});
+
+// ---------- 批量导入（JSON / SQL 生成草稿） ----------
+
+adminRoutes.post('/import', async (c) => {
+  requireAdmin(c);
+  const body = await readJson(c);
+  return ok(c, await importAdminDrafts(c.env, body));
 });
 
 // ---------- 题目管理 ----------

@@ -13,6 +13,7 @@
 - [x] 管理后台：题目/方法卡片编辑与发布（草稿/发布/下架）、注册用户信息与学习情况、管理员重置用户密码、用户自助修改密码（`#/admin`）
 - [x] 访问控制：题库、方法卡片、刷题、错题本与学习统计仅限注册登录用户使用（服务端强制鉴权 + 前端统一登录引导），未登录仅可浏览落地页与登录/注册
 - [x] 图片与公式录入：R2 题目配图上传（`math-quest-media`，登录可见）、MathLive 可视化公式面板与符号键盘、拍照/上传图片经 Workers AI 识别为 LaTeX（后台 `#/admin` 题目与方法卡片编辑器）
+- [x] 批量导入：后台「批量导入」支持粘贴/上传 JSON 或 SQL（`INSERT INTO questions / methods / knowledge_points`），校验预览后批量生成草稿（`#/admin?tab=import`）
 
 ## 目录结构
 
@@ -88,6 +89,7 @@ D1 迁移（在支持 workerd 的环境）：
 | GET | `/api/admin/overview` | 管理概览（用户、题目/方法发布状态、作答、错题、收藏统计） |
 | POST | `/api/admin/uploads` | 上传题目/方法配图到 R2（multipart 字段 `file`；PNG/JPG/WebP/GIF，≤5MB，按文件头校验真实格式） |
 | POST | `/api/admin/ocr` | 图片转 LaTeX（multipart 字段 `image` 或 `file`；Workers AI 视觉模型识别后清理为纯 LaTeX 源码） |
+| POST | `/api/admin/import` | 批量导入 JSON / SQL 生成草稿（`{ content, format?: 'auto'\|'json'\|'sql', dryRun?: boolean }`；`dryRun: true` 仅校验预览；上限 200 题 / 50 方法卡片 / 50 知识点、2 MB） |
 | GET/POST/PUT/DELETE | `/api/admin/questions`、`/api/admin/questions/:id` | 题目管理（查询 `q/status/kpId/type/difficulty/page/pageSize`，创建/编辑/删除） |
 | PATCH | `/api/admin/questions/:id/status` | 题目发布 / 下架（转草稿） |
 | GET/POST/PUT/DELETE | `/api/admin/methods`、`/api/admin/methods/:id` | 方法卡片管理（创建/编辑/删除） |
@@ -96,7 +98,7 @@ D1 迁移（在支持 workerd 的环境）：
 | PATCH | `/api/admin/users/:id/role` | 调整用户角色（user / admin） |
 | POST | `/api/admin/users/:id/reset-password` | 管理员重置用户密码（该用户全部会话失效） |
 
-除健康检查（`/api/health`、`/api/ready`）与登录/注册/登出等认证接口外，所有业务接口（知识点、题库、方法卡片、刷题、错题本、学习统计、媒体图片、管理后台）均需登录，未登录返回 401 `UNAUTHORIZED`；服务端按 `user_id` 严格隔离；`/api/admin/*` 除 `/setup` 外均需管理员角色（普通用户返回 403 `FORBIDDEN`，未登录返回 401）。媒体对象仅允许管理端生成的 `questions/<uuid>.<ext>` 键；未绑定 R2（MEDIA）或 Workers AI（AI）时分别返回 503 `SERVICE_UNAVAILABLE`；识别上游异常返回 502 `UPSTREAM_ERROR`。认证采用 Web Crypto PBKDF2 加盐哈希、D1 sessions 与 HttpOnly Cookie，`APP_ENV=prod` 时强制 Turnstile 验证。题库/方法卡片接口仅返回 `status = 'published'` 的内容；草稿仅管理接口可见；下架（转草稿）保留用户已有作答/错题/收藏记录；已有作答记录的题目禁止硬删除（409）。更新题目/方法卡片时被移除或替换的配图、以及删除题目/方法卡片时携带的配图，会在数据库确认已不被任何题目或方法卡片引用后自动从 R2 删除（多内容共用同一图片时保留；删除接口返回 `mediaDeleted` 数量；未绑定 R2 或删除失败只记录日志，不影响内容保存与删除）。前端对 `#/bank`、`#/methods`、`#/questions/:id`、`#/practice`、`#/library`、`#/stats` 统一包裹登录校验，未登录显示登录/注册引导，登录状态失效时自动回到引导页。
+除健康检查（`/api/health`、`/api/ready`）与登录/注册/登出等认证接口外，所有业务接口（知识点、题库、方法卡片、刷题、错题本、学习统计、媒体图片、管理后台）均需登录，未登录返回 401 `UNAUTHORIZED`；服务端按 `user_id` 严格隔离；`/api/admin/*` 除 `/setup` 外均需管理员角色（普通用户返回 403 `FORBIDDEN`，未登录返回 401）。媒体对象仅允许管理端生成的 `questions/<uuid>.<ext>` 键；未绑定 R2（MEDIA）或 Workers AI（AI）时分别返回 503 `SERVICE_UNAVAILABLE`；识别上游异常返回 502 `UPSTREAM_ERROR`。认证采用 Web Crypto PBKDF2 加盐哈希、D1 sessions 与 HttpOnly Cookie，`APP_ENV=prod` 时强制 Turnstile 验证。题库/方法卡片接口仅返回 `status = 'published'` 的内容；草稿仅管理接口可见；下架（转草稿）保留用户已有作答/错题/收藏记录；已有作答记录的题目禁止硬删除（409）。更新题目/方法卡片时被移除或替换的配图、以及删除题目/方法卡片时携带的配图，会在数据库确认已不被任何题目或方法卡片引用后自动从 R2 删除（多内容共用同一图片时保留；删除接口返回 `mediaDeleted` 数量；未绑定 R2 或删除失败只记录日志，不影响内容保存与删除）。前端对 `#/bank`、`#/methods`、`#/questions/:id`、`#/practice`、`#/library`、`#/stats` 统一包裹登录校验，未登录显示登录/注册引导，登录状态失效时自动回到引导页。批量导入接口只解析白名单 `INSERT INTO questions / methods / knowledge_points ... VALUES` 字面量（不执行原始 SQL，拒绝 UPDATE/DELETE/DROP 等语句），复用现有 Zod 校验与参数绑定写入；所有导入内容强制 `status = 'draft'`，已存在 ID 跳过且不覆盖已有内容；条目级错误逐条返回，不影响同批其他有效条目导入。
 
 ## 环境变量
 
@@ -153,8 +155,9 @@ D1（`math-quest-db`）、KV（`math-quest-sessions`）与 R2（`math-quest-medi
 入口：登录任意账号后打开 `#/admin`（管理员在导航栏也会看到「管理」入口；桌面端导航右侧的钥匙按钮与移动端菜单可随时修改密码）。
 
 1. **首次激活管理员**：用需要成为管理员的账号登录 → 打开 `#/admin` → 在「激活管理员权限」表单输入管理员激活码（本地 dev 默认 `mathquest-dev-admin`；线上在 Cloudflare Workers 构建/部署日志中搜索「管理员激活码」，或在自己显式配置的 `ADMIN_SETUP_KEY` 环境变量中查看）→ 提交后立即成为管理员。激活码比较采用常量时间比较，已为管理员时重复激活幂等返回。
-2. **标签页**：`#/admin?tab=overview|questions|methods|users|password`，可直接深链访问。
+2. **标签页**：`#/admin?tab=overview|questions|import|methods|users|password`，可直接深链访问。
    - **概览**：注册用户数、管理员数、题目三态（总数/已发布/草稿）、方法卡片三态、累计作答、错题本条目、收藏记录，可点击跳转到对应标签；有草稿时显示提醒横条。
+   - **批量导入（`#/admin?tab=import`）**：粘贴或上传 `.json` / `.sql` 文件（也可点「填入 JSON 示例 / SQL 示例」参考格式），先「校验预览」查看各类可导入/跳过/失败数量及逐条错误，再确认「导入为草稿」。JSON 支持题目数组或 `{ knowledgePoints, questions, methods }` 对象（字段与后台接口一致，同时兼容 D1 `snake_case` 字段；可选 `id` 未填时自动生成）；SQL 仅解析 `INSERT INTO questions / methods / knowledge_points ... VALUES ...`（支持单条多行值、`''` 转义与 NULL，LaTeX 字符串按 SQLite 规则保留单反斜杠）。所有内容强制保存为草稿，已存在 ID 跳过不覆盖，知识点需已存在或在同批中提供、方法卡片关联题目需已存在或在同批中导入；单次上限 200 道题、50 张方法卡片、50 个知识点与 2 MB 内容，不支持执行任意 SQL、不自动上传图片。导入成功后可直接跳转到「题目管理 / 方法卡片」逐条核对并发布。
    - **题目管理**：按关键词/状态/知识点/题型/难度筛选与分页；新建、编辑（左侧表单 + 右侧 KaTeX 实时预览，选择题可动态增删选项）；发布、下架、删除。新建默认草稿，发布后才在公开题库/刷题/错题本/收藏中可见；已有作答记录的题目不可硬删除（提示改为下架）。题干与解析文本框上方提供 LaTeX 快捷符号栏（分式、根号、上下标、不等式、三角函数、log/lim、$$ 块级公式等），支持 `$...$` 行内公式、`$$...$$` 独立公式、多行换行。
    - **公式面板（MathLive）**：题干、解析以及方法卡片的导语/步骤/小例子/易错提醒可点击工具栏「公式面板」或「图片识别」；方法卡片关键公式行右侧也有 ∑ / 📷 按钮。公式面板提供 MathLive 可视化编辑框与虚拟公式键盘（分式、根号、上下标、希腊字母、积分、矩阵等），实时 KaTeX 预览与 LaTeX 源码双向同步，并可选择「插入行内公式 $...$」或「插入独立公式 $$...$$」。MathLive 及其样式/字体按需懒加载（约 230KB gzip），仅管理员打开面板时下载，不访问外部 CDN。
    - **拍照 / 图片识别转 LaTeX**：公式面板的「拍照 / 图片识别」页支持选择图片、移动端调用相机、拖拽或粘贴剪贴板图片；前端自动压缩到最长边 1600px 后上传 `POST /api/admin/ocr`，由 Workers AI 视觉模型识别并清理为纯 LaTeX（自动去掉代码围栏、说明文字、`$` 定界符并还原误双重转义的常见命令），填入编辑器供核对后插入；可在 `OCR_MODEL` 覆盖模型。
@@ -171,7 +174,7 @@ D1（`math-quest-db`）、KV（`math-quest-sessions`）与 R2（`math-quest-medi
 npm run verify:prod -- https://math-bank.<subdomain>.workers.dev
 ```
 
-检查首页与 PWA 图标、`_headers` 安全响应头（CSP / HSTS / nosniff）、`/api/health` 环境标识（`prod` 或 `staging`，可用 `EXPECT_ENV=prod` 强制）、D1 就绪与 6 个知识点、未登录访问题库/知识点/方法卡片返回 401、同源认证 Cookie 与 `no-store`、管理接口鉴权（`/api/admin/overview`、`/api/admin/setup` 未登录 401）、媒体读取/上传/OCR 鉴权（`/api/media/*`、`/api/admin/uploads`、`/api/admin/ocr` 未登录 401，共 9 项）。部署脚本另有 4 项单测（`npm run test:scripts`），校验生产配置保留 R2 `MEDIA` 与 AI 绑定。
+检查首页与 PWA 图标、`_headers` 安全响应头（CSP / HSTS / nosniff）、`/api/health` 环境标识（`prod` 或 `staging`，可用 `EXPECT_ENV=prod` 强制）、D1 就绪与 6 个知识点、未登录访问题库/知识点/方法卡片返回 401、同源认证 Cookie 与 `no-store`、管理接口鉴权（`/api/admin/overview`、`/api/admin/setup`、`/api/admin/import` 未登录 401）、媒体读取/上传/OCR 鉴权（`/api/media/*`、`/api/admin/uploads`、`/api/admin/ocr` 未登录 401，共 9 项）。部署脚本另有 4 项单测（`npm run test:scripts`），校验生产配置保留 R2 `MEDIA` 与 AI 绑定。
 
 ## 已知限制
 

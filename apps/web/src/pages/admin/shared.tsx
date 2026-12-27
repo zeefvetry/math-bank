@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react';
 import { CONTENT_STATUS_LABELS, type ContentStatus } from '@math-quest/shared';
 
-export type AdminTab = 'overview' | 'questions' | 'methods' | 'users' | 'password';
+export type AdminTab = 'overview' | 'questions' | 'import' | 'methods' | 'users' | 'password';
 
 export const inputClass =
   'w-full rounded-xl border border-line bg-surface-soft/60 px-3 py-2 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none';

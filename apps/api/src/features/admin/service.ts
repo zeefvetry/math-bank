@@ -332,7 +332,7 @@ async function assertKnowledgePointExists(db: D1Database, kpId: string): Promise
   if (!row) throw badRequest('知识点不存在');
 }
 
-function normalizeQuestionInput(input: z.infer<typeof questionInputSchema>) {
+export function normalizeQuestionInput(input: z.infer<typeof questionInputSchema>) {
   const tags = [...new Set(input.tags.map((t) => t.trim()).filter(Boolean))];
   const options = input.type === 'choice' ? (input.optionsJson ?? []).map((o) => o.trim()) : null;
   return {
@@ -571,7 +571,7 @@ async function assertQuestionsExist(db: D1Database, questionIds: string[]): Prom
   }
 }
 
-function normalizeMethodInput(input: z.infer<typeof methodInputSchema>) {
+export function normalizeMethodInput(input: z.infer<typeof methodInputSchema>) {
   const questionIds = [...new Set(input.questionIds.map((id) => id.trim()).filter(Boolean))];
   const formulas = input.formulas.map((f) => ({
     latex: f.latex,

@@ -6,12 +6,14 @@ import {
   Lightbulb,
   Loader2,
   ShieldCheck,
+  Upload,
   Users,
 } from 'lucide-react';
 import { USER_ROLE_LABELS } from '@math-quest/shared';
 import { useAuth } from '../auth/AuthProvider';
 import { ChangePasswordForm } from '../components/ChangePasswordForm';
 import { api, ApiError } from '../lib/api';
+import { AdminImport } from './admin/AdminImport';
 import { AdminMethods } from './admin/AdminMethods';
 import { AdminOverview } from './admin/AdminOverview';
 import { AdminQuestions } from './admin/AdminQuestions';
@@ -21,6 +23,7 @@ import { ErrorNotice, LoadingBlock, inputClass, type AdminTab } from './admin/sh
 const TABS: Array<{ id: AdminTab; label: string; icon: typeof LayoutDashboard }> = [
   { id: 'overview', label: '概览', icon: LayoutDashboard },
   { id: 'questions', label: '题目管理', icon: FileText },
+  { id: 'import', label: '批量导入', icon: Upload },
   { id: 'methods', label: '方法卡片', icon: Lightbulb },
   { id: 'users', label: '注册用户', icon: Users },
   { id: 'password', label: '修改密码', icon: KeyRound },
@@ -195,6 +198,12 @@ export function AdminPage() {
               ) : null}
               {tab === 'questions' ? (
                 <AdminQuestions onChanged={() => setOverviewKey((key) => key + 1)} />
+              ) : null}
+              {tab === 'import' ? (
+                <AdminImport
+                  onChanged={() => setOverviewKey((key) => key + 1)}
+                  onNavigate={setTab}
+                />
               ) : null}
               {tab === 'methods' ? (
                 <AdminMethods onChanged={() => setOverviewKey((key) => key + 1)} />

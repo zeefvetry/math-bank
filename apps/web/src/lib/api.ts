@@ -4,6 +4,8 @@ import type {
   ApiResponse,
   ContentStatus,
   Difficulty,
+  ImportRequest,
+  ImportResult,
   KnowledgePoint,
   MethodCard,
   MethodInput,
@@ -305,5 +307,13 @@ export const api = {
         signal: AbortSignal.timeout(90000),
       });
     },
+
+    /** 批量导入 JSON / SQL 生成草稿；dryRun=true 仅校验预览 */
+    importDrafts: (payload: ImportRequest) =>
+      request<ImportResult>('/admin/import', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(120000),
+      }),
   },
 };

@@ -51,6 +51,18 @@ export function createTestDb(): D1Database {
       db.exec(sql);
       return { count: 0, duration: 0 };
     },
+    async batch(statements: Array<{ run: () => unknown }>) {
+      const results: unknown[] = [];
+      db.exec('BEGIN');
+      try {
+        for (const statement of statements) results.push(statement.run());
+        db.exec('COMMIT');
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
+      return results;
+    },
   };
 
   return adapter as unknown as D1Database;

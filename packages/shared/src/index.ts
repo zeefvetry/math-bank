@@ -154,6 +154,53 @@ export interface UploadedImage {
   contentType: string;
 }
 
+/** 管理后台：批量导入来源格式；auto 按内容自动识别 */
+export type ImportFormat = 'auto' | 'json' | 'sql';
+
+export type ImportKind = 'question' | 'method' | 'knowledgePoint';
+
+/** 管理后台：批量导入中单条错误或跳过记录（index 为该类条目中的 0 基序号） */
+export interface ImportIssue {
+  kind: ImportKind;
+  index: number;
+  id: string | null;
+  message: string;
+}
+
+/** 管理后台：批量导入某一类内容的统计 */
+export interface ImportSummary {
+  total: number;
+  /** 校验通过且不存在、可被导入的条数 */
+  willImport: number;
+  /** 实际写入条数（dryRun 时为 0） */
+  imported: number;
+  /** 已存在或写入时被忽略而跳过的条数 */
+  skipped: number;
+  /** 校验失败条数 */
+  failed: number;
+}
+
+export interface ImportResult {
+  dryRun: boolean;
+  format: 'json' | 'sql';
+  questions: ImportSummary;
+  methods: ImportSummary;
+  knowledgePoints: ImportSummary;
+  skipped: ImportIssue[];
+  errors: ImportIssue[];
+  createdIds: {
+    questions: string[];
+    methods: string[];
+    knowledgePoints: string[];
+  };
+}
+
+export interface ImportRequest {
+  content: string;
+  format?: ImportFormat;
+  dryRun?: boolean;
+}
+
 /** 管理后台：图片识别转 LaTeX 结果 */
 export interface OcrResult {
   latex: string;
