@@ -3,6 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { ThemeProvider } from './theme/ThemeProvider';
 import { Navbar } from './components/Navbar';
+import { LandingAuthHero } from './components/LandingAuthHero';
 import { Hero } from './components/Hero';
 import { FeatureGrid } from './components/FeatureGrid';
 import { TopicsBand } from './components/TopicsBand';
@@ -45,7 +46,8 @@ function Shell() {
       <main>
         {route.name === 'home' && (
           <>
-            <Hero onAuthClick={openLogin} />
+            <LandingAuthHero />
+            <Hero />
             <FeatureGrid />
             <TopicsBand />
             <CtaSection onAuthClick={openLogin} />

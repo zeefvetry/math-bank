@@ -3,7 +3,7 @@ import { ArrowRight, BookOpenCheck } from 'lucide-react';
 import { MathCanvas } from './MathCanvas';
 import { QuestionPreview } from './QuestionPreview';
 
-export function Hero({ onAuthClick }: { onAuthClick: () => void }) {
+export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden border-b border-line/70">
       <div className="absolute inset-0 grid-paper opacity-70" />
@@ -41,13 +41,6 @@ export function Hero({ onAuthClick }: { onAuthClick: () => void }) {
                 立即体验题库
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <button
-                type="button"
-                onClick={onAuthClick}
-                className="rounded-full border border-line bg-surface/90 px-6 py-3 text-sm font-semibold text-ink backdrop-blur-sm transition-colors hover:border-accent/40"
-              >
-                登录 / 注册
-              </button>
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted">

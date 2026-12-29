@@ -10,6 +10,7 @@
     <link rel="alternate icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" as="image" href="/jinan-login-poster.webp" />
     <script>
       (function () {
         try {
@@ -21,7 +22,15 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <img
+          src="/jinan-login-static.webp"
+          alt="MathQuest 高中数学题库 · 欢迎登录"
+          style="display: block; width: 100%; max-width: 1280px; margin: 0 auto"
+        />
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

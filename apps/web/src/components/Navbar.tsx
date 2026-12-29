@@ -126,15 +126,7 @@ export function Navbar() {
                 <LogOut className="h-4 w-4" />
               </button>
             </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => openAuth('login')}
-              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface-soft"
-            >
-              登录 / 注册
-            </button>
-          )}
+          ) : null}
           {user ? (
             <a
               href="#/practice"
@@ -214,18 +206,7 @@ export function Navbar() {
                 >
                   退出登录
                 </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    openAuth('login');
-                  }}
-                  className="flex-1 rounded-full border border-line px-4 py-2 text-sm font-medium text-ink"
-                >
-                  登录 / 注册
-                </button>
-              )}
+              ) : null}
               {user ? (
                 <a
                   href="#/practice"
