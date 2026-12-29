@@ -181,6 +181,24 @@
       "key": "questions/b9a00901-0000-4000-8000-000000000003.png",
       "url": "/api/media/questions/b9a00901-0000-4000-8000-000000000003.png",
       "sourcePage": 221
+    },
+    {
+      "name": "histogram",
+      "key": "questions/b10a1001-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b10a1001-0000-4000-8000-000000000001.png",
+      "sourcePage": 242
+    },
+    {
+      "name": "net-tetra",
+      "key": "questions/b10a1001-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b10a1001-0000-4000-8000-000000000002.png",
+      "sourcePage": 233
+    },
+    {
+      "name": "semicircle-line",
+      "key": "questions/b10a1001-0000-4000-8000-000000000003.png",
+      "url": "/api/media/questions/b10a1001-0000-4000-8000-000000000003.png",
+      "sourcePage": 240
     }
   ]
 }
