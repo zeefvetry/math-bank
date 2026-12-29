@@ -1,0 +1,99 @@
+{
+  "source": "千问分享《柯西不等式》",
+  "questions": [
+    {
+      "id": "cauchy-01",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "challenge",
+      "stemMd": "已知实数 $x,y$ 满足 $x^2+2y^2=4$，则 $3x+2y$ 的最大值为 ________。",
+      "optionsJson": null,
+      "answer": "$2\\sqrt{11}$",
+      "solutionMd": "把条件写成平方和 $x^2+(\\sqrt2 y)^2=4$，目标写成 $3\\cdot x+\\sqrt2\\cdot(\\sqrt2 y)$。由柯西不等式，$(x^2+2y^2)\\left[3^2+(\\sqrt2)^2\\right]\\ge(3x+2y)^2$，即 $4\\times11\\ge(3x+2y)^2$，所以 $-2\\sqrt{11}\\le3x+2y\\le2\\sqrt{11}$。当且仅当 $\\dfrac{x}{3}=\\dfrac{\\sqrt2 y}{\\sqrt2}$，即 $x=3y$ 时取等号；结合 $x^2+2y^2=4$ 得 $y=\\dfrac{2}{\\sqrt{11}}$，$x=\\dfrac{6}{\\sqrt{11}}$，故 $3x+2y$ 的最大值为 $2\\sqrt{11}$。",
+      "sourceName": "千问分享整理",
+      "tags": [
+        "柯西不等式",
+        "配凑",
+        "最值"
+      ]
+    },
+    {
+      "id": "cauchy-02",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "challenge",
+      "stemMd": "已知实数 $x,y,z$ 满足 $x+y+z=3$，且 $x,y,z\\ge0$，则 $\\sqrt{x}+\\sqrt{y}+\\sqrt{z}$ 的最大值为 ________。",
+      "optionsJson": null,
+      "answer": "$3$",
+      "solutionMd": "取 $a_1=\\sqrt{x}$，$a_2=\\sqrt{y}$，$a_3=\\sqrt{z}$，$b_1=b_2=b_3=1$。由三元柯西不等式，$(x+y+z)(1^2+1^2+1^2)\\ge(\\sqrt{x}+\\sqrt{y}+\\sqrt{z})^2$，代入 $x+y+z=3$ 得 $9\\ge(\\sqrt{x}+\\sqrt{y}+\\sqrt{z})^2$。又 $\\sqrt{x}+\\sqrt{y}+\\sqrt{z}\\ge0$，所以 $\\sqrt{x}+\\sqrt{y}+\\sqrt{z}\\le3$。当且仅当 $\\dfrac{\\sqrt{x}}{1}=\\dfrac{\\sqrt{y}}{1}=\\dfrac{\\sqrt{z}}{1}$，即 $x=y=z=1$ 时取等号，所以最大值为 $3$。",
+      "sourceName": "千问分享整理",
+      "tags": [
+        "柯西不等式",
+        "根式和",
+        "最值"
+      ]
+    },
+    {
+      "id": "cauchy-03",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知正实数 $x,y$ 满足 $x+y=2$，则 $\\dfrac1x+\\dfrac4y$ 的最小值为 ________。",
+      "optionsJson": null,
+      "answer": "$\\dfrac92$",
+      "solutionMd": "由柯西不等式，$\\left(\\dfrac1x+\\dfrac4y\\right)(x+y)=\\left[\\left(\\dfrac1{\\sqrt{x}}\\right)^2+\\left(\\dfrac2{\\sqrt{y}}\\right)^2\\right]\\left[(\\sqrt{x})^2+(\\sqrt{y})^2\\right]\\ge\\left(\\dfrac1{\\sqrt{x}}\\cdot\\sqrt{x}+\\dfrac2{\\sqrt{y}}\\cdot\\sqrt{y}\\right)^2=(1+2)^2=9$。又 $x+y=2$，所以 $\\dfrac1x+\\dfrac4y\\ge\\dfrac92$。当且仅当 $\\dfrac{1/\\sqrt{x}}{\\sqrt{x}}=\\dfrac{2/\\sqrt{y}}{\\sqrt{y}}$，即 $\\dfrac1x=\\dfrac2y$、$y=2x$ 时取等号，结合 $x+y=2$ 得 $x=\\dfrac23$，$y=\\dfrac43$，故最小值为 $\\dfrac92$。",
+      "sourceName": "千问分享整理",
+      "tags": [
+        "柯西不等式",
+        "权方和",
+        "分式最值"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-152",
+      "title": "柯西不等式：配凑求最值与权方和",
+      "tagline": "平方和乘积 ≥ 乘积和的平方；按条件定 $a_i$，按目标配 $b_i$，分式型消分母",
+      "summary": "柯西不等式（Cauchy 不等式）的代数形式：对任意实数 $a_1,\\cdots,a_n$ 与 $b_1,\\cdots,b_n$，有 $(a_1^2+\\cdots+a_n^2)(b_1^2+\\cdots+b_n^2)\\ge(a_1b_1+\\cdots+a_nb_n)^2$，当且仅当存在常数 $\\lambda$ 使 $a_i=\\lambda b_i$（各 $i$）时取等（$b_i$ 全为 $0$ 时两边均为 $0$，亦取等）。向量形式 $|\\vec{\\alpha}\\cdot\\vec{\\beta}|\\le|\\vec{\\alpha}||\\vec{\\beta}|$ 说明数量积不超过模长之积，等号当且仅当两向量共线；分式形式（权方和）$\\dfrac{a^2}{x}+\\dfrac{b^2}{y}\\ge\\dfrac{(a+b)^2}{x+y}$（$x,y>0$）可由“消分母”直接推出。它把“平方和为定值”的条件与“线性组合、根式和、倒数和”的目标联系起来，是求最值和证明不等式的常用工具。",
+      "steps": [
+        "认结构：条件中出现“平方和” $a_1^2+\\cdots+a_n^2$，目标中出现“乘积和” $a_1b_1+\\cdots+a_nb_n$、一次式、根式和或倒数和时，优先考虑柯西不等式。",
+        "定 $a_i$：把已知定值部分写成平方和 $\\sum a_i^2$，如 $x^2+2y^2=x^2+(\\sqrt2 y)^2$，则 $a_1=x$，$a_2=\\sqrt2 y$。",
+        "配 $b_i$：按目标式的一次项配系数，使 $a_ib_i$ 相加恰为目标（如 $3x+2y=3\\cdot x+\\sqrt2\\cdot\\sqrt2 y$，取 $b_1=3$，$b_2=\\sqrt2$），此时 $\\sum b_i^2$ 为常数，可夹出目标的取值范围。",
+        "消分母（分式型）：目标为 $\\dfrac{a^2}{x}+\\dfrac{b^2}{y}$ 时，取 $a_i=\\dfrac{a}{\\sqrt{x}},\\ \\dfrac{b}{\\sqrt{y}}$ 与 $b_i=\\sqrt{x},\\ \\sqrt{y}$，相乘约去分母，化为权方和 $\\dfrac{a^2}{x}+\\dfrac{b^2}{y}\\ge\\dfrac{(a+b)^2}{x+y}$。",
+        "开方定范围：由 $\\left(\\sum a_ib_i\\right)^2\\le M$ 得 $-\\sqrt M\\le\\sum a_ib_i\\le\\sqrt M$；目标非负（如根式和）时直接开正根即可。",
+        "验等号：取等条件为 $a_i=\\lambda b_i$ 对每个 $i$ 成立，结合已知条件解出对应的变量值，确认等号能取到，最值才成立。"
+      ],
+      "formulas": [
+        {
+          "latex": "(a_1^2+a_2^2+\\cdots+a_n^2)(b_1^2+b_2^2+\\cdots+b_n^2)\\ge(a_1b_1+a_2b_2+\\cdots+a_nb_n)^2",
+          "caption": "代数形式：等号当且仅当 $a_i=\\lambda b_i$（各 $i$）时成立"
+        },
+        {
+          "latex": "|\\vec{\\alpha}\\cdot\\vec{\\beta}|\\le|\\vec{\\alpha}|\\,|\\vec{\\beta}|",
+          "caption": "向量形式：等号当且仅当两向量共线"
+        },
+        {
+          "latex": "\\dfrac{a^2}{x}+\\dfrac{b^2}{y}\\ge\\dfrac{(a+b)^2}{x+y}",
+          "caption": "分式形式（权方和），其中 $x,y>0$"
+        },
+        {
+          "latex": "(x^2+2y^2)\\left[3^2+(\\sqrt2)^2\\right]\\ge(3x+2y)^2",
+          "caption": "配凑示例：$a_1=x$，$a_2=\\sqrt2 y$，$b_1=3$，$b_2=\\sqrt2$"
+        },
+        {
+          "latex": "\\left(\\dfrac1x+\\dfrac4y\\right)(x+y)\\ge(1+2)^2=9",
+          "caption": "消分母示例：$x+y=2$ 时 $\\dfrac1x+\\dfrac4y\\ge\\dfrac92$"
+        }
+      ],
+      "exampleMd": "例：已知实数 $x,y$ 满足 $x^2+2y^2=4$，求 $3x+2y$ 的最大值。把条件写成 $x^2+(\\sqrt2 y)^2=4$，目标写成 $3\\cdot x+\\sqrt2\\cdot(\\sqrt2 y)$；由柯西不等式 $(x^2+2y^2)\\left[3^2+(\\sqrt2)^2\\right]\\ge(3x+2y)^2$，得 $44\\ge(3x+2y)^2$，故 $-2\\sqrt{11}\\le3x+2y\\le2\\sqrt{11}$；当且仅当 $\\dfrac{x}{3}=\\dfrac{\\sqrt2 y}{\\sqrt2}$ 即 $x=3y$ 时取等号，结合条件得 $x=\\dfrac{6}{\\sqrt{11}}$、$y=\\dfrac{2}{\\sqrt{11}}$，所以最大值为 $2\\sqrt{11}$。",
+      "pitfallMd": "① 配凑方向反了：$a_i$ 取自定值中的平方项，$b_i$ 按目标的一次项配（如 $3x+2y$ 配成 $3\\cdot x+\\sqrt2\\cdot\\sqrt2 y$），乱选会导致 $\\sum b_i^2$ 不是定值；② 开方漏掉负半区间：$(\\sum a_ib_i)^2\\le M$ 只给出 $-\\sqrt M\\le\\sum a_ib_i\\le\\sqrt M$，目标可正可负时最值要取两端分别判断；③ 等号条件写错：应为对应项成比例 $a_i=\\lambda b_i$，即 $\\dfrac{x}{3}=\\dfrac{\\sqrt2 y}{\\sqrt2}$，不是 $x=y$ 或系数直接相等；④ 分式型忽略正性：权方和 $\\dfrac{a^2}{x}+\\dfrac{b^2}{y}\\ge\\dfrac{(a+b)^2}{x+y}$ 需 $x,y>0$，且别把分子 $a,b$ 与分母 $x,y$ 配错位置；⑤ 根式型先说明 $x,y,z\\ge0$（否则 $\\sqrt{x}$ 无意义），开方时利用目标非负；⑥ 验证等号：必须结合已知等式解出具体变量值，确认等号确实取得到。",
+      "questionIds": [
+        "cauchy-01",
+        "cauchy-02",
+        "cauchy-03"
+      ],
+      "sortOrder": 152
+    }
+  ]
+}
