@@ -163,6 +163,24 @@
       "key": "questions/b8a00801-0000-4000-8000-000000000003.png",
       "url": "/api/media/questions/b8a00801-0000-4000-8000-000000000003.png",
       "sourcePage": 196
+    },
+    {
+      "name": "hyperbola-focal",
+      "key": "questions/b9a00901-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b9a00901-0000-4000-8000-000000000001.png",
+      "sourcePage": 203
+    },
+    {
+      "name": "parabola-focal-chord",
+      "key": "questions/b9a00901-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b9a00901-0000-4000-8000-000000000002.png",
+      "sourcePage": 208
+    },
+    {
+      "name": "geo-prob",
+      "key": "questions/b9a00901-0000-4000-8000-000000000003.png",
+      "url": "/api/media/questions/b9a00901-0000-4000-8000-000000000003.png",
+      "sourcePage": 221
     }
   ]
 }

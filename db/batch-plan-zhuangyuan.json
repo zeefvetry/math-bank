@@ -118,9 +118,14 @@
     {
       "batch": 9,
       "pages": "201-225",
-      "topic": "圆锥曲线收尾、均值不等式",
-      "type": "卡片 + 题目",
-      "status": "pending"
+      "topic": "双曲线的定义、标准方程与几何性质、离心率的求法、焦点三角形、直线与双曲线的位置关系；抛物线的定义与标准方程、焦点弦公式与性质、弦中点与点差法、切线、距离最值；古典概型的事件关系与列举、几何概型（长度型与面积型）；导数与单调性综合；复数的概念、运算与几何意义；均值不等式求最值",
+      "type": "卡片 + 题目 + 重绘配图",
+      "status": "completed",
+      "cardsAdded": 16,
+      "questionsAdded": 55,
+      "r2ImagesAdded": 3,
+      "dataFile": "db/batch9-zhuangyuan.json",
+      "mediaFile": "db/media-zhuangyuan.json"
     },
     {
       "batch": 10,
@@ -131,10 +136,10 @@
     }
   ],
   "progress": {
-    "completedBatches": 8,
+    "completedBatches": 9,
     "totalBatches": 10,
-    "cardsAdded": 104,
-    "questionsAdded": 280,
-    "r2ImagesAdded": 27
+    "cardsAdded": 120,
+    "questionsAdded": 335,
+    "r2ImagesAdded": 30
   }
 }
