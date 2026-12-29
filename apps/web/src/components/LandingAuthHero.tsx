@@ -12,8 +12,10 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider';
+import { acceptLegal, hasAcceptedLegal } from '../lib/legal';
 import { navigate } from '../lib/router';
 import { getTurnstileToken } from '../lib/turnstile';
+import { LegalConsent } from './LegalConsent';
 
 const TOPIC_TAGS = ['函数', '数列', '立体几何', '解析几何'];
 
@@ -37,6 +39,8 @@ export function LandingAuthHero() {
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState('');
+  const [agreed, setAgreed] = useState(hasAcceptedLegal);
+  const [consentError, setConsentError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -55,6 +59,10 @@ export function LandingAuthHero() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
+    if (!agreed) {
+      setConsentError(true);
+      return;
+    }
     setSubmitting(true);
     try {
       const turnstileToken = await getTurnstileToken();
@@ -63,6 +71,7 @@ export function LandingAuthHero() {
       } else {
         await register(email.trim(), password, displayName.trim() || undefined, turnstileToken);
       }
+      acceptLegal();
       setPassword('');
       navigate('/bank');
     } catch (err) {
@@ -253,6 +262,16 @@ export function LandingAuthHero() {
                     <span>{error}</span>
                   </div>
                 )}
+
+                <LegalConsent
+                  checked={agreed}
+                  onChange={(checked) => {
+                    setAgreed(checked);
+                    if (checked) setConsentError(false);
+                  }}
+                  error={consentError}
+                  variant="light"
+                />
 
                 <button
                   type="submit"

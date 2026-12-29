@@ -38,6 +38,11 @@ describe('parseRoute', () => {
     expect(parseRoute('/admin')).toEqual({ name: 'admin' });
   });
 
+  it('解析服务条款与隐私政策路由', () => {
+    expect(parseRoute('/terms')).toEqual({ name: 'legal', kind: 'terms' });
+    expect(parseRoute('/privacy')).toEqual({ name: 'legal', kind: 'privacy' });
+  });
+
   it('未知路径降级为 404', () => {
     expect(parseRoute('/unknown')).toEqual({ name: 'not-found' });
   });

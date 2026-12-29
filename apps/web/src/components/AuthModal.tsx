@@ -1,8 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, ArrowRight, Loader2, Lock, Mail, User, X } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider';
+import { acceptLegal, hasAcceptedLegal } from '../lib/legal';
 import { getTurnstileToken } from '../lib/turnstile';
 import { BrandMark } from './BrandMark';
+import { LegalConsent } from './LegalConsent';
 
 export function AuthModal() {
   const { authOpen, authMode, closeAuth, login, register, openAuth } = useAuth();
@@ -11,12 +13,16 @@ export function AuthModal() {
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState('');
+  const [agreed, setAgreed] = useState(hasAcceptedLegal);
+  const [consentError, setConsentError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (authOpen) {
       setMode(authMode);
       setError('');
+      setAgreed(hasAcceptedLegal());
+      setConsentError(false);
     }
   }, [authOpen, authMode]);
 
@@ -34,6 +40,10 @@ export function AuthModal() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
+    if (!agreed) {
+      setConsentError(true);
+      return;
+    }
     setSubmitting(true);
     try {
       const turnstileToken = await getTurnstileToken();
@@ -42,6 +52,7 @@ export function AuthModal() {
       } else {
         await register(email.trim(), password, displayName.trim() || undefined, turnstileToken);
       }
+      acceptLegal();
       setPassword('');
     } catch (err) {
       setError(err instanceof Error ? err.message : '操作失败，请稍后重试');
@@ -169,6 +180,15 @@ export function AuthModal() {
               <span>{error}</span>
             </div>
           )}
+
+          <LegalConsent
+            checked={agreed}
+            onChange={(checked) => {
+              setAgreed(checked);
+              if (checked) setConsentError(false);
+            }}
+            error={consentError}
+          />
 
           <button
             type="submit"

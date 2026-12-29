@@ -18,6 +18,7 @@ import { QuestionDetailPage } from './pages/QuestionDetailPage';
 import { PracticePage } from './pages/PracticePage';
 import { LibraryPage } from './pages/LibraryPage';
 import { StatsPage } from './pages/StatsPage';
+import { LegalPage } from './pages/LegalPage';
 import { navigate, parseRoute, useHashRoute } from './lib/router';
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -84,6 +85,7 @@ function Shell() {
           </RequireAuth>
         )}
         {route.name === 'admin' && <AdminPage />}
+        {route.name === 'legal' && <LegalPage kind={route.kind} />}
         {route.name === 'not-found' && (
           <div className="mx-auto max-w-xl px-4 py-28 text-center">
             <p className="font-serif text-5xl font-semibold text-accent">404</p>

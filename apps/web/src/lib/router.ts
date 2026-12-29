@@ -36,6 +36,7 @@ export function parseRoute(path: string):
   | { name: 'library'; tab: 'wrong' | 'favorites' }
   | { name: 'stats' }
   | { name: 'admin' }
+  | { name: 'legal'; kind: 'terms' | 'privacy' }
   | { name: 'not-found' } {
   const [rawPath, rawQuery = ''] = path.split('?');
   const clean = rawPath.replace(/\/+$/, '') || '/';
@@ -51,6 +52,8 @@ export function parseRoute(path: string):
   }
   if (clean === '/stats') return { name: 'stats' };
   if (clean === '/admin') return { name: 'admin' };
+  if (clean === '/terms') return { name: 'legal', kind: 'terms' };
+  if (clean === '/privacy') return { name: 'legal', kind: 'privacy' };
   const match = clean.match(/^\/questions\/([^/]+)$/);
   if (match) return { name: 'question', id: decodeURIComponent(match[1]) };
   return { name: 'not-found' };

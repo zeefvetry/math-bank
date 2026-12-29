@@ -1,3 +1,4 @@
+import { PRIVACY_HASH, TERMS_HASH } from '../lib/legal';
 import { BrandMark } from './BrandMark';
 
 export function Footer() {
@@ -9,9 +10,15 @@ export function Footer() {
           <span className="font-serif text-sm font-semibold text-ink">MathQuest</span>
           <span className="text-xs text-muted">· 高中数学题库</span>
         </div>
-        <p className="text-center text-xs text-muted">
-          题目持续整理入库 · 基于 Cloudflare Workers 构建
-        </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted">
+          <a href={TERMS_HASH} className="transition-colors hover:text-accent">
+            服务条款
+          </a>
+          <a href={PRIVACY_HASH} className="transition-colors hover:text-accent">
+            隐私政策
+          </a>
+          <span>题目持续整理入库 · 基于 Cloudflare Workers 构建</span>
+        </div>
       </div>
     </footer>
   );
