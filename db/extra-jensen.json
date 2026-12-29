@@ -1,0 +1,65 @@
+{
+  "source": "千问分享《琴生不等式是什么？》",
+  "questions": [
+    {
+      "id": "jensen-01",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "challenge",
+      "stemMd": "已知函数 $f(x)=2\\sin x+\\sin 2x$，则 $f(x)$ 的最小值为 ________。",
+      "optionsJson": null,
+      "answer": "$-\\dfrac{3\\sqrt3}{2}$",
+      "solutionMd": "令 $f(x)=2\\sin x+\\sin 2x$。先求最大值：$f(x)=\\sin x+\\sin x+\\sin 2x=\\sin x+\\sin x+\\sin(\\pi-2x)$，三个角 $x,x,\\pi-2x$ 之和恒为 $\\pi$。当 $x\\in\\left(0,\\dfrac{\\pi}{2}\\right)$ 时三个角都在 $(0,\\pi)$ 内，而 $y=\\sin t$ 在 $(0,\\pi)$ 上上凸（$y''=-\\sin t<0$），由琴生不等式得 $\\dfrac{\\sin x+\\sin x+\\sin(\\pi-2x)}{3}\\le\\sin\\dfrac{x+x+(\\pi-2x)}{3}=\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$，即 $f(x)\\le\\dfrac{3\\sqrt3}{2}$，当且仅当 $x=x=\\pi-2x$，即 $x=\\dfrac{\\pi}{3}$ 时取等号。当 $x\\in\\left[\\dfrac{\\pi}{2},\\pi\\right)$ 时 $f(x)=2\\sin x(1+\\cos x)\\le2<\\dfrac{3\\sqrt3}{2}$；当 $x\\in(\\pi,2\\pi)$ 时 $\\sin x<0$ 且 $1+\\cos x\\ge0$，故 $f(x)\\le0$。所以 $f(x)$ 的最大值为 $\\dfrac{3\\sqrt3}{2}$。又 $f(-x)=-f(x)$，$f$ 是奇函数，最小值与最大值互为相反数，故 $f(x)_{\\min}=-\\dfrac{3\\sqrt3}{2}$，当 $x=-\\dfrac{\\pi}{3}$ 时取得。",
+      "sourceName": "千问分享整理",
+      "tags": [
+        "琴生不等式",
+        "三角函数最值",
+        "高考真题"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-151",
+      "title": "琴生不等式：凸性判定与平均值最值",
+      "tagline": "下凸看平均：$f(\\bar x)\\le\\overline{f(x)}$；上凸反向，凑定和求最值",
+      "summary": "琴生不等式（Jensen 不等式）刻画“平均值的函数值”与“函数值的平均”的大小关系：若 $f$ 在区间 $I$ 上下凸（$f''(x)\\ge0$），则对任意 $x_1,\\dots,x_n\\in I$ 有 $f\\left(\\dfrac{x_1+\\cdots+x_n}{n}\\right)\\le\\dfrac{f(x_1)+\\cdots+f(x_n)}{n}$，当且仅当 $x_1=\\cdots=x_n$ 时取等；若 $f$ 上凸（$f''(x)\\le0$）不等号反向。加权形式把算术平均换成 $\\sum a_ix_i$（$a_i\\ge0$，$\\sum a_i=1$）。它可用于证明均值不等式、处理概率中的 $\\mathrm{E}[f(X)]\\ge f(\\mathrm{E}[X])$、证明吉布斯不等式，也是高考压轴题中“凑定和、求最值”的快捷工具。",
+      "steps": [
+        "判凹凸：设 $f$ 在区间 $I$ 上二阶可导，若 $f''(x)\\ge0$，则 $f$ 在 $I$ 上下凸（图象开口向上，弦在图象上方）；若 $f''(x)\\le0$，则为上凸（图象开口向下）。记不清名词时画图看“弦与曲线”的位置。",
+        "选方向写公式：下凸用 $f\\left(\\dfrac{x_1+\\cdots+x_n}{n}\\right)\\le\\dfrac{f(x_1)+\\cdots+f(x_n)}{n}$；上凸不等号反向。取等当且仅当 $x_1=\\cdots=x_n$。",
+        "用加权形式：若 $a_i\\ge0$ 且 $a_1+\\cdots+a_n=1$，则下凸有 $f(a_1x_1+\\cdots+a_nx_n)\\le a_1f(x_1)+\\cdots+a_nf(x_n)$，上凸反向。",
+        "凑平均、凑定和：把待求式拆成 $n$ 个同型函数值之和，使自变量（或角）之和为常数；和固定时自变量平均值固定，再用凹凸性把“函数值的平均”收拢到“平均值的函数值”。",
+        "取等并扩展定义域：检查等号条件能否同时成立（如 $x=x=\\pi-2x$ 得 $x=\\dfrac{\\pi}{3}$）；再结合奇偶性、周期性或单调性把局部最值推广到整个定义域。",
+        "证明思路：二元情形直接用下凸定义 $f\\left(\\dfrac{x+y}{2}\\right)\\le\\dfrac{f(x)+f(y)}{2}$；$n$ 元用数学归纳法；加权形式可由切线不等式 $f(t)\\ge f(x_0)+f'(x_0)(t-x_0)$ 推出。"
+      ],
+      "formulas": [
+        {
+          "latex": "f\\left(\\dfrac{x_1+x_2+\\cdots+x_n}{n}\\right)\\le\\dfrac{f(x_1)+f(x_2)+\\cdots+f(x_n)}{n}",
+          "caption": "下凸（$f''\\ge0$）；上凸不等号反向"
+        },
+        {
+          "latex": "f(a_1x_1+a_2x_2+\\cdots+a_nx_n)\\le a_1f(x_1)+a_2f(x_2)+\\cdots+a_nf(x_n)",
+          "caption": "加权形式：$a_i\\ge0$ 且 $a_1+\\cdots+a_n=1$"
+        },
+        {
+          "latex": "f''(x)\\ge0\\Rightarrow\\text{下凸},\\qquad f''(x)\\le0\\Rightarrow\\text{上凸}",
+          "caption": "二阶导数判凹凸"
+        },
+        {
+          "latex": "\\sin x+\\sin x+\\sin(\\pi-2x)\\le3\\sin\\dfrac{\\pi}{3}=\\dfrac{3\\sqrt3}{2}",
+          "caption": "凑定和：$f(x)=2\\sin x+\\sin2x$ 的最大值"
+        },
+        {
+          "latex": "\\mathrm{E}[f(X)]\\ge f(\\mathrm{E}[X])",
+          "caption": "概率形式（$f$ 为下凸函数）"
+        }
+      ],
+      "exampleMd": "例（2018 年全国Ⅰ卷理科第 16 题）：求 $f(x)=2\\sin x+\\sin 2x$ 的最小值。先凑定和：$f(x)=\\sin x+\\sin x+\\sin 2x=\\sin x+\\sin x+\\sin(\\pi-2x)$，三个角 $x,x,\\pi-2x$ 之和恒为 $\\pi$，平均为 $\\dfrac{\\pi}{3}$；再判凹凸：在 $(0,\\pi)$ 上 $(\\sin t)''=-\\sin t<0$，$y=\\sin t$ 为上凸函数，由琴生不等式 $\\dfrac{\\sin x+\\sin x+\\sin(\\pi-2x)}{3}\\le\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$，得 $f(x)\\le\\dfrac{3\\sqrt3}{2}$，当且仅当 $x=x=\\pi-2x$ 即 $x=\\dfrac{\\pi}{3}$ 时取等号；最后 $f(-x)=-f(x)$ 为奇函数，最小值与最大值互为相反数，故 $f(x)_{\\min}=-\\dfrac{3\\sqrt3}{2}$（在 $x=-\\dfrac{\\pi}{3}$ 处取得）。",
+      "pitfallMd": "① 名词陷阱：国内教材多把开口向上的函数称为“下凸/凸函数”（$f''\\ge0$），开口向下的称为“上凸/凹函数”（$f''\\le0$），部分教材与英文资料说法相反，判断时只认 $f''$ 符号与图象；② 方向别记反：下凸是“平均值的函数值 $\\le$ 函数值的平均”，上凸反向；③ 本题三个角 $x,x,\\pi-2x$ 必须同时落在 $(0,\\pi)$ 内，需 $x\\in\\left(0,\\dfrac{\\pi}{2}\\right)$，再借奇偶性推广到整个定义域；④ 取等条件为各项相等，取不到等号时只能用严格不等号；⑤ 加权形式中权重必须非负且和为 $1$。",
+      "questionIds": [
+        "jensen-01"
+      ],
+      "sortOrder": 151
+    }
+  ]
+}
