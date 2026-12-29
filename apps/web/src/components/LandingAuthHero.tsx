@@ -90,7 +90,7 @@ export function LandingAuthHero() {
       {/* 济南城市沙盘定镜视频：桌面端铺满首屏，移动端作为顶部动态横幅 */}
       <div className="relative h-[230px] overflow-hidden sm:h-[300px] lg:absolute lg:inset-0 lg:h-full">
         <video
-          className="h-full w-full origin-left scale-[1.7] object-cover object-left lg:origin-center lg:scale-100 lg:object-center"
+          className="h-full w-full origin-left scale-[1.45] object-cover object-left lg:origin-center lg:scale-100 lg:object-center"
           src="/jinan-login.mp4"
           poster="/jinan-login-poster.webp"
           autoPlay
