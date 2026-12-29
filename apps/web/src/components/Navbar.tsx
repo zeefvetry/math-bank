@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, KeyRound, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider';
-import { navigate, useHashRoute } from '../lib/router';
+import { navigate, useRoute } from '../lib/router';
 import { BrandMark } from './BrandMark';
 import { ChangePasswordModal } from './ChangePasswordModal';
 import { ThemeToggle } from './ThemeToggle';
@@ -24,7 +24,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
   const { user, openAuth, logout } = useAuth();
-  const route = useHashRoute();
+  const route = useRoute();
   const isHome = route === '/';
   const appLinks =
     user?.role === 'admin'

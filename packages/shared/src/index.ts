@@ -148,7 +148,7 @@ export const USER_ROLE_LABELS: Record<UserRole, string> = {
 export interface UploadedImage {
   /** R2 对象键，如 questions/<uuid>.png */
   key: string;
-  /** 同源读取路径 /api/media/<key>（需登录） */
+  /** 同源读取路径 /api/media/<key>（公开可读） */
   url: string;
   size: number;
   contentType: string;

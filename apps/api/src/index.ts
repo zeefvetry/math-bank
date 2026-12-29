@@ -17,6 +17,7 @@ import { mediaRoutes } from './features/media/routes';
 import { methodRoutes } from './features/methods/routes';
 import { practiceRoutes } from './features/practice/routes';
 import { questionRoutes } from './features/questions/routes';
+import { publicPageRoutes } from './features/seo/pages';
 
 const app = new Hono<AppEnv>();
 
@@ -43,6 +44,8 @@ app.route('/api', mediaRoutes);
 app.route('/api', methodRoutes);
 app.route('/api', practiceRoutes);
 app.route('/api', libraryRoutes);
+// 公开页面（免登录可看）：题目详情真实路径 + 动态 sitemap，供搜索引擎抓取
+app.route('/', publicPageRoutes);
 
 app.notFound((c) => {
   const isApi = c.req.path.startsWith('/api/');

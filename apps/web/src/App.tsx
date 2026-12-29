@@ -19,7 +19,7 @@ import { PracticePage } from './pages/PracticePage';
 import { LibraryPage } from './pages/LibraryPage';
 import { StatsPage } from './pages/StatsPage';
 import { LegalPage } from './pages/LegalPage';
-import { navigate, parseRoute, useHashRoute } from './lib/router';
+import { navigate, parseRoute, useRoute } from './lib/router';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -36,7 +36,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
 }
 
 function Shell() {
-  const routePath = useHashRoute();
+  const routePath = useRoute();
   const route = parseRoute(routePath);
   const { openAuth } = useAuth();
   const openLogin = () => openAuth('login');
@@ -64,11 +64,7 @@ function Shell() {
             <MethodsPage focusId={route.id} />
           </RequireAuth>
         )}
-        {route.name === 'question' && (
-          <RequireAuth>
-            <QuestionDetailPage id={route.id} />
-          </RequireAuth>
-        )}
+        {route.name === 'question' && <QuestionDetailPage id={route.id} />}
         {route.name === 'practice' && (
           <RequireAuth>
             <PracticePage />

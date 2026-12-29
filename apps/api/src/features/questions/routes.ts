@@ -28,6 +28,6 @@ questionRoutes.get('/questions/sources', async (c) => {
 });
 
 questionRoutes.get('/questions/:id', async (c) => {
-  requireUser(c);
+  // 已发布题目允许匿名读取（公开题目详情页 /questions/:id 与搜索引擎抓取）
   return ok(c, await getQuestionById(c.env.DB, c.req.param('id')));
 });

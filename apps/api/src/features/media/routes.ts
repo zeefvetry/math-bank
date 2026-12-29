@@ -1,13 +1,11 @@
 import { Hono } from 'hono';
 import type { AppEnv } from '../../middleware';
-import { requireUser } from '../auth/middleware';
 import { getMedia } from './service';
 
 export const mediaRoutes = new Hono<AppEnv>();
 
-/** 读取题目/方法配图：与内容接口一致，必须登录后访问 */
+/** 读取题目/方法配图：公开可读（键为随机 UUID，供公开题目页与搜索引擎加载） */
 mediaRoutes.get('/media/*', async (c) => {
-  requireUser(c);
   const key = c.req.path.slice('/api/media/'.length);
   const media = await getMedia(c.env, key);
   const headers: Record<string, string> = { 'Content-Type': media.contentType };

@@ -19,13 +19,25 @@ import { api, ApiError } from '../lib/api';
 import { navigate } from '../lib/router';
 import { RichText } from '../components/RichText';
 
+/** 题目题干转纯文本，用于浏览器标签页标题 */
+function plainStem(input: string): string {
+  return input
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' $1 ')
+    .replace(/\$\$([\s\S]*?)\$\$/g, ' $1 ')
+    .replace(/\$([^$\n]*?)\$/g, ' $1 ')
+    .replace(/\\[a-zA-Z]+/g, ' ')
+    .replace(/[{}]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function QuestionDetailPage({ id }: { id: string }) {
   const [question, setQuestion] = useState<Question | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showSolution, setShowSolution] = useState(false);
   const [favError, setFavError] = useState('');
-  const { isFavorite, toggleFavorite } = useAuth();
+  const { user, loading: authLoading, openAuth, isFavorite, toggleFavorite } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -60,6 +72,13 @@ export function QuestionDetailPage({ id }: { id: string }) {
       setFavError(err instanceof Error ? err.message : '收藏操作失败');
     }
   };
+
+  useEffect(() => {
+    if (!question) return;
+    const stem = plainStem(question.stemMd);
+    const shortStem = stem.length > 38 ? `${stem.slice(0, 38)}…` : stem;
+    document.title = `${shortStem} - ${question.kpName} - MathQuest 高中数学题库`;
+  }, [question]);
 
   return (
     <div className="grid-paper min-h-[calc(100vh-4rem)]">
@@ -118,15 +137,21 @@ export function QuestionDetailPage({ id }: { id: string }) {
               </span>
               <button
                 type="button"
-                onClick={() => void onFavorite()}
+                onClick={() =>
+                  user ? void onFavorite() : openAuth('login')
+                }
+                aria-label={user ? undefined : '登录后可收藏本题'}
                 className={`ml-auto inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  isFavorite(question.id)
+                  user && isFavorite(question.id)
                     ? 'border-vermilion/30 bg-vermilion/10 text-vermilion'
                     : 'border-line bg-surface text-muted hover:text-ink'
                 }`}
               >
-                <Bookmark className="h-3.5 w-3.5" fill={isFavorite(question.id) ? 'currentColor' : 'none'} />
-                {isFavorite(question.id) ? '已收藏' : '收藏本题'}
+                <Bookmark
+                  className="h-3.5 w-3.5"
+                  fill={user && isFavorite(question.id) ? 'currentColor' : 'none'}
+                />
+                {!user ? '登录后收藏' : isFavorite(question.id) ? '已收藏' : '收藏本题'}
               </button>
             </div>
 
@@ -190,6 +215,19 @@ export function QuestionDetailPage({ id }: { id: string }) {
                 </span>
               )}
             </div>
+
+            {!authLoading && !user && (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/20 bg-accent/[0.04] px-5 py-4 text-sm text-ink">
+                <span>登录后可收藏本题、加入错题本并记录学习统计</span>
+                <button
+                  type="button"
+                  onClick={() => openAuth('register')}
+                  className="accent-gradient rounded-full px-4 py-2 text-sm font-semibold text-white"
+                >
+                  免费注册
+                </button>
+              </div>
+            )}
           </article>
         )}
       </div>

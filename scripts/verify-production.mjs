@@ -111,14 +111,44 @@ await check('D1 就绪（知识点数据）', async () => {
   assert(payload.data.knowledgePoints >= 6, `知识点数量异常：${payload.data.knowledgePoints}`);
 });
 
-await check('题库、知识点与方法卡片需登录访问', async () => {
-  for (const path of ['/api/knowledge-points', '/api/questions?pageSize=2', '/api/questions/func-03', '/api/methods']) {
+await check('题库列表、知识点与方法卡片需登录访问', async () => {
+  for (const path of ['/api/knowledge-points', '/api/questions?pageSize=2', '/api/methods']) {
     const response = await fetchWithRetry(path);
     assert(response.status === 401, `${path} 未登录应返回 401，实际 ${response.status}`);
     const payload = await response.json().catch(() => null);
     assert(payload?.error?.code === 'UNAUTHORIZED', `${path} 错误码异常`);
     assert(payload?.data == null, `${path} 未登录不应返回内容`);
   }
+});
+
+await check('公开题目详情页可匿名访问并包含 SEO 元信息', async () => {
+  const api = await fetchWithRetry('/api/questions/func-03');
+  assert(api.status === 200, `未登录读取已发布题目应返回 200，实际 ${api.status}`);
+  const apiPayload = await api.json().catch(() => null);
+  assert(apiPayload?.data?.id === 'func-03', '公开题目接口返回数据异常');
+
+  const page = await fetchWithRetry('/questions/func-03');
+  assert(page.status === 200, `/questions/func-03 返回 HTTP ${page.status}`);
+  const html = await page.text();
+  assert(html.includes('<title>'), '题目页缺少 title');
+  assert(html.includes('https://gzsx.us.ci/questions/func-03'), '题目页缺少 canonical/og:url');
+  assert(html.includes('"@type":"QAPage"'), '题目页缺少 QAPage JSON-LD');
+  assert(html.includes('答案与解析'), '题目页缺少预渲染正文');
+  assert(html.includes('/assets/'), '题目页缺少前端资源引用');
+
+  const missing = await fetchWithRetry('/questions/no-such-question-xyz');
+  assert(missing.status === 404, `不存在的题目应返回 404，实际 ${missing.status}`);
+  const missingHtml = await missing.text();
+  assert(missingHtml.includes('noindex'), '404 题目页应标记 noindex');
+});
+
+await check('动态 sitemap 列出已发布题目', async () => {
+  const response = await fetchWithRetry('/sitemap.xml');
+  assert(response.status === 200, `sitemap 返回 HTTP ${response.status}`);
+  assert(response.headers.get('content-type')?.includes('xml'), 'sitemap Content-Type 异常');
+  const xml = await response.text();
+  assert(xml.includes('<loc>https://gzsx.us.ci/</loc>'), 'sitemap 缺少首页');
+  assert(xml.includes('<loc>https://gzsx.us.ci/questions/func-03</loc>'), 'sitemap 缺少题目详情页');
 });
 
 await check('同源认证接口与 Cookie 会话', async () => {
@@ -148,11 +178,9 @@ await check('管理接口要求管理员身份', async () => {
   assert(importPayload?.error?.code === 'UNAUTHORIZED', '批量导入接口错误码异常');
 });
 
-await check('媒体读取、图片上传与 OCR 接口鉴权', async () => {
+await check('媒体可匿名读取（不存在的键返回 404），图片上传与 OCR 接口仍需登录', async () => {
   const media = await fetchWithRetry('/api/media/questions/00000000-0000-0000-0000-000000000000.png');
-  assert(media.status === 401, `未登录读取题库图片应返回 401，实际 ${media.status}`);
-  const mediaPayload = await media.json().catch(() => null);
-  assert(mediaPayload?.error?.code === 'UNAUTHORIZED', '媒体接口错误码异常');
+  assert(media.status === 404, `匿名读取不存在的题库图片应返回 404，实际 ${media.status}`);
   for (const path of ['/api/admin/uploads', '/api/admin/ocr']) {
     const response = await fetchWithRetry(path, { method: 'POST' });
     assert(response.status === 401, `未登录调用 ${path} 应返回 401，实际 ${response.status}`);

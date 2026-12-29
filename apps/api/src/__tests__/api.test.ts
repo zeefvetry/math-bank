@@ -84,23 +84,93 @@ describe('API infrastructure', () => {
   });
 });
 
+describe('public question pages and sitemap', () => {
+  const shell = `<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MathQuest · 高中数学题库与智能刷题</title>
+    <meta name="description" content="首页描述" />
+    <link rel="canonical" href="https://gzsx.us.ci/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="首页标题" />
+    <meta property="og:description" content="首页描述" />
+    <meta property="og:url" content="https://gzsx.us.ci/" />
+    <script type="application/ld+json">{"@type":"WebApplication"}</script>
+  </head>
+  <body>
+    <div id="root">
+      <noscript>enable js</noscript>
+    </div>
+    <script type="module" src="/assets/index-demo.js"></script>
+  </body>
+</html>`;
+
+  beforeEach(() => {
+    env = {
+      ...env,
+      ASSETS: {
+        fetch: async () =>
+          new Response(shell, { status: 200, headers: { 'Content-Type': 'text/html' } }),
+      } as unknown as Bindings['ASSETS'],
+    };
+  });
+
+  it('renders a public question page with SEO meta and pre-rendered content', async () => {
+    const res = await request('/questions/func-03');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    const html = await res.text();
+    expect(html).toContain('https://gzsx.us.ci/questions/func-03');
+    expect(html).toContain('name="robots" content="index, follow"');
+    expect(html).toContain('"@type":"QAPage"');
+    expect(html).toContain('答案与解析');
+    expect(html).toContain('katex');
+    expect(html).toContain('id="root"');
+    expect(html).toContain('/assets/index-demo.js');
+    expect(html).not.toContain('WebApplication');
+    expect(html).not.toContain('首页描述');
+    expect(html).not.toContain('首页标题');
+  });
+
+  it('returns a noindex 404 page for missing question ids', async () => {
+    const res = await request('/questions/no-such-question');
+    expect(res.status).toBe(404);
+    const html = await res.text();
+    expect(html).toContain('题目不存在');
+    expect(html).toContain('content="noindex, follow"');
+  });
+
+  it('serves a dynamic sitemap with published question urls', async () => {
+    const res = await request('/sitemap.xml');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('xml');
+    const xml = await res.text();
+    expect(xml).toContain('<loc>https://gzsx.us.ci/</loc>');
+    expect(xml).toContain('<loc>https://gzsx.us.ci/questions/func-03</loc>');
+    expect(xml.match(/<loc>/g)?.length ?? 0).toBeGreaterThan(400);
+  });
+});
+
 describe('questions API', () => {
   let cookie = '';
   beforeEach(async () => {
     cookie = await registerUser('reader-q@example.com');
   });
 
-  it('requires login for knowledge points, bank list and question detail', async () => {
-    for (const path of [
-      '/api/knowledge-points',
-      '/api/questions',
-      '/api/questions/sources',
-      '/api/questions/func-03',
-    ]) {
+  it('requires login for knowledge points and bank list, but serves published question detail publicly', async () => {
+    for (const path of ['/api/knowledge-points', '/api/questions', '/api/questions/sources']) {
       const res = await request(path);
       expect(res.status).toBe(401);
       expect((await json(res)).error.code).toBe('UNAUTHORIZED');
     }
+
+    const detail = await request('/api/questions/func-03');
+    expect(detail.status).toBe(200);
+    expect((await json(detail)).data.id).toBe('func-03');
+    const missing = await request('/api/questions/no-such-question');
+    expect(missing.status).toBe(404);
+    expect((await json(missing)).error.code).toBe('NOT_FOUND');
   });
 
   it('lists knowledge points and 418 seeded questions with balanced LaTeX', async () => {
@@ -1077,23 +1147,20 @@ describe('media upload, serving and OCR API', () => {
     return form;
   }
 
-  it('requires login to read media and admin role to upload or run OCR', async () => {
-    expect((await request('/api/media/questions/00000000-0000-0000-0000-000000000000.png')).status).toBe(401);
-
-    const reader = await registerUser('media-reader@example.com');
-    const unbound = await request(
-      '/api/media/questions/00000000-0000-0000-0000-000000000000.png',
-      {},
-      reader,
-    );
+  it('allows anonymous media reads and requires admin role to upload or run OCR', async () => {
+    const unbound = await request('/api/media/questions/00000000-0000-0000-0000-000000000000.png');
     expect(unbound.status).toBe(503);
 
-    env = { ...env, MEDIA: createFakeMedia().bucket };
-    const missing = await request(
+    const reader = await registerUser('media-reader@example.com');
+    const readerUnbound = await request(
       '/api/media/questions/00000000-0000-0000-0000-000000000000.png',
       {},
       reader,
     );
+    expect(readerUnbound.status).toBe(503);
+
+    env = { ...env, MEDIA: createFakeMedia().bucket };
+    const missing = await request('/api/media/questions/00000000-0000-0000-0000-000000000000.png');
     expect(missing.status).toBe(404);
 
     const uploadForbidden = await request(
@@ -1128,7 +1195,7 @@ describe('media upload, serving and OCR API', () => {
     expect((await json(res)).error.code).toBe('SERVICE_UNAVAILABLE');
   });
 
-  it('uploads a validated image to R2 and serves it only after login', async () => {
+  it('uploads a validated image to R2 and serves it publicly', async () => {
     const cookie = await setupAdmin('media-upload@example.com');
     const media = createFakeMedia();
     env = { ...env, MEDIA: media.bucket };
@@ -1166,7 +1233,7 @@ describe('media upload, serving and OCR API', () => {
     expect(uploaded.data.size).toBe(pngBytes.length);
     expect(media.store.has(uploaded.data.key)).toBe(true);
 
-    const served = await request(uploaded.data.url, {}, cookie);
+    const served = await request(uploaded.data.url);
     expect(served.status).toBe(200);
     expect(served.headers.get('content-type')).toBe('image/png');
     expect(new Uint8Array(await served.arrayBuffer())[0]).toBe(0x89);
