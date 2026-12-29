@@ -23,12 +23,12 @@
     { "batch": 2, "pages": "26-50", "topic": "函数性质、抽象函数", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 11, "questionsAdded": 26, "r2ImagesAdded": 3, "dataFile": "db/batch2-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
     { "batch": 3, "pages": "51-75", "topic": "对称性周期性、指数对数幂函数、二次函数最值、根的分布、零点、极坐标与参数方程", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 12, "questionsAdded": 28, "r2ImagesAdded": 4, "dataFile": "db/batch3-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
     { "batch": 4, "pages": "76-100", "topic": "解三角形两解与测量应用、平面向量与数量积、三角形四心、数列通项四法、等差通项与前 n 项和", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 13, "questionsAdded": 30, "r2ImagesAdded": 3, "dataFile": "db/batch4-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
-    { "batch": 5, "pages": "101-125", "topic": "数列求和（错位相减）、例题", "type": "卡片 + 题目", "status": "pending" },
-    { "batch": 6, "pages": "126-150", "topic": "立体几何证明与手绘图", "type": "卡片 + 题目 + 重绘配图", "status": "pending" },
+    { "batch": 5, "pages": "101-125", "topic": "等差前 n 项和最值、等比数列定义与性质、求通项七法（累加/累乘/构造/取对数/取倒数/二阶线性）、分组求和与错位相减", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 14, "questionsAdded": 50, "r2ImagesAdded": 2, "dataFile": "db/batch5-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
+    { "batch": 6, "pages": "126-150", "topic": "裂项相消与奇偶求和、空间几何体与三视图、点线面位置关系、异面直线所成角、线面平行与垂直的判定和性质", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 14, "questionsAdded": 38, "r2ImagesAdded": 3, "dataFile": "db/batch6-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
     { "batch": 7, "pages": "151-175", "topic": "立体几何收尾、直线与线性规划", "type": "卡片 + 题目 + 重绘配图", "status": "pending" },
     { "batch": 8, "pages": "176-200", "topic": "线性规划收尾、圆锥曲线椭圆例题", "type": "卡片 + 题目 + 重绘配图", "status": "pending" },
     { "batch": 9, "pages": "201-225", "topic": "圆锥曲线收尾、均值不等式", "type": "卡片 + 题目", "status": "pending" },
     { "batch": 10, "pages": "226-248", "topic": "不等式应用与总结", "type": "卡片 + 例题", "status": "pending" }
   ],
-  "progress": { "completedBatches": 4, "totalBatches": 10, "cardsAdded": 44, "questionsAdded": 104, "r2ImagesAdded": 16 }
+  "progress": { "completedBatches": 6, "totalBatches": 10, "cardsAdded": 72, "questionsAdded": 192, "r2ImagesAdded": 21 }
 }

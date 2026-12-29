@@ -97,6 +97,36 @@
       "key": "questions/b4a00403-0000-4000-8000-000000000003.png",
       "url": "/api/media/questions/b4a00403-0000-4000-8000-000000000003.png",
       "sourcePage": 99
+    },
+    {
+      "name": "sn-max",
+      "key": "questions/b5a00501-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b5a00501-0000-4000-8000-000000000001.png",
+      "sourcePage": 102
+    },
+    {
+      "name": "shift-sub",
+      "key": "questions/b5a00502-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b5a00502-0000-4000-8000-000000000002.png",
+      "sourcePage": 125
+    },
+    {
+      "name": "cube-parallel",
+      "key": "questions/b6a00601-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b6a00601-0000-4000-8000-000000000001.png",
+      "sourcePage": 144
+    },
+    {
+      "name": "perp-model",
+      "key": "questions/b6a00602-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b6a00602-0000-4000-8000-000000000002.png",
+      "sourcePage": 147
+    },
+    {
+      "name": "skew-angle",
+      "key": "questions/b6a00603-0000-4000-8000-000000000003.png",
+      "url": "/api/media/questions/b6a00603-0000-4000-8000-000000000003.png",
+      "sourcePage": 140
     }
   ]
 }
