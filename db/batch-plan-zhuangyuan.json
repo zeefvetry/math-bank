@@ -20,7 +20,7 @@
   },
   "batches": [
     { "batch": 1, "pages": "1-25", "topic": "三角函数公式、集合与逻辑", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 8, "questionsAdded": 20, "r2ImagesAdded": 6, "dataFile": "db/batch1-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
-    { "batch": 2, "pages": "26-50", "topic": "函数性质、抽象函数", "type": "卡片 + 少量例题", "status": "pending" },
+    { "batch": 2, "pages": "26-50", "topic": "函数性质、抽象函数", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 11, "questionsAdded": 26, "r2ImagesAdded": 3, "dataFile": "db/batch2-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
     { "batch": 3, "pages": "51-75", "topic": "函数图象、参数方程", "type": "卡片 + 例题", "status": "pending" },
     { "batch": 4, "pages": "76-100", "topic": "参数方程收尾、等差数列与例题", "type": "卡片 + 题目", "status": "pending" },
     { "batch": 5, "pages": "101-125", "topic": "数列求和（错位相减）、例题", "type": "卡片 + 题目", "status": "pending" },
@@ -30,5 +30,5 @@
     { "batch": 9, "pages": "201-225", "topic": "圆锥曲线收尾、均值不等式", "type": "卡片 + 题目", "status": "pending" },
     { "batch": 10, "pages": "226-248", "topic": "不等式应用与总结", "type": "卡片 + 例题", "status": "pending" }
   ],
-  "progress": { "completedBatches": 1, "totalBatches": 10, "cardsAdded": 8, "questionsAdded": 20, "r2ImagesAdded": 6 }
+  "progress": { "completedBatches": 2, "totalBatches": 10, "cardsAdded": 19, "questionsAdded": 46, "r2ImagesAdded": 9 }
 }

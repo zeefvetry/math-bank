@@ -37,6 +37,24 @@
       "key": "questions/b1a00106-0000-4000-8000-000000000006.png",
       "url": "/api/media/questions/b1a00106-0000-4000-8000-000000000006.png",
       "sourcePage": 23
+    },
+    {
+      "name": "composite-monotonic",
+      "key": "questions/b2a00201-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b2a00201-0000-4000-8000-000000000001.png",
+      "sourcePage": 40
+    },
+    {
+      "name": "even-odd",
+      "key": "questions/b2a00202-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b2a00202-0000-4000-8000-000000000002.png",
+      "sourcePage": 47
+    },
+    {
+      "name": "geom-min",
+      "key": "questions/b2a00203-0000-4000-8000-000000000003.png",
+      "url": "/api/media/questions/b2a00203-0000-4000-8000-000000000003.png",
+      "sourcePage": 38
     }
   ]
 }

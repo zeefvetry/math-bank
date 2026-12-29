@@ -1,0 +1,845 @@
+{
+  "source": "H:\\wky\\wky2025\\高中资料202503\\【数学】状元笔记.pdf.pdf",
+  "batch": 2,
+  "pages": "26-50",
+  "questions": [
+    {
+      "id": "zy-b2-q01",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "已知 $f(x+1)=x^2+2x+3$，求 $f(x)$ 的解析式。",
+      "optionsJson": null,
+      "answer": "$f(x)=x^2+2$",
+      "solutionMd": "凑配法：$f(x+1)=(x+1)^2+2$，令 $t=x+1$，得 $f(t)=t^2+2$，即 $f(x)=x^2+2$。也可用换元法：令 $t=x+1$，则 $x=t-1$，故 $f(t)=(t-1)^2+2(t-1)+3=t^2+2$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "求解析式",
+        "凑配法",
+        "换元法"
+      ]
+    },
+    {
+      "id": "zy-b2-q02",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $f\\left(x+\\dfrac{1}{x}\\right)=x^3+\\dfrac{1}{x^3}$，求 $f(x)$ 的解析式并写出其定义域。",
+      "optionsJson": null,
+      "answer": "$f(x)=x^3-3x$，定义域为 $(-\\infty,-2]\\cup[2,+\\infty)$",
+      "solutionMd": "令 $t=x+\\dfrac1x$，由基本不等式（或 $x<0$ 时取反）得 $|t|\\geq2$。又 $\\left(x+\\dfrac1x\\right)^3=x^3+\\dfrac1{x^3}+3\\left(x+\\dfrac1x\\right)$，故 $x^3+\\dfrac1{x^3}=t^3-3t$，即 $f(x)=x^3-3x$，定义域为 $(-\\infty,-2]\\cup[2,+\\infty)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "求解析式",
+        "换元法",
+        "定义域"
+      ]
+    },
+    {
+      "id": "zy-b2-q03",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $2f(x)+f(-x)=x+1$，求 $f(x)$ 的解析式。",
+      "optionsJson": null,
+      "answer": "$f(x)=x+\\dfrac{1}{3}$",
+      "solutionMd": "用 $-x$ 替换 $x$ 得 $2f(-x)+f(x)=-x+1$。将原方程两边乘 $2$ 后减去新方程：$3f(x)=2(x+1)-(-x+1)=3x+1$，故 $f(x)=x+\\dfrac13$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "求解析式",
+        "消元法",
+        "对称性"
+      ]
+    },
+    {
+      "id": "zy-b2-q04",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $f(0)=1$，且 $f(x-y)=f(x)+y(2x-y+1)$，求 $f(x)$ 的解析式。",
+      "optionsJson": null,
+      "answer": "$f(x)=-x^2-x+1$",
+      "solutionMd": "令 $y=x$，得 $f(0)=f(x)+x(2x-x+1)=f(x)+x(x+1)=1$，故 $f(x)=-x^2-x+1$。代回验证：$f(x-y)=-(x-y)^2-(x-y)+1$，而 $f(x)+y(2x-y+1)=-x^2-x+1+2xy-y^2+y$，两式相等，成立。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "求解析式",
+        "赋值法",
+        "特值法"
+      ]
+    },
+    {
+      "id": "zy-b2-q05",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "求函数 $y=\\dfrac{\\sqrt{-x^2+3x+4}}{x}$ 的定义域。",
+      "optionsJson": null,
+      "answer": "$[-1,0)\\cup(0,4]$",
+      "solutionMd": "需 $-x^2+3x+4\\geq0$ 且 $x\\ne0$。由 $x^2-3x-4\\leq0$ 得 $(x-4)(x+1)\\leq0$，即 $-1\\leq x\\leq4$；再去掉 $x=0$，故定义域为 $[-1,0)\\cup(0,4]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "定义域",
+        "偶次根式",
+        "分式"
+      ]
+    },
+    {
+      "id": "zy-b2-q06",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "求函数 $y=\\dfrac{\\lg(1-x)}{\\sqrt{1-x^2}}$ 的定义域。",
+      "optionsJson": null,
+      "answer": "$(-1,1)$",
+      "solutionMd": "需 $1-x>0$ 且 $1-x^2>0$（分母中的根式要求严格大于 $0$）。由 $1-x>0$ 得 $x<1$；由 $1-x^2>0$ 得 $-1<x<1$。取交集得 $(-1,1)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "定义域",
+        "对数",
+        "分母根式"
+      ]
+    },
+    {
+      "id": "zy-b2-q07",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $f(2x-5)$ 的定义域为 $[2,4]$，求 $f(x)$ 的定义域。",
+      "optionsJson": null,
+      "answer": "$[-1,3]$",
+      "solutionMd": "定义域指的是自变量 $x$ 的取值范围：$x\\in[2,4]$，则内层 $t=2x-5\\in[2\\times2-5,\\,2\\times4-5]=[-1,3]$。$f$ 的作用对象 $t$ 的范围就是 $f(x)$ 的定义域，故为 $[-1,3]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "抽象函数",
+        "定义域"
+      ]
+    },
+    {
+      "id": "zy-b2-q08",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $f(2^x)$ 的定义域为 $[-1,1]$，求 $f(\\log_2 x)$ 的定义域。",
+      "optionsJson": null,
+      "answer": "$[\\sqrt{2},4]$",
+      "solutionMd": "由 $x\\in[-1,1]$ 得 $2^x\\in\\left[\\dfrac12,2\\right]$，即 $f$ 的定义域为 $\\left[\\dfrac12,2\\right]$。对 $f(\\log_2 x)$ 需 $\\dfrac12\\leq\\log_2 x\\leq2$，底数 $2>1$ 单调递增，故 $\\sqrt2\\leq x\\leq4$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "抽象函数",
+        "定义域",
+        "指数对数"
+      ]
+    },
+    {
+      "id": "zy-b2-q09",
+      "kpId": "kp-func",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知 $f(x)$ 的定义域为 $[0,1]$，求 $g(x)=f(x+a)+f(x-a)$（$a>0$）的定义域。",
+      "optionsJson": null,
+      "answer": "当 $0<a\\leq\\dfrac12$ 时，定义域为 $[a,1-a]$；当 $a>\\dfrac12$ 时，定义域为 $\\varnothing$",
+      "solutionMd": "需同时满足 $0\\leq x+a\\leq1$ 与 $0\\leq x-a\\leq1$，即 $-a\\leq x\\leq1-a$ 且 $a\\leq x\\leq1+a$。两区间取交集为 $[a,1-a]$，当 $a\\leq1-a$ 即 $0<a\\leq\\dfrac12$ 时非空；当 $a>\\dfrac12$ 时交集为空集。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "含参抽象函数",
+        "定义域",
+        "分类讨论"
+      ]
+    },
+    {
+      "id": "zy-b2-q10",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "求函数 $y=x+2\\sqrt{x}+3$ 的值域。",
+      "optionsJson": null,
+      "answer": "$[3,+\\infty)$",
+      "solutionMd": "定义域为 $[0,+\\infty)$。令 $t=\\sqrt{x}\\geq0$，则 $x=t^2$，故 $y=t^2+2t+3=(t+1)^2+2$。在 $t\\geq0$ 上单调递增，最小值在 $t=0$ 处取到 $3$，无最大值，故值域为 $[3,+\\infty)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "值域",
+        "配方法",
+        "换元法"
+      ]
+    },
+    {
+      "id": "zy-b2-q11",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "求函数 $y=2\\sqrt{x}-\\sqrt{1-x}$ 的值域。",
+      "optionsJson": null,
+      "answer": "$[-1,2]$",
+      "solutionMd": "定义域为 $[0,1]$。$2\\sqrt{x}$ 与 $-\\sqrt{1-x}$ 在 $[0,1]$ 上都单调递增，由“增+增=增”知 $y$ 单调递增，故 $y_{\\min}=y(0)=-1$，$y_{\\max}=y(1)=2$，值域为 $[-1,2]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "值域",
+        "单调性法"
+      ]
+    },
+    {
+      "id": "zy-b2-q12",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=2x-\\sqrt{1-3x}$ 的值域。",
+      "optionsJson": null,
+      "answer": "$\\left(-\\infty,\\dfrac{2}{3}\\right]$",
+      "solutionMd": "定义域为 $x\\leq\\dfrac13$。令 $t=\\sqrt{1-3x}\\geq0$，则 $x=\\dfrac{1-t^2}{3}$，故 $y=\\dfrac{2(1-t^2)}{3}-t=-\\dfrac23t^2-t+\\dfrac23$。该二次函数在 $t\\geq0$ 上单调递减，故最大值为 $y(0)=\\dfrac23$，当 $t\\to+\\infty$ 时 $y\\to-\\infty$，值域为 $\\left(-\\infty,\\dfrac23\\right]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "值域",
+        "代数换元",
+        "二次函数"
+      ]
+    },
+    {
+      "id": "zy-b2-q13",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=\\dfrac{2x-1}{x+1}$ 在 $x\\in(0,1)$ 上的值域。",
+      "optionsJson": null,
+      "answer": "$\\left(-1,\\dfrac{1}{2}\\right)$",
+      "solutionMd": "分离常数：$y=\\dfrac{2(x+1)-3}{x+1}=2-\\dfrac{3}{x+1}$。由 $x\\in(0,1)$ 得 $x+1\\in(1,2)$，故 $\\dfrac{3}{x+1}\\in\\left(\\dfrac32,3\\right)$，从而 $y\\in\\left(-1,\\dfrac12\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "值域",
+        "分离常数法"
+      ]
+    },
+    {
+      "id": "zy-b2-q14",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=\\dfrac{2x+1}{x+1}$ 在 $x\\in(-2,1)$ 上的值域。",
+      "optionsJson": null,
+      "answer": "$\\left(-\\infty,\\dfrac{1}{2}\\right)\\cup(5,+\\infty)$",
+      "solutionMd": "分离常数：$y=2-\\dfrac{1}{x+1}$，注意 $x=-1$ 不在定义域内。由 $x\\in(-2,1)$ 得 $x+1\\in(-1,2)$，且 $x+1\\ne0$，故 $\\dfrac{1}{x+1}\\in(-\\infty,-1)\\cup\\left(\\dfrac12,+\\infty\\right)$。因此 $y\\in\\left(-\\infty,\\dfrac12\\right)\\cup(5,+\\infty)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "值域",
+        "分离常数法",
+        "间断区间"
+      ]
+    },
+    {
+      "id": "zy-b2-q15",
+      "kpId": "kp-func",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=\\dfrac{x+2}{x^2+3x+6}$ 的值域。",
+      "optionsJson": null,
+      "answer": "$\\left[-\\dfrac{1}{5},\\dfrac{1}{3}\\right]$",
+      "solutionMd": "分母 $x^2+3x+6$ 的判别式 $9-24<0$ 且首项系数为正，故分母恒正，定义域为 $\\mathbb{R}$。由 $y(x^2+3x+6)=x+2$ 得 $yx^2+(3y-1)x+6y-2=0$。\n① $y=0$ 时 $-x-2=0$ 有解，故 $0$ 在值域内。\n② $y\\ne0$ 时需 $\\Delta=(3y-1)^2-4y(6y-2)\\geq0$，即 $-15y^2+2y+1\\geq0$，亦即 $(5y+1)(3y-1)\\leq0$，得 $-\\dfrac15\\leq y\\leq\\dfrac13$（已含 $y=0$）。故值域为 $\\left[-\\dfrac15,\\dfrac13\\right]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "值域",
+        "判别式法"
+      ]
+    },
+    {
+      "id": "zy-b2-q16",
+      "kpId": "kp-func",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求 $y=\\sqrt{x^2-2x+5}+\\sqrt{x^2+2x+10}$ 的最小值。![构造法求根式之和最小值的几何解释](/api/media/questions/b2a00203-0000-4000-8000-000000000003.png)",
+      "optionsJson": null,
+      "answer": "$\\sqrt{29}$",
+      "solutionMd": "配方得 $y=\\sqrt{(x-1)^2+2^2}+\\sqrt{(x+1)^2+3^2}$。它表示 $x$ 轴上的动点 $M(x,0)$ 到 $A(1,2)$ 与 $B(-1,-3)$ 的距离之和。由两点之间线段最短，$y=|MA|+|MB|\\geq|AB|=\\sqrt{(1+1)^2+(2+3)^2}=\\sqrt{29}$。当 $A,M,B$ 三点共线时取等号（直线 $AB$ 与 $x$ 轴交于 $x=\\dfrac15$），故最小值为 $\\sqrt{29}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "构造法",
+        "数形结合",
+        "两点间距离"
+      ]
+    },
+    {
+      "id": "zy-b2-q17",
+      "kpId": "kp-func",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知 $f(x)=\\dfrac{ax+b}{x^2+1}$（$a>0$）的值域为 $[-1,4]$，求 $a,b$ 的值。",
+      "optionsJson": null,
+      "answer": "$a=4,\\,b=3$",
+      "solutionMd": "由 $y(x^2+1)=ax+b$ 得 $yx^2-ax+(y-b)=0$。$y=0$ 时 $-ax-b=0$ 有解（$a>0$）。$y\\ne0$ 时须 $\\Delta=a^2-4y(y-b)\\geq0$，即 $4y^2-4by-a^2\\leq0$，其值域为两根之间的闭区间 $\\left[\\dfrac{b-\\sqrt{b^2+a^2}}{2},\\dfrac{b+\\sqrt{b^2+a^2}}{2}\\right]$。与 $[-1,4]$ 对比：两根之和 $b=-1+4=3$，两根之积 $-\\dfrac{a^2}{4}=-4$，故 $a^2=16$，由 $a>0$ 得 $a=4$，$b=3$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "值域逆向问题",
+        "判别式法",
+        "韦达定理"
+      ]
+    },
+    {
+      "id": "zy-b2-q18",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=\\dfrac{1}{x^2-6x+5}$ 的单调区间。",
+      "optionsJson": null,
+      "answer": "增区间为 $(-\\infty,1)$、$(1,3)$；减区间为 $(3,5)$、$(5,+\\infty)$",
+      "solutionMd": "定义域为 $x\\ne1,5$。令 $u=x^2-6x+5=(x-3)^2-4$，在 $(-\\infty,3]$ 上递减、在 $[3,+\\infty)$ 上递增；且 $u>0$ 于 $(-\\infty,1)\\cup(5,+\\infty)$，$u<0$ 于 $(1,5)$。外层 $y=\\dfrac1u$ 在 $(-\\infty,0)$、$(0,+\\infty)$ 上均递减，由同增异减：增区间为 $(-\\infty,1)$、$(1,3)$，减区间为 $(3,5)$、$(5,+\\infty)$。注意不能把被无定义点分开的区间用并集连写成一个单调区间。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "单调区间",
+        "复合函数",
+        "分式"
+      ]
+    },
+    {
+      "id": "zy-b2-q19",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=(x-3)e^x$ 的单调区间。",
+      "optionsJson": null,
+      "answer": "减区间为 $(-\\infty,2)$，增区间为 $(2,+\\infty)$",
+      "solutionMd": "定义域为 $\\mathbb{R}$。$y'=e^x+(x-3)e^x=e^x(x-2)$。因 $e^x>0$，故 $x<2$ 时 $y'<0$，$x>2$ 时 $y'>0$。所以减区间为 $(-\\infty,2)$，增区间为 $(2,+\\infty)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "单调区间",
+        "导数法"
+      ]
+    },
+    {
+      "id": "zy-b2-q20",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=(x-1)^2-2|x-1|+2$ 的单调区间。",
+      "optionsJson": null,
+      "answer": "增区间为 $(0,1)$、$(2,+\\infty)$；减区间为 $(-\\infty,0)$、$(1,2)$",
+      "solutionMd": "令 $t=x-1$，则 $y=t^2-2|t|+2$。当 $t\\geq0$（$x\\geq1$）时 $y=(t-1)^2+1$，在 $[1,2]$ 递减、在 $[2,+\\infty)$ 递增；当 $t<0$（$x<1$）时 $y=(t+1)^2+1$，在 $(-\\infty,0]$ 递减、在 $[0,1)$ 递增。综上增区间为 $(0,1)$、$(2,+\\infty)$，减区间为 $(-\\infty,0)$、$(1,2)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "单调区间",
+        "绝对值",
+        "分段讨论"
+      ]
+    },
+    {
+      "id": "zy-b2-q21",
+      "kpId": "kp-func",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "用定义法证明函数 $y=4\\sqrt{x}-x$ 在 $[0,4]$ 上单调递增。",
+      "optionsJson": null,
+      "answer": "在 $[0,4]$ 上单调递增（证明见解析）",
+      "solutionMd": "任取 $x_1,x_2\\in[0,4]$ 且 $x_1<x_2$，则\n$y_1-y_2=(4\\sqrt{x_1}-x_1)-(4\\sqrt{x_2}-x_2)=4(\\sqrt{x_1}-\\sqrt{x_2})-(x_1-x_2)$\n$=\\left[4-(\\sqrt{x_1}+\\sqrt{x_2})\\right](\\sqrt{x_1}-\\sqrt{x_2})$。\n由 $0\\leq x_1<x_2\\leq4$ 得 $0\\leq\\sqrt{x_1}<\\sqrt{x_2}\\leq2$，故 $\\sqrt{x_1}-\\sqrt{x_2}<0$，且 $0<\\sqrt{x_1}+\\sqrt{x_2}<4$，即 $4-(\\sqrt{x_1}+\\sqrt{x_2})>0$。于是 $y_1-y_2<0$，即 $y_1<y_2$，故 $y=4\\sqrt{x}-x$ 在 $[0,4]$ 上单调递增。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "定义法",
+        "证明单调性",
+        "作差变形"
+      ]
+    },
+    {
+      "id": "zy-b2-q22",
+      "kpId": "kp-func",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "定义域为 $[-2,2]$ 的偶函数 $f(x)$ 在 $[0,2]$ 上单调递减，若 $f(1+m)<f(m)$，求实数 $m$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$\\left(-\\dfrac{1}{2},1\\right]$",
+      "solutionMd": "先保证自变量在定义域内：$-2\\leq1+m\\leq2$ 且 $-2\\leq m\\leq2$，得 $-2\\leq m\\leq1$。因 $f$ 为偶函数且在 $[0,2]$ 上递减，故 $f(x)$ 随 $|x|$ 增大而减小，于是 $f(1+m)<f(m)\\iff|1+m|>|m|\\iff(1+m)^2>m^2\\iff 2m+1>0\\iff m>-\\dfrac12$。与 $[-2,1]$ 取交集得 $m\\in\\left(-\\dfrac12,1\\right]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "偶函数",
+        "单调性",
+        "绝对值转化"
+      ]
+    },
+    {
+      "id": "zy-b2-q23",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "判断函数 $f(x)=\\lg\\left(x+\\sqrt{x^2+1}\\right)$ 的奇偶性。",
+      "optionsJson": null,
+      "answer": "奇函数",
+      "solutionMd": "对任意 $x\\in\\mathbb{R}$ 有 $\\sqrt{x^2+1}>|x|$，故真数恒正，定义域为 $\\mathbb{R}$（关于原点对称）。又 $\\left(-x+\\sqrt{x^2+1}\\right)\\left(x+\\sqrt{x^2+1}\\right)=1$，所以\n$f(-x)=\\lg\\left(-x+\\sqrt{x^2+1}\\right)=\\lg\\dfrac{1}{x+\\sqrt{x^2+1}}=-\\lg\\left(x+\\sqrt{x^2+1}\\right)=-f(x)$，故为奇函数。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "奇偶性",
+        "有理化",
+        "对数"
+      ]
+    },
+    {
+      "id": "zy-b2-q24",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "challenge",
+      "stemMd": "判断函数 $f(x)=x\\left(\\dfrac{1}{2^x-1}+\\dfrac12\\right)$ 的奇偶性。",
+      "optionsJson": null,
+      "answer": "偶函数",
+      "solutionMd": "定义域为 $x\\ne0$，关于原点对称。记 $u(x)=\\dfrac{1}{2^x-1}+\\dfrac12=\\dfrac{2^x+1}{2(2^x-1)}$，则\n$u(-x)=\\dfrac{2^{-x}+1}{2(2^{-x}-1)}=\\dfrac{1+2^x}{2(1-2^x)}=-u(x)$，故 $u(x)$ 为奇函数；$y=x$ 也是奇函数。由“奇$\\times$奇=偶”知 $f(x)$ 为偶函数。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "奇偶性",
+        "奇乘奇得偶"
+      ]
+    },
+    {
+      "id": "zy-b2-q25",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $f(x)$ 的定义域为 $\\mathbb{R}$ 且不恒为 $0$，满足 $f(x+y)=f(x)+f(y)$，判断 $f(x)$ 的奇偶性。",
+      "optionsJson": null,
+      "answer": "奇函数",
+      "solutionMd": "令 $x=y=0$，得 $f(0)=2f(0)$，故 $f(0)=0$。再令 $y=-x$，得 $f(0)=f(x)+f(-x)=0$，即 $f(-x)=-f(x)$ 对一切 $x\\in\\mathbb{R}$ 成立，故 $f(x)$ 为奇函数。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "抽象函数",
+        "赋值法",
+        "奇偶性"
+      ]
+    },
+    {
+      "id": "zy-b2-q26",
+      "kpId": "kp-func",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知定义在 $(0,+\\infty)$ 上的函数满足 $f(xy)=f(x)+f(y)$，判断 $f(x)$ 的奇偶性。",
+      "optionsJson": null,
+      "answer": "非奇非偶函数",
+      "solutionMd": "判断奇偶性的前提是定义域关于原点对称。本题定义域为 $(0,+\\infty)$，不关于原点对称，对任意 $x>0$ 都没有 $-x$ 处的函数值，无法比较 $f(-x)$ 与 $\\pm f(x)$，故 $f(x)$ 既不是奇函数也不是偶函数。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "奇偶性",
+        "定义域对称",
+        "易错点"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-22",
+      "title": "量词命题的否定与函数的概念",
+      "tagline": "全称 / 特称否定 · 函数三要素 · 映射",
+      "summary": "量词命题的否定只换量词并否定结论；函数由定义域、对应关系、值域三要素确定，映射允许“多对一”但不允许“一对多”。整理自《状元笔记》第 26–27 页。",
+      "steps": [
+        "全称命题“$\\forall x\\in M,p(x)$”的否定为“$\\exists x_0\\in M,\\neg p(x_0)$”；特称命题反之，定义域 $M$ 保持不变。",
+        "常见词的否定：“$=$”对“$\\ne$”，“$>$”对“$\\leq$”，“都是”对“不都是”，“至少有一个”对“一个也没有”，“至多有一个”对“至少有两个”。",
+        "判断两个函数是否相同，只需核对定义域与对应关系是否都相同（值域随之确定）。",
+        "映射 $A\\to B$：$A$ 中每个元素都必须有唯一像（$A$ 中不能有剩余），$B$ 中元素可以没有原像，也可以有多个原像。",
+        "若 $|A|=a$，$|B|=b$，则从 $A$ 到 $B$ 的映射共有 $b^a$ 个。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\neg(\\forall x\\in M,\\ p(x))\\iff\\exists x_0\\in M,\\ \\neg p(x_0)",
+          "caption": "全称命题的否定"
+        },
+        {
+          "latex": "\\neg(\\exists x_0\\in M,\\ p(x_0))\\iff\\forall x\\in M,\\ \\neg p(x)",
+          "caption": "特称命题的否定"
+        },
+        {
+          "latex": "f:A\\to B,\\quad y=f(x),\\quad x\\in A,\\ y\\in B",
+          "caption": "函数与映射记号"
+        },
+        {
+          "latex": "|A|=a,\\ |B|=b\\ \\Rightarrow\\ \\text{映射个数}=b^a",
+          "caption": "映射计数"
+        }
+      ],
+      "exampleMd": "“至多有一个”的否定是“至少有两个”，而不是“至少有一个”；函数 $f(x)=x$（$x\\in\\mathbb{R}$）与 $g(x)=\\dfrac{x^2}{x}$（$x\\ne0$）定义域不同，不是同一函数。",
+      "pitfallMd": "命题否定只改量词与结论，不能改条件中的定义域；“$>$”的否定是“$\\leq$”而非“$<$”；分段函数在各段上分别求值，不是多个函数。",
+      "questionIds": [
+        "zy-b1-q20",
+        "zy-b2-q26"
+      ],
+      "sortOrder": 22
+    },
+    {
+      "id": "method-23",
+      "title": "求函数解析式五法",
+      "tagline": "凑配 · 换元 · 消元 · 待定系数 · 赋值递推",
+      "summary": "已知复合式或函数方程求 $f(x)$，按题面结构选方法：括号内可配成整体用凑配/换元，出现 $f(x)$ 与 $f(-x)$、$f(1/x)$ 联立用消元，已知次数用待定系数，抽象等式用赋值。整理自《状元笔记》第 27–30 页。",
+      "steps": [
+        "凑配法：把右边凑成关于“括号内整体”的表达式，如 $f(x+1)=(x+1)^2+2$ 直接得 $f(t)=t^2+2$。",
+        "换元法：令 $t=g(x)$，反解 $x=h(t)$ 代入，并务必写出新元 $t$ 的取值范围（即 $f$ 的定义域）。",
+        "消元法：用 $-x$、$\\dfrac1x$、$1-x$ 等与原式对称的自变量替换，得到方程组后消去其他项。",
+        "待定系数法：已知函数为一次、二次、反比例等类型时先设出含参解析式，再比较系数。",
+        "赋值法与递推法：令 $x=0$、$y=x$、$y=-x$ 或 $y=1$ 等特殊值，得到 $f(0)$ 或递推关系，再归纳出 $f(n)$。"
+      ],
+      "formulas": [
+        {
+          "latex": "f(x+1)=x^2+2x+3=(x+1)^2+2\\Rightarrow f(x)=x^2+2",
+          "caption": "凑配法"
+        },
+        {
+          "latex": "t=x+\\frac1x\\Rightarrow x^3+\\frac1{x^3}=t^3-3t,\\quad |t|\\geq2",
+          "caption": "换元法（别漏 $|t|\\geq2$）"
+        },
+        {
+          "latex": "2f(x)+f(-x)=x+1,\\quad 2f(-x)+f(x)=-x+1\\Rightarrow f(x)=x+\\frac13",
+          "caption": "消元法"
+        },
+        {
+          "latex": "f(x)=kx+b,\\ f(f(x))=k^2x+kb+b",
+          "caption": "待定系数法（一次函数复合）"
+        },
+        {
+          "latex": "f(x+y)=f(x)+f(y)\\xrightarrow{y=-x}f(0)=0\\Rightarrow f(-x)=-f(x)",
+          "caption": "赋值法"
+        }
+      ],
+      "exampleMd": "已知 $2f(x)+f(-x)=x+1$：以 $-x$ 换 $x$ 得 $2f(-x)+f(x)=-x+1$，两式消去 $f(-x)$ 得 $3f(x)=3x+1$，即 $f(x)=x+\\dfrac13$。",
+      "pitfallMd": "换元法最容易漏写新元的取值范围（如 $t=x+\\dfrac1x$ 需 $|t|\\geq2$）；消元法要看清括号内两个自变量的对称关系；赋值法得到的结论还需代回原式检验。",
+      "questionIds": [
+        "zy-b2-q01",
+        "zy-b2-q02",
+        "zy-b2-q03",
+        "zy-b2-q04"
+      ],
+      "sortOrder": 23
+    },
+    {
+      "id": "method-24",
+      "title": "求函数定义域 · 解析式有意义与抽象函数",
+      "tagline": "列限制条件 · 内层范围即外层定义域",
+      "summary": "具体函数把偶次根式、分母、对数、零次幂、正切的限制列成不等式组；抽象函数抓住“$f(\\square)$ 中 $\\square$ 的取值范围恒等于 $f$ 的定义域”。整理自《状元笔记》第 30–33 页。",
+      "steps": [
+        "解析式有意义五条：偶次根号下非负；分母不为 $0$；对数真数 $>0$ 且底数 $>0$、$\\ne1$；$0^0$ 无意义；正切 $\\tan x$ 要求 $x\\ne\\dfrac\\pi2+k\\pi$。",
+        "多个限制同时出现时列不等式组求交集，分母中的根号要求“严格大于 $0$”。",
+        "已知 $f(x)$ 定义域为 $D$，求 $f(g(x))$ 的定义域：解 $g(x)\\in D$ 所得 $x$ 的范围。",
+        "已知 $f(g(x))$ 的定义域为 $D_x$，求 $f(x)$ 定义域：先求 $g(x)$ 在 $D_x$ 上的值域。",
+        "$f(g(x))$ 与 $f(h(x))$ 同时出现时分别求各自允许的 $x$ 再取交集；含参数 $a$ 时按区间端点大小分类讨论。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\sqrt{u}:u\\geq0;\\quad \\frac1u:u\\ne0;\\quad \\log_a u:u>0,\\ a>0,\\ a\\ne1",
+          "caption": "三大常见限制"
+        },
+        {
+          "latex": "f(x)\\text{ 定义域 }D\\Rightarrow f(g(x)):\\ g(x)\\in D",
+          "caption": "由外层推内层"
+        },
+        {
+          "latex": "f(g(x))\\text{ 定义域 }D_x\\Rightarrow f(x)\\text{ 定义域}=g(D_x)",
+          "caption": "由内层推外层"
+        },
+        {
+          "latex": "\\tan x:\\ x\\ne\\frac\\pi2+k\\pi;\\qquad 0^0\\text{ 无意义}",
+          "caption": "三角与零次幂"
+        }
+      ],
+      "exampleMd": "已知 $f(2x-5)$ 的定义域为 $[2,4]$，由 $x\\in[2,4]$ 得 $2x-5\\in[-1,3]$，故 $f(x)$ 的定义域为 $[-1,3]$；若再求 $f(\\log_2 x)$，则解 $\\dfrac12\\leq\\log_2 x\\leq2$ 得 $x\\in[\\sqrt2,4]$。",
+      "pitfallMd": "“$f(2x-5)$ 的定义域”指的是 $x$ 的范围，不是 $2x-5$ 的范围，这是最高频错误；多个函数相加的定义域取交集；求含参定义域时别漏空集情形。",
+      "questionIds": [
+        "zy-b2-q05",
+        "zy-b2-q06",
+        "zy-b2-q07",
+        "zy-b2-q08",
+        "zy-b2-q09"
+      ],
+      "sortOrder": 24
+    },
+    {
+      "id": "method-25",
+      "title": "求函数值域（一）· 观察法、配方法、单调性法",
+      "tagline": "从定义域出发 · 配方定顶点 · 增减定端点",
+      "summary": "求值域先看定义域，再按解析式特征选法：简单根式用观察法，二次式用配方法，能判断单调性的用单调性法直接取端点值。整理自《状元笔记》第 33–35 页。",
+      "steps": [
+        "观察法：由 $\\sqrt u\\geq0$、$\\sqrt{a-x^2}\\in[0,\\sqrt a]$ 等基本范围直接读出。",
+        "配方法：对二次式（或关于 $\\sqrt x$、$\\log_a x$ 的二次式）配方，结合新元范围比较顶点与端点。",
+        "单调性法：若 $y=f(x)$ 在给定区间上单调，则值域就是两个端点函数值构成的区间；复合时用“增+增=增、减+减=减、增$-$减=增”。",
+        "三角换元：含 $\\sqrt{x}$ 与 $\\sqrt{1-x}$ 时可令 $\\sqrt x=\\cos\\theta$、$\\sqrt{1-x}=\\sin\\theta$（$\\theta\\in[0,\\dfrac\\pi2]$）化简。",
+        "开放区间端点、无穷远处的趋势都要写准，注意能否取到最值。"
+      ],
+      "formulas": [
+        {
+          "latex": "y=ax^2+bx+c=a\\left(x+\\frac{b}{2a}\\right)^2+\\frac{4ac-b^2}{4a}",
+          "caption": "二次函数配方"
+        },
+        {
+          "latex": "\\text{增}+\\text{增}=\\text{增},\\quad \\text{减}+\\text{减}=\\text{减},\\quad \\text{增}-\\text{减}=\\text{增}",
+          "caption": "单调性合并口诀"
+        },
+        {
+          "latex": "\\sqrt{x}=\\cos\\theta,\\quad \\sqrt{1-x}=\\sin\\theta,\\quad \\theta\\in\\left[0,\\frac\\pi2\\right]",
+          "caption": "三角换元"
+        }
+      ],
+      "exampleMd": "求 $y=x+2\\sqrt{x}+3$ 的值域：令 $t=\\sqrt x\\geq0$，则 $y=(t+1)^2+2\\geq3$，故值域为 $[3,+\\infty)$。",
+      "pitfallMd": "配方后必须检查顶点是否落在新元允许范围内；用单调性法前要证明或说明单调性，不能凭感觉；定义域不是闭区间时端点值可能取不到。",
+      "questionIds": [
+        "zy-b2-q10",
+        "zy-b2-q11",
+        "zy-b2-q12"
+      ],
+      "sortOrder": 25
+    },
+    {
+      "id": "method-26",
+      "title": "求函数值域（二）· 分离常数、反表示、判别式与几何构造",
+      "tagline": "分式 · 方程有解 · 距离模型",
+      "summary": "分式一次比一次用分离常数；分式二次比二次用判别式法；已知值域反解 $x$ 用反表示法；根式之和可构造两点间距离用数形结合。整理自《状元笔记》第 35–38 页。",
+      "steps": [
+        "分离常数法：$y=\\dfrac{ax+b}{cx+d}$ 先化为 $y=\\dfrac ac+\\dfrac{bc-ad}{c(cx+d)}$，再由 $x$ 的范围求 $\\dfrac1{cx+d}$ 的范围；注意 $cx+d=0$ 处断开。",
+        "反表示法：由 $y=f(x)$ 反解出 $x=\\varphi(y)$，利用 $x$ 满足的约束（如 $x\\in(a,b)$）直接解出 $y$ 的范围；需单独讨论使分母为 $0$ 的 $y$。",
+        "判别式法：$y=\\dfrac{a_2x^2+a_1x+a_0}{b_2x^2+b_1x+b_0}$ 去分母整理成关于 $x$ 的方程，令 $\\Delta\\geq0$（$y$ 使二次项系数为 $0$ 时单独检验）。",
+        "数形结合：$|x+1|+|x-3|$ 看成数轴上距离之和；$\\sqrt{(x-a)^2+b^2}$ 看成动点 $M(x,0)$ 到定点 $A(a,b)$ 的距离。",
+        "构造法与导数法：根号较多时构造几何模型或换元；可导函数直接求导找极值与端点比较。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\frac{ax+b}{cx+d}=\\frac ac+\\frac{bc-ad}{c(cx+d)}\\quad (cx+d\\ne0)",
+          "caption": "分离常数通式"
+        },
+        {
+          "latex": "y=\\frac{a_2x^2+a_1x+a_0}{b_2x^2+b_1x+b_0}\\Rightarrow A(y)x^2+B(y)x+C(y)=0,\\ \\Delta\\geq0",
+          "caption": "判别式法"
+        },
+        {
+          "latex": "|MA|+|MB|\\geq|AB|",
+          "caption": "两点之间线段最短"
+        },
+        {
+          "latex": "\\sqrt{(x-a)^2+b^2}=|MA|,\\quad M(x,0),\\ A(a,b)",
+          "caption": "根式几何化"
+        }
+      ],
+      "exampleMd": "![构造法求根式之和最小值的几何解释](/api/media/questions/b2a00203-0000-4000-8000-000000000003.png)\n\n$y=\\sqrt{(x-1)^2+2^2}+\\sqrt{(x+1)^2+3^2}=|MA|+|MB|\\geq|AB|=\\sqrt{29}$，当 $A,M,B$ 共线时取等。",
+      "pitfallMd": "分离常数遇到 $x$ 的取值区间跨过分母零点时，值域会分成两段并集；判别式法必须单独检验二次项系数为 $0$ 的 $y$（否则可能漏解或增根）；几何构造要确认动点确实在指定直线上且等号可达到。",
+      "questionIds": [
+        "zy-b2-q13",
+        "zy-b2-q14",
+        "zy-b2-q15",
+        "zy-b2-q16"
+      ],
+      "sortOrder": 26
+    },
+    {
+      "id": "method-27",
+      "title": "函数值域与最值的逆向问题 · 由值域求参数",
+      "tagline": "值域转方程 · 韦达定理定参数",
+      "summary": "已知含参函数的值域（或最值）反求参数，常规做法是把值域端点看成关于 $x$ 的方程有解条件的临界值，再用判别式与韦达定理反解参数。整理自《状元笔记》第 38–39 页。",
+      "steps": [
+        "把 $y=f(x)$ 整理成关于 $x$ 的方程 $A(y)x^2+B(y)x+C(y)=0$。",
+        "值域由 $\\Delta(y)\\geq0$ 给出的区间确定：若已知值域为 $[\\alpha,\\beta]$，则 $\\alpha,\\beta$ 正是二次不等式对应方程的两根。",
+        "用韦达定理把 $\\alpha+\\beta$、$\\alpha\\beta$ 与参数关联，解出参数后再验证 $y$ 使二次项系数为 $0$ 的特殊情形。",
+        "二次函数含参在闭区间上的最值问题，按对称轴与区间的相对位置（轴在区间左、中、右）分类讨论。",
+        "求出参数后代回原题核对值域是否完全一致，防止多解。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\Delta(y)\\geq0\\iff y\\in[y_1,y_2]\\quad\\Rightarrow\\quad y_1+y_2=-\\frac{B}{A},\\ y_1y_2=\\frac{C}{A}",
+          "caption": "值域端点与韦达定理"
+        },
+        {
+          "latex": "f(x)=\\frac{ax+b}{x^2+1}:\\quad 4y^2-4by-a^2\\leq0",
+          "caption": "例：由值域反解 $a,b$"
+        },
+        {
+          "latex": "\\text{值域 }[-1,4]\\Rightarrow b=3,\\ -\\frac{a^2}{4}=-4\\Rightarrow a=4",
+          "caption": "对比两根之和与积"
+        }
+      ],
+      "exampleMd": "已知 $f(x)=\\dfrac{ax+b}{x^2+1}$（$a>0$）值域为 $[-1,4]$：由 $\\Delta\\geq0$ 得 $4y^2-4by-a^2\\leq0$，故两根和为 $b=3$、两根积为 $-\\dfrac{a^2}{4}=-4$，得 $a=4$，$b=3$。",
+      "pitfallMd": "当 $y$ 使二次项系数为 $0$ 时方程退化为一次方程，需单独验证该 $y$ 是否在值域内；由值域端点反求参数后一定要代回检验；二次函数动轴问题别漏“轴在区间左侧/右侧”两类。",
+      "questionIds": [
+        "zy-b2-q17"
+      ],
+      "sortOrder": 27
+    },
+    {
+      "id": "method-28",
+      "title": "函数单调性 · 定义、判定与复合函数同增异减",
+      "tagline": "定义法 · 导数法 · 同增异减",
+      "summary": "单调性是函数在某个区间上的局部性质。判断方法以定义法和导数法为主，复合函数用“同增异减”，抽象函数常用定义法配凑 $x_2=x_1+\\Delta x$ 或 $x_2=\\dfrac{x_2}{x_1}\\cdot x_1$。整理自《状元笔记》第 39–40 页。",
+      "steps": [
+        "定义法：任取 $x_1<x_2$ 属于区间 $D$，作差 $f(x_1)-f(x_2)$ 并因式分解判号；$<0$ 为递增，$>0$ 为递减。也可写 $(x_1-x_2)[f(x_1)-f(x_2)]>0$ 表示递增。",
+        "$x_1,x_2$ 具有任意性，不能用特殊值代替；单调区间之间不能用并集符号连接。",
+        "导数法：在区间内 $f'(x)>0$ 则递增，$f'(x)<0$ 则递减；先求定义域再求导。",
+        "复合函数 $y=f(g(x))$ 用同增异减：内外层同向则增、反向则减。",
+        "运算性质：增+增=增、减+减=减；增函数与增函数相乘需两函数均为正才保增；偶函数在对称区间上单调性相反，奇函数在对称区间上单调性相同。"
+      ],
+      "formulas": [
+        {
+          "latex": "x_1<x_2\\Rightarrow f(x_1)<f(x_2)\\ (\\text{增});\\quad f(x_1)>f(x_2)\\ (\\text{减})",
+          "caption": "单调性定义"
+        },
+        {
+          "latex": "(x_1-x_2)[f(x_1)-f(x_2)]>0\\iff f\\ \\text{在区间上递增}",
+          "caption": "等价作差形式"
+        },
+        {
+          "latex": "f\\uparrow,\\ g\\uparrow\\Rightarrow f+g\\uparrow;\\quad f\\uparrow,\\ g\\uparrow,\\ f>0,\\ g>0\\Rightarrow fg\\uparrow",
+          "caption": "单调性运算"
+        },
+        {
+          "latex": "\\text{奇函数在对称区间单调性相同；偶函数在对称区间单调性相反}",
+          "caption": "奇偶与单调"
+        }
+      ],
+      "exampleMd": "![复合函数同增异减对照表](/api/media/questions/b2a00201-0000-4000-8000-000000000001.png)\n\n复合函数 $y=f(g(x))$：外层 $f(u)$ 与内层 $u=g(x)$ 增减方向相同则复合函数递增，方向相反则递减（同增异减）。",
+      "pitfallMd": "单调性必须指明区间，脱离区间谈“单调函数”无意义；多个单调区间只能用逗号或“和”分开，不可用 $\\cup$；定义法证明时务必写“任取 $x_1<x_2$”并说明 $x_1,x_2$ 的任意性。",
+      "questionIds": [
+        "zy-b2-q18",
+        "zy-b2-q19",
+        "zy-b2-q20",
+        "zy-b2-q21"
+      ],
+      "sortOrder": 28
+    },
+    {
+      "id": "method-29",
+      "title": "常见函数的单调性与图象特征",
+      "tagline": "分式 · 对勾 · 根式 · 幂函数",
+      "summary": "把教材中常见函数的图象与单调区间整理成模板：反比例、对勾 $y=x+\\dfrac kx$、分式 $y=\\dfrac{cx+d}{ax+b}$、幂与根式函数，考试直接识别可省大量推导。整理自《状元笔记》第 40–42 页。",
+      "steps": [
+        "$y=\\dfrac1x$ 在 $(-\\infty,0)$、$(0,+\\infty)$ 上分别递减，不能说在整个定义域上递减。",
+        "$y=x+\\dfrac kx$（$k>0$）在 $(-\\infty,-\\sqrt k]$、$[\\sqrt k,+\\infty)$ 递增，在 $[-\\sqrt k,0)$、$(0,\\sqrt k]$ 递减；$k<0$ 时在 $(-\\infty,0)$、$(0,+\\infty)$ 递增。",
+        "$y=\\dfrac{cx+d}{ax+b}$（$ad-bc\\ne0$）先化为 $\\dfrac ca+\\dfrac{bc-ad}{a(ax+b)}$ 判单调，图象是双曲线，对称中心为 $\\left(-\\dfrac ba,\\dfrac ca\\right)$。",
+        "$y=\\sqrt x$ 在 $[0,+\\infty)$ 递增；$y=\\sqrt{1-x}$ 是 $y=\\sqrt x$ 关于 $y$ 轴翻折再右移 $1$ 个单位；$y=\\sqrt{1-x^2}$ 是上半圆；$y=\\sqrt{x^2-1}$ 是双曲线上半部分。",
+        "求复合函数的单调区间必须先求定义域，再把内层函数的值域限制考虑进去。"
+      ],
+      "formulas": [
+        {
+          "latex": "y=x+\\frac kx\\ (k>0):\\quad \\text{增 }(-\\infty,-\\sqrt k],\\ [\\sqrt k,+\\infty)",
+          "caption": "对勾函数递增区间"
+        },
+        {
+          "latex": "y=\\frac{cx+d}{ax+b}=\\frac ca+\\frac{bc-ad}{a(ax+b)}",
+          "caption": "一次分式化为反比例型"
+        },
+        {
+          "latex": "y=\\sqrt{1-x^2}:\\ x^2+y^2=1,\\ y\\geq0",
+          "caption": "上半圆"
+        },
+        {
+          "latex": "y=\\sqrt{x^2-1}:\\ x^2-y^2=1,\\ y\\geq0",
+          "caption": "双曲线上半部分"
+        }
+      ],
+      "exampleMd": "求 $y=\\dfrac1{x^2-6x+5}$ 的单调区间：先由定义域 $x\\ne1,5$ 把数轴分段，再令 $u=x^2-6x+5$ 用同增异减，得增区间 $(-\\infty,1)$、$(1,3)$，减区间 $(3,5)$、$(5,+\\infty)$。",
+      "pitfallMd": "反比例型函数在间断点两侧分别单调，绝不能用并集写成“在定义域上递减”；对勾函数的极值点是 $\\pm\\sqrt k$，与 $k$ 的符号有关；带根号的图象要先写清定义域再判断分支。",
+      "questionIds": [
+        "zy-b2-q18"
+      ],
+      "sortOrder": 29
+    },
+    {
+      "id": "method-30",
+      "title": "单调性的应用 · 求最值、比较大小与解不等式",
+      "tagline": "脱去 f · 转为自变量关系",
+      "summary": "单调性把函数值的大小关系还原为自变量的大小关系；偶函数再结合 $f(x)=f(|x|)$ 转化为绝对值比较。整理自《状元笔记》第 45–46 页。",
+      "steps": [
+        "求最值：先确定函数在给定区间上的单调性，最值在端点取到；根式内二次式配方后用配方法求最值。",
+        "比较大小：若 $f$ 在含 $a,b$ 的区间上单调，则由 $a<b$ 直接得 $f(a)<f(b)$（或反向）；偶函数先化为 $f(|a|)$ 与 $f(|b|)$ 再比较。",
+        "解 $f(g(x))<f(h(x))$：先保证 $g(x),h(x)$ 都在定义域内，再由单调性脱去 $f$，转化为 $g(x)<h(x)$ 或 $g(x)>h(x)$。",
+        "抽象函数：已知 $f(x+y)=f(x)+f(y)$ 或 $f(ab)=f(a)+f(b)$ 时，用 $f(x_1)-f(x_2)=f(x_1-x_2)$ 或 $-f\\left(\\dfrac{x_2}{x_1}\\right)$ 判号，再结合 $x>0$ 时 $f(x)<0$ 等附加条件。",
+        "最后把定义域限制与脱号所得不等式取交集。"
+      ],
+      "formulas": [
+        {
+          "latex": "f\\ \\text{递增}:\\quad f(a)<f(b)\\iff a<b\\quad (a,b\\in D)",
+          "caption": "单调递增可脱去 $f$"
+        },
+        {
+          "latex": "f\\ \\text{偶}:\\quad f(x)=f(|x|)",
+          "caption": "偶函数化归到 $[0,+\\infty)$"
+        },
+        {
+          "latex": "f(x+y)=f(x)+f(y)\\Rightarrow f(x_1)-f(x_2)=f(x_1-x_2)",
+          "caption": "加法型抽象函数作差"
+        },
+        {
+          "latex": "f(ab)=f(a)+f(b)\\Rightarrow f(x_1)-f(x_2)=-f\\left(\\frac{x_2}{x_1}\\right)",
+          "caption": "乘法型抽象函数作差"
+        }
+      ],
+      "exampleMd": "偶函数 $f(x)$ 定义在 $[-2,2]$ 上且在 $[0,2]$ 递减：由 $f(1+m)<f(m)\\iff|1+m|>|m|\\iff m>-\\dfrac12$，再与定义域限制 $-2\\leq m\\leq1$ 取交集得 $m\\in\\left(-\\dfrac12,1\\right]$。",
+      "pitfallMd": "脱去 $f$ 之前必须先写自变量的定义域限制，否则会增根；偶函数不能直接由 $f(a)<f(b)$ 得 $a<b$，应先取绝对值；比较对数、指数式的大小时注意底数与真数的正负。",
+      "questionIds": [
+        "zy-b2-q22"
+      ],
+      "sortOrder": 30
+    },
+    {
+      "id": "method-31",
+      "title": "函数奇偶性 · 定义、性质与判定",
+      "tagline": "先查定义域对称 · 再验 f(-x) 与 ±f(x)",
+      "summary": "判断奇偶性第一步永远是检查定义域是否关于原点对称；再用定义、图象或运算性质判定，特值反例可快速排除非奇非偶。整理自《状元笔记》第 46–49 页。",
+      "steps": [
+        "定义域关于原点对称是前提，否则直接判“非奇非偶”。",
+        "对定义域内任意 $x$：$f(-x)=f(x)$ 为偶函数，$f(-x)=-f(x)$ 为奇函数；等价写法 $f(x)-f(-x)=0$ 或 $f(x)+f(-x)=0$。",
+        "奇函数若在 $x=0$ 处有定义，则必有 $f(0)=0$；图象上奇函数关于原点对称，偶函数关于 $y$ 轴对称。",
+        "运算性质：奇$\\pm$奇=奇，偶$\\pm$偶=偶，奇$\\times$奇=偶，偶$\\times$偶=偶，奇$\\times$偶=奇；奇函数在对称区间单调性相同，偶函数相反。",
+        "存在 $x_0$ 使 $f(-x_0)\\ne f(x_0)$ 则非偶；存在 $x_0$ 使 $f(-x_0)\\ne -f(x_0)$ 则非奇。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\text{偶}:\\ f(-x)=f(x)\\iff f(x)-f(-x)=0\\iff \\frac{f(-x)}{f(x)}=1\\ (f(x)\\ne0)",
+          "caption": "偶函数等价形式"
+        },
+        {
+          "latex": "\\text{奇}:\\ f(-x)=-f(x)\\iff f(x)+f(-x)=0\\iff \\frac{f(-x)}{f(x)}=-1\\ (f(x)\\ne0)",
+          "caption": "奇函数等价形式"
+        },
+        {
+          "latex": "f(x)=\\frac{f(x)-f(-x)}{2}+\\frac{f(x)+f(-x)}{2}",
+          "caption": "奇函数与偶函数之和分解"
+        },
+        {
+          "latex": "f(x)=\\lg\\left(x+\\sqrt{x^2+1}\\right)\\Rightarrow f(-x)=-f(x)",
+          "caption": "经典奇函数"
+        }
+      ],
+      "exampleMd": "![奇函数与偶函数的对称性](/api/media/questions/b2a00202-0000-4000-8000-000000000002.png)\n\n奇函数图象关于原点中心对称（如 $y=\\sin x$ 型），偶函数图象关于 $y$ 轴对称（如 $y=\\cos x$ 型）。",
+      "pitfallMd": "不先查定义域对称性直接算 $f(-x)$ 是最大陷阱（如 $f(x)=x^2$，$x\\in(0,1)$ 既非奇也非偶）；$f(0)=0$ 只是奇函数在 $0$ 有定义时的必要结论，不能反过来作为判定；分式判奇偶用比值法时需说明 $f(x)\\ne0$。",
+      "questionIds": [
+        "zy-b2-q23",
+        "zy-b2-q24",
+        "zy-b2-q26"
+      ],
+      "sortOrder": 31
+    },
+    {
+      "id": "method-32",
+      "title": "常见函数与抽象函数的奇偶性判定",
+      "tagline": "多项式 · 指对型 · 三角型 · 赋值法",
+      "summary": "把常见函数类型的奇偶结论整理成速查表；抽象函数不代入具体式，靠对 $x,y$ 赋特殊值推出 $f(0)$ 与 $f(-x)$ 的关系。整理自《状元笔记》第 48–50 页。",
+      "steps": [
+        "多项式：偶次幂系数全为 $0$（只剩奇次项）为奇函数；奇次幂系数全为 $0$（只剩偶次项与常数）为偶函数。",
+        "指对型：$a^x-a^{-x}$、$\\lg(x+\\sqrt{x^2+1})$ 为奇函数；$a^x+a^{-x}$ 为偶函数；$\\lg(x+\\sqrt{x^2})$ 这类定义域不关于原点对称者为非奇非偶。",
+        "绝对值型：$|x+b|-|x-b|$ 为奇函数，$|x+b|+|x-b|$ 为偶函数。",
+        "三角型：$A\\sin(\\omega x+\\varphi)$ 为奇函数 $\\iff\\varphi=k\\pi$；为偶函数 $\\iff\\varphi=k\\pi+\\dfrac\\pi2$；$A\\cos(\\omega x+\\varphi)$ 反之；$A\\tan(\\omega x+\\varphi)$ 为奇函数 $\\iff\\varphi=\\dfrac{k\\pi}{2}$。",
+        "抽象函数：$f(x+y)=f(x)+f(y)$ 先令 $x=y=0$ 得 $f(0)=0$，再令 $y=-x$ 得 $f(-x)=-f(x)$（奇）；$f(xy)=f(x)+f(y)$ 在 $(0,+\\infty)$ 上定义域不对称，属非奇非偶。"
+      ],
+      "formulas": [
+        {
+          "latex": "f(x)=a^x-a^{-x}\\ (\\text{奇});\\qquad f(x)=a^x+a^{-x}\\ (\\text{偶})",
+          "caption": "指对型速记"
+        },
+        {
+          "latex": "f(x)=|x+b|-|x-b|\\ (\\text{奇});\\qquad |x+b|+|x-b|\\ (\\text{偶})",
+          "caption": "绝对值型速记"
+        },
+        {
+          "latex": "A\\sin(\\omega x+\\varphi)\\text{ 奇}\\iff\\varphi=k\\pi;\\quad \\text{偶}\\iff\\varphi=k\\pi+\\frac\\pi2",
+          "caption": "正弦型参数条件"
+        },
+        {
+          "latex": "f(x+y)=f(x)+f(y)\\xrightarrow{x=y=0}f(0)=0\\xrightarrow{y=-x}f(-x)=-f(x)",
+          "caption": "加法型抽象函数赋值链"
+        },
+        {
+          "latex": "f(xy)=f(x)+f(y),\\ x,y>0\\Rightarrow \\text{定义域不关于原点对称}",
+          "caption": "对数型抽象函数"
+        }
+      ],
+      "exampleMd": "已知 $f(x+y)=f(x)+f(y)$ 且定义域为 $\\mathbb{R}$：令 $x=y=0$ 得 $f(0)=0$；令 $y=-x$ 得 $0=f(x)+f(-x)$，故 $f(-x)=-f(x)$，$f$ 为奇函数。若同样的等式只给在 $(0,+\\infty)$ 上，则因定义域不关于原点对称，$f$ 非奇非偶。",
+      "pitfallMd": "三角型结论中的 $\\omega$ 不影响 $\\varphi$ 的条件，但需 $A\\ne0$；抽象函数赋值法要每次写清“令 $x=\\cdots,\\,y=\\cdots$”；$f(xy)=f(x)+f(y)$ 的对数模型定义域恒为正，不能判为奇函数。",
+      "questionIds": [
+        "zy-b2-q25",
+        "zy-b2-q26"
+      ],
+      "sortOrder": 32
+    }
+  ]
+}
