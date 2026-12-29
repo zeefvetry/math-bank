@@ -106,9 +106,14 @@
     {
       "batch": 8,
       "pages": "176-200",
-      "topic": "线性规划收尾、圆锥曲线椭圆例题",
+      "topic": "线性规划收尾（整点、斜率与距离型目标、已知最优解反求参数）、圆的方程、直线与圆的位置关系与弦长、圆的切线与公切线、圆中的最值、椭圆的标准方程与几何性质、离心率、焦点三角形与焦点弦、直线与椭圆（弦长与点差法）、椭圆中的最值",
       "type": "卡片 + 题目 + 重绘配图",
-      "status": "pending"
+      "status": "completed",
+      "cardsAdded": 16,
+      "questionsAdded": 49,
+      "r2ImagesAdded": 3,
+      "dataFile": "db/batch8-zhuangyuan.json",
+      "mediaFile": "db/media-zhuangyuan.json"
     },
     {
       "batch": 9,
@@ -126,10 +131,10 @@
     }
   ],
   "progress": {
-    "completedBatches": 7,
+    "completedBatches": 8,
     "totalBatches": 10,
-    "cardsAdded": 88,
-    "questionsAdded": 231,
-    "r2ImagesAdded": 24
+    "cardsAdded": 104,
+    "questionsAdded": 280,
+    "r2ImagesAdded": 27
   }
 }

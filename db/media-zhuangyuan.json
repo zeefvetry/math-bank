@@ -145,6 +145,24 @@
       "key": "questions/b7a00701-0000-4000-8000-000000000003.png",
       "url": "/api/media/questions/b7a00701-0000-4000-8000-000000000003.png",
       "sourcePage": 175
+    },
+    {
+      "name": "lp-region",
+      "key": "questions/b8a00801-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b8a00801-0000-4000-8000-000000000001.png",
+      "sourcePage": 179
+    },
+    {
+      "name": "semicircle",
+      "key": "questions/b8a00801-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b8a00801-0000-4000-8000-000000000002.png",
+      "sourcePage": 191
+    },
+    {
+      "name": "focal-triangle",
+      "key": "questions/b8a00801-0000-4000-8000-000000000003.png",
+      "url": "/api/media/questions/b8a00801-0000-4000-8000-000000000003.png",
+      "sourcePage": 196
     }
   ]
 }

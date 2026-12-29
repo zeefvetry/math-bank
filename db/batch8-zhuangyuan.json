@@ -1,0 +1,1271 @@
+{
+  "source": "H:\\wky\\wky2025\\高中资料202503\\【数学】状元笔记.pdf.pdf",
+  "batch": 8,
+  "pages": "176-200",
+  "questions": [
+    {
+      "id": "zy-b8-q01",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "若不等式组 $x-y\\ge0$，$2x+y\\le2$，$y\\ge0$，$x+y\\le a$ 表示的平面区域是一个三角形，求实数 $a$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$a\\in(0,1]\\cup\\left[\\dfrac43,+\\infty\\right)$",
+      "solutionMd": "先画出 $x-y\\ge0$（$y\\le x$）、$2x+y\\le2$（$y\\le-2x+2$）、$y\\ge0$ 围成的区域，它是顶点为 $(0,0)$、$(1,0)$、$\\left(\\dfrac23,\\dfrac23\\right)$ 的三角形。直线 $x+y=a$（斜率 $-1$）从左下向右上扫过：① 当 $0<a\\le1$ 时，它在原点附近截出三角形 $(0,0)$、$(a,0)$、$\\left(\\dfrac a2,\\dfrac a2\\right)$（$a=1$ 时恰好过 $(1,0)$）；② 当 $1<a<\\dfrac43$ 时，截得的是四边形；③ 当 $a\\ge\\dfrac43$ 时，直线在三角形上方（$a=\\dfrac43$ 过顶点 $\\left(\\dfrac23,\\dfrac23\\right)$），区域仍是原三角形。故 $a\\in(0,1]\\cup\\left[\\dfrac43,+\\infty\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "参数范围",
+        "分类讨论"
+      ]
+    },
+    {
+      "id": "zy-b8-q02",
+      "kpId": "kp-analytic",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "不等式 $|x|+|y|\\le3$ 表示的平面区域内的整点（横、纵坐标都是整数的点）共有 ________ 个。",
+      "optionsJson": null,
+      "answer": "$25$",
+      "solutionMd": "区域是顶点为 $(\\pm3,0)$、$(0,\\pm3)$ 的正方形（菱形）。按 $x$ 数：$x=0$ 时 $|y|\\le3$，有 $7$ 个；$|x|=1$ 时 $|y|\\le2$，各 $5$ 个共 $10$ 个；$|x|=2$ 时 $|y|\\le1$，各 $3$ 个共 $6$ 个；$|x|=3$ 时 $y=0$，共 $2$ 个。合计 $7+10+6+2=25$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "绝对值不等式",
+        "整点",
+        "平面区域"
+      ]
+    },
+    {
+      "id": "zy-b8-q03",
+      "kpId": "kp-analytic",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "集合 $M=\\{(x,y)\\mid x^2+y^2\\le4,\\ x,y\\in\\mathbf Z\\}$ 中元素的个数为 ________。",
+      "optionsJson": null,
+      "answer": "$13$",
+      "solutionMd": "按 $x$ 分类：$x=0$ 时 $y\\in\\{-2,-1,0,1,2\\}$，有 $5$ 个；$x=\\pm1$ 时 $y^2\\le3$，$y\\in\\{-1,0,1\\}$，各 $3$ 个共 $6$ 个；$x=\\pm2$ 时 $y=0$，共 $2$ 个。合计 $5+6+2=13$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "圆面",
+        "整点",
+        "计数"
+      ]
+    },
+    {
+      "id": "zy-b8-q04",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设 $x$、$y$ 满足 $2x+3y\\le24$，$x-y\\le7$，$y\\le6$，$x\\ge0$，$y\\ge0$，求目标函数 $z=3x+y$ 的最大值。\n\n![线性规划的可行域与等值线](/api/media/questions/b8a00801-0000-4000-8000-000000000001.png)",
+      "optionsJson": null,
+      "answer": "$29$",
+      "solutionMd": "画出可行域（如图），它是五边形，顶点为 $(0,0)$、$(7,0)$、$(9,2)$、$(3,6)$、$(0,6)$（其中 $(9,2)$ 是 $2x+3y=24$ 与 $x-y=7$ 的交点，$(3,6)$ 是 $2x+3y=24$ 与 $y=6$ 的交点）。把 $z=3x+y$ 化为 $y=-3x+z$，等值线斜率为 $-3$，截距最大时 $z$ 最大。分别代入：$(0,0)$ 得 $0$，$(7,0)$ 得 $21$，$(9,2)$ 得 $29$，$(3,6)$ 得 $15$，$(0,6)$ 得 $6$。故 $z$ 的最大值为 $29$，在点 $(9,2)$ 处取到。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "可行域",
+        "最大值"
+      ]
+    },
+    {
+      "id": "zy-b8-q05",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设 $x$、$y$ 满足 $x+y\\ge2$，$2x-y\\le4$，$x-y\\ge0$，求 $z=2x+3y$ 的最小值。",
+      "optionsJson": null,
+      "answer": "$4$",
+      "solutionMd": "可行域由 $y\\ge2-x$、$y\\ge2x-4$、$y\\le x$ 围成，是一个三角形，三个顶点为 $(2,0)$（$y=2-x$ 与 $y=2x-4$）、$(1,1)$（$y=2-x$ 与 $y=x$）、$(4,4)$（$y=2x-4$ 与 $y=x$）。把 $z=2x+3y$ 化为 $y=-\\dfrac23x+\\dfrac z3$，平移等值线可知 $z$ 在最低的顶点 $(2,0)$ 处最小，最小值为 $2\\times2+3\\times0=4$（在 $(1,1)$ 处为 $5$，在 $(4,4)$ 处为 $20$）。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "最小值",
+        "顶点"
+      ]
+    },
+    {
+      "id": "zy-b8-q06",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知函数 $f(x)=ax^2+bx$，且 $-1\\le f(-1)\\le2$，$2\\le f(1)\\le4$，求 $f(-2)$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$[-1,10]$",
+      "solutionMd": "由 $f(-1)=a-b$，$f(1)=a+b$，$f(-2)=4a-2b$。令 $u=a-b\\in[-1,2]$，$v=a+b\\in[2,4]$，则 $a=\\dfrac{u+v}{2}$，$b=\\dfrac{v-u}{2}$，于是 $f(-2)=4\\cdot\\dfrac{u+v}{2}-2\\cdot\\dfrac{v-u}{2}=2(u+v)-(v-u)=3u+v$。由 $u\\in[-1,2]$、$v\\in[2,4]$ 得 $3u+v\\in[-3+2,\\ 6+4]=[-1,10]$，所以 $f(-2)\\in[-1,10]$。（也可以把 $a$、$b$ 看作变量，在 $a-b$、$a+b$ 围成的正方形区域内求 $z=4a-2b$ 的最值，结果相同。）",
+      "source": "状元笔记",
+      "tagsJson": [
+        "二次函数",
+        "整体代换",
+        "线性规划"
+      ]
+    },
+    {
+      "id": "zy-b8-q07",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设 $x$、$y$ 满足 $5x-11y\\ge-22$，$2x+3y\\ge9$，$2x\\le11$，且 $x$、$y\\in\\mathbf N$，求 $z=10x+10y$ 的最大值。",
+      "optionsJson": null,
+      "answer": "$90$",
+      "solutionMd": "由 $2x\\le11$ 且 $x\\in\\mathbf N$ 得 $x\\le5$。对每个 $x$ 取使 $z$ 最大的整数 $y$（由 $5x-11y\\ge-22$ 得 $y\\le\\dfrac{5x+22}{11}$，再检验 $2x+3y\\ge9$）：$x=5$ 时 $y\\le4$，取 $y=4$，$z=90$；$x=4$ 时 $y\\le3$，$z=70$；$x=3$ 时 $y\\le3$，$z=60$；$x=2$ 时 $y\\le2$，$z=40$（$2x+3y=10\\ge9$ 成立）；$x=1$ 时 $y\\le2$，$z=30$。于是 $z$ 的最大值为 $90$，在 $(5,4)$ 处取到。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "整数线性规划",
+        "枚举",
+        "最大值"
+      ]
+    },
+    {
+      "id": "zy-b8-q08",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设 $x$、$y$ 满足 $x-y+2\\le0$，$x\\ge1$，$x+y-7\\le0$，求 $\\dfrac yx$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$\\left[\\dfrac95,6\\right]$",
+      "solutionMd": "可行域是由 $y\\ge x+2$、$x\\ge1$、$y\\le-x+7$ 围成的三角形，顶点为 $(1,3)$（$x=1$ 与 $y=x+2$）、$(1,6)$（$x=1$ 与 $y=-x+7$）、$\\left(\\dfrac52,\\dfrac92\\right)$（$y=x+2$ 与 $y=-x+7$）。$\\dfrac yx$ 表示原点与可行域内点 $(x,y)$ 连线的斜率，它在顶点处取得最值：$(1,3)$ 处为 $3$，$(1,6)$ 处为 $6$，$\\left(\\dfrac52,\\dfrac92\\right)$ 处为 $\\dfrac95$。故 $\\dfrac yx\\in\\left[\\dfrac95,6\\right]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "斜率型",
+        "取值范围"
+      ]
+    },
+    {
+      "id": "zy-b8-q09",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $x$、$y$ 满足 $x\\ge1$，$x-y+1\\le0$，$2x-y-2\\le0$，求 $x^2+y^2$ 的最小值。",
+      "optionsJson": null,
+      "answer": "$5$",
+      "solutionMd": "条件即 $x\\ge1$，$y\\ge x+1$，$y\\ge2x-2$。当 $1\\le x\\le3$ 时 $x+1\\ge2x-2$，此时 $y\\ge x+1$，$x^2+y^2\\ge x^2+(x+1)^2=2x^2+2x+1$ 在 $[1,3]$ 上递增，最小值为 $x=1$ 时的 $5$；当 $x\\ge3$ 时 $y\\ge2x-2$，$x^2+y^2\\ge x^2+(2x-2)^2$ 在 $[3,+\\infty)$ 上递增，最小值为 $x=3$ 时的 $25$。综上 $x^2+y^2$ 的最小值为 $5$，在 $(1,2)$ 处取到。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "距离型",
+        "最小值"
+      ]
+    },
+    {
+      "id": "zy-b8-q10",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设平面区域 $\\triangle ABC$ 的顶点为 $A(5,3)$、$B(1,1)$、$C\\left(1,\\dfrac{29}{5}\\right)$，若目标函数 $z=mx+y$（$m>0$）在该区域内取得最大值的最优解有无数多个，求 $m$ 的值。",
+      "optionsJson": null,
+      "answer": "$m=\\dfrac{7}{10}$",
+      "solutionMd": "最优解有无数多个，说明目标函数的等值线 $y=-mx+z$ 与可行域的一条边平行（重合）。三条边中：边 $BC$ 是竖直线 $x=1$（斜率不存在），边 $AB$ 的斜率 $k_{AB}=\\dfrac{3-1}{5-1}=\\dfrac12$，边 $AC$ 的斜率 $k_{AC}=\\dfrac{3-\\dfrac{29}{5}}{5-1}=-\\dfrac7{10}$。因为 $m>0$，等值线斜率为负，只能与边 $AC$ 平行：$-m=-\\dfrac7{10}$，得 $m=\\dfrac7{10}$。检验：$m=\\dfrac7{10}$ 时 $z=\\dfrac7{10}x+y$ 在 $A$、$C$ 处均取 $\\dfrac{65}{10}=\\dfrac{13}{2}$，在 $B$ 处为 $\\dfrac{17}{10}$，确为最大值且整条边 $AC$ 上都取到。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "无穷多个最优解",
+        "平行"
+      ]
+    },
+    {
+      "id": "zy-b8-q11",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $x$、$y$ 满足 $1\\le x+y\\le4$，$-2\\le x-y\\le2$，若目标函数 $z=ax+y$（$a>0$）仅在点 $(3,1)$ 处取得最大值，求 $a$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$a>1$",
+      "solutionMd": "可行域是四条直线 $x+y=1$、$x+y=4$、$x-y=-2$、$x-y=2$ 围成的平行四边形，四个顶点为 $\\left(-\\dfrac12,\\dfrac32\\right)$、$\\left(\\dfrac32,-\\dfrac12\\right)$、$(1,3)$、$(3,1)$。$a>0$ 时目标函数向上倾斜，只需比较 $(3,1)$ 与相邻顶点：对 $(1,3)$：$(3a+1)-(a+3)=2a-2>0\\iff a>1$；对 $\\left(\\dfrac32,-\\dfrac12\\right)$：$(3a+1)-\\left(\\dfrac32a-\\dfrac12\\right)=\\dfrac32a+\\dfrac32>0$ 对 $a>0$ 恒成立；对 $\\left(-\\dfrac12,\\dfrac32\\right)$：$(3a+1)-\\left(-\\dfrac12a+\\dfrac32\\right)=\\dfrac72a-\\dfrac12>0\\iff a>\\dfrac17$。取交集得 $a>1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "最优解唯一",
+        "参数范围"
+      ]
+    },
+    {
+      "id": "zy-b8-q12",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $x$、$y$ 满足 $x-4y+3\\le0$，$3x+5y-25\\le0$，$x\\ge1$，若目标函数 $z=kx+y$ 的最大值为 $12$，最小值为 $3$，求实数 $k$ 的值。",
+      "optionsJson": null,
+      "answer": "$k=2$",
+      "solutionMd": "可行域为三角形，顶点是 $(1,1)$（$x=1$ 与 $y=\\dfrac{x+3}{4}$）、$\\left(1,\\dfrac{22}{5}\\right)$（$x=1$ 与 $3x+5y=25$）、$(5,2)$（两斜边交点）。三点处目标函数值分别为 $k+1$、$k+\\dfrac{22}{5}$、$5k+2$。因最大值 $12$、最小值 $3$，而 $k+\\dfrac{22}{5}$ 介于另两者之间（它是 $x=1$ 边上的点，不可能是唯一最值点），故必为 $5k+2=12$ 且 $k+1=3$，解得 $k=2$。检验：$k=2$ 时三值 $3$、$\\dfrac{32}{5}$、$12$，最大 $12$、最小 $3$，符合。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "已知最值求参数",
+        "顶点"
+      ]
+    },
+    {
+      "id": "zy-b8-q13",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设 $x$、$y$ 都是正整数，且 $3x+2y\\le10$，$x+4y\\le11$，求 $S=5x+4y$ 的最大值。",
+      "optionsJson": null,
+      "answer": "$18$",
+      "solutionMd": "按 $x$ 枚举：$3x+2y\\le10$ 且 $y\\ge1$ 要求 $x\\le2$。$x=1$ 时 $y\\le\\dfrac{11-1}{4}=\\dfrac52$ 且 $y\\le\\dfrac{10-3}{2}=\\dfrac72$，取 $y=2$，$S=13$；$x=2$ 时 $y\\le\\dfrac{11-2}{4}=\\dfrac94$ 且 $y\\le\\dfrac{10-6}{2}=2$，取 $y=2$，$S=18$。故 $S$ 的最大值为 $18$，在 $(2,2)$ 处取到。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "整数线性规划",
+        "正整数",
+        "最大值"
+      ]
+    },
+    {
+      "id": "zy-b8-q14",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求以 $A(-1,3)$、$B(5,-1)$ 为直径端点的圆的方程。",
+      "optionsJson": null,
+      "answer": "$(x-2)^2+(y-1)^2=13$",
+      "solutionMd": "用直径式：$(x+1)(x-5)+(y-3)(y+1)=0$，展开得 $x^2+y^2-4x-2y-8=0$，配方得 $(x-2)^2+(y-1)^2=13$。也可先求圆心：$AB$ 的中点 $(2,1)$，半径 $r=\\dfrac12|AB|=\\dfrac12\\sqrt{6^2+(-4)^2}=\\sqrt{13}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "圆的方程",
+        "直径式",
+        "标准方程"
+      ]
+    },
+    {
+      "id": "zy-b8-q15",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求过三点 $O(0,0)$、$A(1,1)$、$B(4,2)$ 的圆的方程。",
+      "optionsJson": null,
+      "answer": "$x^2+y^2-8x+6y=0$，即 $(x-4)^2+(y+3)^2=25$",
+      "solutionMd": "设圆的一般式 $x^2+y^2+Dx+Ey+F=0$。过原点得 $F=0$；过 $A(1,1)$ 得 $2+D+E=0$；过 $B(4,2)$ 得 $20+4D+2E=0$，即 $2D+E=-10$。两式相减得 $D=-8$，代回得 $E=6$。所以方程为 $x^2+y^2-8x+6y=0$，配方得 $(x-4)^2+(y+3)^2=25$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "圆的方程",
+        "待定系数",
+        "一般式"
+      ]
+    },
+    {
+      "id": "zy-b8-q16",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "过点 $P(4,5)$ 作圆 $(x-2)^2+y^2=4$ 的切线，求切线的方程及切线长。",
+      "optionsJson": null,
+      "answer": "切线：$21x-20y+16=0$ 或 $x=4$；切线长 $5$",
+      "solutionMd": "圆心 $C(2,0)$，半径 $r=2$，$|PC|=\\sqrt{4+25}=\\sqrt{29}>2$，点 $P$ 在圆外，切线有两条。① 当切线斜率存在时，设 $y-5=k(x-4)$，即 $kx-y+5-4k=0$，由 $\\dfrac{|2k+5-4k|}{\\sqrt{k^2+1}}=2$ 得 $|5-2k|=2\\sqrt{k^2+1}$，平方整理得 $25-20k=4$，$k=\\dfrac{21}{20}$，切线为 $21x-20y+16=0$。② 当斜率不存在时，直线 $x=4$，圆心到它的距离为 $2=r$，也是切线。切线长 $|PT|=\\sqrt{|PC|^2-r^2}=\\sqrt{29-4}=5$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "圆的切线",
+        "切线长",
+        "分类讨论"
+      ]
+    },
+    {
+      "id": "zy-b8-q17",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "求圆 $C_1:x^2+y^2=4$ 与圆 $C_2:(x-3)^2+y^2=1$ 的公切线方程。",
+      "optionsJson": null,
+      "answer": "$x=2$，$y=\\pm\\dfrac{\\sqrt2}{4}(x-6)$",
+      "solutionMd": "两圆圆心 $C_1(0,0)$、$C_2(3,0)$，半径 $r_1=2$、$r_2=1$，圆心距 $d=3=r_1+r_2$，两圆外切，公切线有 $3$ 条。① 内公切线：切点为 $C_1C_2$ 上距 $C_1$ 为 $2$ 的点 $(2,0)$，切线垂直于 $x$ 轴，即 $x=2$。② 外公切线：设它与 $x$ 轴交于 $P(x_0,0)$，由相似（$P$ 到两圆心的距离之比等于半径之比 $2:1$ 且在两圆心同侧）得 $\\dfrac{x_0}{x_0-3}=2$，解得 $x_0=6$。设过 $P$ 的直线 $y=k(x-6)$，由 $\\dfrac{|6k|}{\\sqrt{k^2+1}}=2$ 得 $36k^2=4k^2+4$，$k^2=\\dfrac18$，$k=\\pm\\dfrac{\\sqrt2}{4}$。所以外公切线为 $y=\\pm\\dfrac{\\sqrt2}{4}(x-6)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "两圆位置关系",
+        "公切线",
+        "相似"
+      ]
+    },
+    {
+      "id": "zy-b8-q18",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "若直线 $l:y=k(x-2)+4$ 与曲线 $C:y=1+\\sqrt{4-x^2}$ 交于不同的两点，求实数 $k$ 的取值范围。\n\n![上半圆与过定点直线的交点](/api/media/questions/b8a00801-0000-4000-8000-000000000002.png)",
+      "optionsJson": null,
+      "answer": "$\\dfrac{5}{12}<k\\le\\dfrac34$",
+      "solutionMd": "曲线 $C$ 由 $y-1=\\sqrt{4-x^2}\\ge0$ 平方得 $x^2+(y-1)^2=4$ 且 $y\\ge1$，它是圆心 $(0,1)$、半径 $2$ 的圆的上半圆；直线 $l$ 恒过定点 $P(2,4)$。临界直线有两条：① 与圆相切：圆心到 $kx-y+4-2k=0$ 的距离 $\\dfrac{|3-2k|}{\\sqrt{k^2+1}}=2$，平方得 $9-12k=4$，$k=\\dfrac{5}{12}$（此时只有一个交点，取不到）；② 过半圆左端点 $(-2,1)$：$k=\\dfrac{4-1}{2-(-2)}=\\dfrac34$（此时有两个交点：$(-2,1)$ 与另一点，可以取到）。（过右端点 $(2,1)$ 的直线是竖直线 $x=2$，斜率不存在，不在这族直线里。）当 $k>\\dfrac34$ 时，直线与圆的另一交点落到 $y<1$ 的下半圆上，不合题意。故 $k\\in\\left(\\dfrac{5}{12},\\dfrac34\\right]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "直线与圆",
+        "半圆",
+        "临界位置"
+      ]
+    },
+    {
+      "id": "zy-b8-q19",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知圆 $x^2+y^2-4x-4y-10=0$ 上至少有 $3$ 个不同的点到直线 $ax+by=0$ 的距离等于 $2\\sqrt2$，求该直线斜率的取值范围。",
+      "optionsJson": null,
+      "answer": "$k\\in[2-\\sqrt3,\\ 2+\\sqrt3]$",
+      "solutionMd": "圆的标准方程为 $(x-2)^2+(y-2)^2=18$，圆心 $C(2,2)$，半径 $r=3\\sqrt2$。设圆心到直线的距离为 $d$。半径为 $3\\sqrt2$ 的圆上到直线距离为 $2\\sqrt2$ 的点，落在与已知直线平行、距离为 $2\\sqrt2$ 的两条直线上，这两条直线到圆心的距离分别是 $|d-2\\sqrt2|$ 与 $d+2\\sqrt2$。至少 $3$ 个点，需要其中一条截得 $2$ 个点、另一条至少 $1$ 个点，即 $d+2\\sqrt2\\le3\\sqrt2$，得 $d\\le\\sqrt2$。因直线过原点，$d=\\dfrac{|2a+2b|}{\\sqrt{a^2+b^2}}$。若 $b=0$，直线为 $x=0$，$d=2>\\sqrt2$ 不合题意，故 $b\\ne0$。设斜率 $k=-\\dfrac ab$（即 $m=\\dfrac ab=-k$），则 $\\dfrac{2|m+1|}{\\sqrt{m^2+1}}\\le\\sqrt2$，平方整理得 $m^2+4m+1\\le0$，解得 $-2-\\sqrt3\\le m\\le-2+\\sqrt3$，从而 $k=-m\\in[2-\\sqrt3,\\ 2+\\sqrt3]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "直线与圆",
+        "距离",
+        "至少三点"
+      ]
+    },
+    {
+      "id": "zy-b8-q20",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求过圆 $x^2+y^2-2x+4y-15=0$ 上一点 $P(-1,2)$ 的切线方程。",
+      "optionsJson": null,
+      "answer": "$x-2y+5=0$",
+      "solutionMd": "圆的标准方程为 $(x-1)^2+(y+2)^2=20$，圆心 $C(1,-2)$，半径 $2\\sqrt5$。因为 $(-1-1)^2+(2+2)^2=20$，点 $P$ 在圆上。$k_{CP}=\\dfrac{2-(-2)}{-1-1}=-2$，所以切线斜率为 $\\dfrac12$，切线方程为 $y-2=\\dfrac12(x+1)$，即 $x-2y+5=0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "圆的切线",
+        "圆上一点",
+        "垂直"
+      ]
+    },
+    {
+      "id": "zy-b8-q21",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "由直线 $y=x+1$ 上的点向圆 $(x-3)^2+y^2=1$ 引切线，求切线长的最小值。",
+      "optionsJson": null,
+      "answer": "$\\sqrt7$",
+      "solutionMd": "设 $P$ 是直线 $y=x+1$ 上的点，即 $x-y+1=0$ 上的点，圆心 $C(3,0)$，半径 $r=1$。切线长 $|PT|=\\sqrt{|PC|^2-1}$，所以 $|PC|$ 最小时切线长最小。$|PC|_{\\min}$ 是圆心到直线的距离：$\\dfrac{|3-0+1|}{\\sqrt2}=2\\sqrt2$。故切线长最小值为 $\\sqrt{(2\\sqrt2)^2-1}=\\sqrt7$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "切线长",
+        "点到直线距离",
+        "最小值"
+      ]
+    },
+    {
+      "id": "zy-b8-q22",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知实数 $x$、$y$ 满足 $(x-2)^2+y^2=3$，求 $\\dfrac yx$ 的最大值。",
+      "optionsJson": null,
+      "answer": "$\\sqrt3$",
+      "solutionMd": "$\\dfrac yx$ 表示圆上的点 $(x,y)$ 与原点连线的斜率，设在原点的直线为 $y=kx$，即 $kx-y=0$，它与圆有公共点只需 $\\dfrac{|2k|}{\\sqrt{k^2+1}}\\le\\sqrt3$，平方得 $4k^2\\le3k^2+3$，所以 $-\\sqrt3\\le k\\le\\sqrt3$，即 $\\dfrac yx$ 的最大值为 $\\sqrt3$（此时直线与圆相切）。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "圆",
+        "斜率型最值",
+        "相切"
+      ]
+    },
+    {
+      "id": "zy-b8-q23",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "求函数 $y=\\dfrac{\\cos\\theta+1}{\\sin\\theta+2}$ 的最大值和最小值。",
+      "optionsJson": null,
+      "answer": "最大值为 $\\dfrac43$，最小值为 $0$",
+      "solutionMd": "设点 $Q(\\sin\\theta,\\cos\\theta)$，它在单位圆 $u^2+v^2=1$ 上，则 $y=\\dfrac{\\cos\\theta+1}{\\sin\\theta+2}$ 是定点 $A(-2,-1)$ 与 $Q$ 连线的斜率 $k$。设过 $A$ 的直线 $v+1=k(u+2)$，即 $ku-v+2k-1=0$，由 $\\dfrac{|2k-1|}{\\sqrt{k^2+1}}\\le1$ 得 $4k^2-4k+1\\le k^2+1$，即 $3k^2-4k\\le0$，$0\\le k\\le\\dfrac43$。所以最大值为 $\\dfrac43$，最小值为 $0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "三角最值",
+        "斜率型",
+        "单位圆"
+      ]
+    },
+    {
+      "id": "zy-b8-q24",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求直线 $x-y+1=0$ 被圆 $x^2+y^2=4$ 截得的弦长。",
+      "optionsJson": null,
+      "answer": "$\\sqrt{14}$",
+      "solutionMd": "圆心 $(0,0)$ 到直线的距离 $d=\\dfrac{1}{\\sqrt2}=\\dfrac{\\sqrt2}{2}$，半径 $r=2$，弦长 $=2\\sqrt{r^2-d^2}=2\\sqrt{4-\\dfrac12}=\\sqrt{14}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "弦长",
+        "点到直线距离",
+        "垂径定理"
+      ]
+    },
+    {
+      "id": "zy-b8-q25",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求离心率为 $\\dfrac12$、长轴长为 $8$ 的椭圆的标准方程。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{x^2}{16}+\\dfrac{y^2}{12}=1$ 或 $\\dfrac{y^2}{16}+\\dfrac{x^2}{12}=1$",
+      "solutionMd": "长轴长 $2a=8$，故 $a=4$；离心率 $e=\\dfrac ca=\\dfrac12$，故 $c=2$，$b^2=a^2-c^2=12$。焦点位置不确定，所以有两种情况：焦点在 $x$ 轴上时为 $\\dfrac{x^2}{16}+\\dfrac{y^2}{12}=1$；焦点在 $y$ 轴上时为 $\\dfrac{y^2}{16}+\\dfrac{x^2}{12}=1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆方程",
+        "离心率",
+        "分类讨论"
+      ]
+    },
+    {
+      "id": "zy-b8-q26",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求与椭圆 $9x^2+4y^2=36$ 有相同焦点且经过点 $Q(2,-3)$ 的椭圆的标准方程。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{y^2}{15}+\\dfrac{x^2}{10}=1$",
+      "solutionMd": "把 $9x^2+4y^2=36$ 化为 $\\dfrac{x^2}{4}+\\dfrac{y^2}{9}=1$，焦点在 $y$ 轴上，$c^2=9-4=5$。设所求椭圆为 $\\dfrac{y^2}{b^2+5}+\\dfrac{x^2}{b^2}=1$（$b^2>0$），代入 $Q(2,-3)$：$\\dfrac{9}{b^2+5}+\\dfrac{4}{b^2}=1$。整理得 $b^4-8b^2-20=0$? 具体地：去分母 $9b^2+4(b^2+5)=b^2(b^2+5)$，即 $13b^2+20=b^4+5b^2$，$b^4-8b^2-20=0$，得 $b^2=10$（$b^2=-2$ 舍去），故 $a^2=b^2+5=15$，椭圆方程为 $\\dfrac{y^2}{15}+\\dfrac{x^2}{10}=1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆方程",
+        "共焦点",
+        "待定系数"
+      ]
+    },
+    {
+      "id": "zy-b8-q27",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知椭圆的两个焦点为 $F_1(-3,0)$、$F_2(3,0)$，点 $P$ 在椭圆上，$PF_1\\perp PF_2$，且 $\\angle F_1PF_2$ 的平分线交 $F_1F_2$ 于点 $M(1,0)$，求该椭圆的方程。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{5x^2}{81}+\\dfrac{5y^2}{36}=1$",
+      "solutionMd": "由 $F_1(-3,0)$、$F_2(3,0)$、$M(1,0)$ 得 $|F_1M|=4$，$|MF_2|=2$，于是 $|F_1F_2|=6=2c$。由角平分线定理 $\\dfrac{|PF_1|}{|PF_2|}=\\dfrac{|F_1M|}{|MF_2|}=2$，设 $|PF_2|=t$，则 $|PF_1|=2t$。又 $PF_1\\perp PF_2$，所以 $|PF_1|^2+|PF_2|^2=|F_1F_2|^2$，即 $5t^2=36$，$t^2=\\dfrac{36}{5}$。由椭圆定义 $2a=|PF_1|+|PF_2|=3t$，$a^2=\\dfrac{9t^2}{4}=\\dfrac{81}{5}$，$b^2=a^2-c^2=\\dfrac{81}{5}-9=\\dfrac{36}{5}$。焦点在 $x$ 轴上，椭圆方程为 $\\dfrac{x^2}{\\dfrac{81}{5}}+\\dfrac{y^2}{\\dfrac{36}{5}}=1$，即 $\\dfrac{5x^2}{81}+\\dfrac{5y^2}{36}=1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆方程",
+        "角平分线定理",
+        "勾股"
+      ]
+    },
+    {
+      "id": "zy-b8-q28",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $\\triangle ABC$ 的两个顶点 $B(0,6)$、$C(0,-6)$，顶点 $A$ 满足直线 $AB$ 与 $AC$ 的斜率之积为 $-\\dfrac49$，求顶点 $A$ 的轨迹方程。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{x^2}{81}+\\dfrac{y^2}{36}=1\\ (x\\ne0)$",
+      "solutionMd": "设 $A(x,y)$（$x\\ne0$），则 $k_{AB}=\\dfrac{y-6}{x}$，$k_{AC}=\\dfrac{y+6}{x}$。由 $k_{AB}\\cdot k_{AC}=-\\dfrac49$ 得 $\\dfrac{y^2-36}{x^2}=-\\dfrac49$，即 $4x^2+9y^2=324$，化简得 $\\dfrac{x^2}{81}+\\dfrac{y^2}{36}=1$。因 $A$ 与 $B$、$C$ 不共线，$x\\ne0$，所以轨迹是该椭圆去掉与 $y$ 轴的两个交点。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "轨迹方程",
+        "椭圆",
+        "斜率之积"
+      ]
+    },
+    {
+      "id": "zy-b8-q29",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $A$、$B$ 是两个定点，$|AB|=2$，动点 $M$ 到点 $A$ 的距离为 $4$，线段 $MB$ 的垂直平分线交 $MA$ 于点 $P$，求点 $P$ 的轨迹方程。",
+      "optionsJson": null,
+      "answer": "以 $AB$ 所在直线为 $x$ 轴、$AB$ 中点为原点时，$\\dfrac{x^2}{4}+\\dfrac{y^2}{3}=1$",
+      "solutionMd": "因为 $P$ 在 $MB$ 的垂直平分线上，所以 $|PB|=|PM|$，于是 $|PA|+|PB|=|PA|+|PM|=|MA|=4$。而 $|AB|=2$，$4>2$，由椭圆定义，点 $P$ 的轨迹是以 $A$、$B$ 为焦点、$2a=4$ 的椭圆。故 $a=2$，$c=1$，$b^2=a^2-c^2=3$。以 $AB$ 所在直线为 $x$ 轴、$AB$ 中点为原点，轨迹方程为 $\\dfrac{x^2}{4}+\\dfrac{y^2}{3}=1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆定义",
+        "垂直平分线",
+        "轨迹"
+      ]
+    },
+    {
+      "id": "zy-b8-q30",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求椭圆 $\\dfrac{x^2}{16}+\\dfrac{y^2}{9}=1$ 上的点到直线 $x+y-13=0$ 的最小距离。",
+      "optionsJson": null,
+      "answer": "$4\\sqrt2$",
+      "solutionMd": "设椭圆上点 $P(4\\cos\\theta,\\ 3\\sin\\theta)$，则它到直线的距离 $d=\\dfrac{|4\\cos\\theta+3\\sin\\theta-13|}{\\sqrt2}$。因为 $4\\cos\\theta+3\\sin\\theta=5\\sin(\\theta+\\varphi)\\in[-5,5]$，所以 $13-(4\\cos\\theta+3\\sin\\theta)\\in[8,18]$，$d_{\\min}=\\dfrac{8}{\\sqrt2}=4\\sqrt2$（此时 $4\\cos\\theta+3\\sin\\theta=5$）。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆的参数方程",
+        "点到直线距离",
+        "最小值"
+      ]
+    },
+    {
+      "id": "zy-b8-q31",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "若实数 $x$、$y$ 满足 $\\dfrac{x^2}{16}+\\dfrac{y^2}{25}=1$，求 $y-3x$ 的最大值，以及 $x^2+y^2$ 的最大值和最小值。",
+      "optionsJson": null,
+      "answer": "$y-3x$ 的最大值为 $13$；$x^2+y^2$ 的最大值为 $25$，最小值为 $16$",
+      "solutionMd": "设 $x=4\\cos\\theta$，$y=5\\sin\\theta$。则 $y-3x=5\\sin\\theta-12\\cos\\theta=13\\sin(\\theta-\\varphi)$（其中 $\\cos\\varphi=\\dfrac{5}{13}$，$\\sin\\varphi=\\dfrac{12}{13}$），最大值为 $13$。又 $x^2+y^2=16\\cos^2\\theta+25\\sin^2\\theta=16+9\\sin^2\\theta$，因为 $\\sin^2\\theta\\in[0,1]$，所以 $x^2+y^2\\in[16,25]$，最大值为 $25$，最小值为 $16$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆参数方程",
+        "最值",
+        "三角换元"
+      ]
+    },
+    {
+      "id": "zy-b8-q32",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设椭圆 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$ 的右顶点为 $A$，点 $P$ 在椭圆上，且 $\\angle OPA=90^\\circ$（$O$ 为原点），求该椭圆离心率的取值范围。",
+      "optionsJson": null,
+      "answer": "$e\\in\\left(\\dfrac{\\sqrt2}{2},1\\right)$",
+      "solutionMd": "设 $P(x,y)$。由 $\\angle OPA=90^\\circ$ 得 $\\overrightarrow{PO}\\cdot\\overrightarrow{PA}=0$，即 $x^2+y^2=ax$，也就是点 $P$ 在以 $OA$ 为直径的圆 $x^2-ax+y^2=0$ 上（$P\\ne O,A$）。又 $P$ 在椭圆上，$y^2=ax-x^2$，代入 $b^2x^2+a^2y^2=a^2b^2$ 得 $(b^2-a^2)x^2+a^3x-a^2b^2=0$，即 $c^2x^2-a^3x+a^2b^2=0$。显然 $x=a$ 是一个根（对应点 $A$），由韦达定理另一个根 $x_0=\\dfrac{ab^2}{c^2}$。要使椭圆上存在异于 $A$ 的点 $P$，需 $0<x_0<a$（此时 $y^2=x_0(a-x_0)>0$），即 $b^2<c^2$，也就是 $a^2-c^2<c^2$，$e^2>\\dfrac12$，故 $e\\in\\left(\\dfrac{\\sqrt2}{2},1\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "离心率范围",
+        "直径所对圆周角",
+        "存在性"
+      ]
+    },
+    {
+      "id": "zy-b8-q33",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $P$ 是椭圆 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$ 上位于第一象限的动点，$A$ 为长轴的右端点，$B$ 为短轴的上端点，求 $\\triangle PAB$ 面积的最大值及此时点 $P$ 的坐标。",
+      "optionsJson": null,
+      "answer": "最大值为 $\\dfrac{(\\sqrt2-1)ab}{2}$，此时 $P\\left(\\dfrac{\\sqrt2a}{2},\\dfrac{\\sqrt2b}{2}\\right)$",
+      "solutionMd": "设 $P(a\\cos\\theta,\\ b\\sin\\theta)$，$\\theta\\in\\left(0,\\dfrac\\pi2\\right)$。$A(a,0)$，$B(0,b)$，$\\overrightarrow{AP}=(a(\\cos\\theta-1),\\ b\\sin\\theta)$，$\\overrightarrow{AB}=(-a,b)$，于是 $S=\\dfrac12|\\overrightarrow{AP}\\times\\overrightarrow{AB}|=\\dfrac12|a(\\cos\\theta-1)\\cdot b-b\\sin\\theta\\cdot(-a)|=\\dfrac{ab}{2}(\\cos\\theta+\\sin\\theta-1)$。因为 $\\cos\\theta+\\sin\\theta=\\sqrt2\\sin\\left(\\theta+\\dfrac\\pi4\\right)\\le\\sqrt2$，当 $\\theta=\\dfrac\\pi4$ 时取等号，所以 $S_{\\max}=\\dfrac{(\\sqrt2-1)ab}{2}$，此时 $P\\left(\\dfrac{\\sqrt2a}{2},\\dfrac{\\sqrt2b}{2}\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆",
+        "面积最值",
+        "参数方程"
+      ]
+    },
+    {
+      "id": "zy-b8-q34",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "过椭圆 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$ 的焦点 $F$ 作垂直于 $x$ 轴的弦，若该弦与原点 $O$ 构成等腰直角三角形，求椭圆的离心率。",
+      "optionsJson": null,
+      "answer": "$e=\\dfrac{\\sqrt5-1}{2}$",
+      "solutionMd": "设 $F(c,0)$，把 $x=c$ 代入椭圆得 $y=\\pm\\dfrac{b^2}{a}$，弦的两个端点为 $\\left(c,\\dfrac{b^2}{a}\\right)$、$\\left(c,-\\dfrac{b^2}{a}\\right)$。它们与原点 $O$ 构成的三角形关于 $x$ 轴对称，两条腰是 $O$ 到两端点的连线，所以直角顶点只能是 $O$（若直角在端点，由对称性另一点也应为直角，不可能）。于是 $\\left(c,\\dfrac{b^2}{a}\\right)\\cdot\\left(c,-\\dfrac{b^2}{a}\\right)=0$，即 $c^2=\\dfrac{b^4}{a^2}$，$ca=b^2=a^2-c^2$，两边除以 $a^2$ 得 $e=1-e^2$，即 $e^2+e-1=0$，取 $e\\in(0,1)$ 得 $e=\\dfrac{\\sqrt5-1}{2}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "离心率",
+        "通径",
+        "等腰直角三角形"
+      ]
+    },
+    {
+      "id": "zy-b8-q35",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设 $M$ 是椭圆 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$ 上一点，过 $M$ 作 $x$ 轴的垂线恰好经过左焦点 $F_1$，且长轴右端点 $A$ 与短轴上端点 $B$ 的连线 $AB$ 与 $OM$ 平行（$O$ 为原点），求椭圆的离心率。",
+      "optionsJson": null,
+      "answer": "$e=\\dfrac{\\sqrt2}{2}$",
+      "solutionMd": "由题意 $M\\left(-c,\\dfrac{b^2}{a}\\right)$，于是 $k_{OM}=\\dfrac{\\dfrac{b^2}{a}}{-c}=-\\dfrac{b^2}{ac}$。又 $A(a,0)$，$B(0,b)$，$k_{AB}=\\dfrac{b-0}{0-a}=-\\dfrac ba$。由 $AB\\parallel OM$ 得 $\\dfrac{b^2}{ac}=\\dfrac ba$，即 $b=c$，所以 $e^2=\\dfrac{c^2}{a^2}=\\dfrac{c^2}{b^2+c^2}=\\dfrac12$，$e=\\dfrac{\\sqrt2}{2}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "离心率",
+        "平行",
+        "通径"
+      ]
+    },
+    {
+      "id": "zy-b8-q36",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $F_1$、$F_2$ 是椭圆的两个焦点，过 $F_2$ 的直线交椭圆于 $P$、$Q$ 两点，且 $PF_1\\perp PQ$，$|PF_1|=|PQ|$，求椭圆的离心率。",
+      "optionsJson": null,
+      "answer": "$e=\\sqrt6-\\sqrt3$",
+      "solutionMd": "记 $|PF_1|=|PQ|=m$。因为 $P$、$F_2$、$Q$ 共线，$PF_1\\perp PQ$ 即 $PF_1\\perp PF_2$，所以 $\\triangle PF_1F_2$ 是直角三角形。设 $|PF_2|=x$，则 $|QF_2|=m-x$。在 $\\triangle PF_1Q$ 中 $|F_1Q|=\\sqrt2m$。由椭圆定义：$m+x=2a$，$\\sqrt2m+(m-x)=2a$，两式相减得 $\\sqrt2m=m$ 不对——应联立 $m+x=2a$ 与 $\\sqrt2m+m-x=2a$，消去 $2a$：$m+x=\\sqrt2m+m-x$，得 $2x=\\sqrt2m$，$x=\\dfrac{\\sqrt2}{2}m$。又 $4c^2=|F_1F_2|^2=|PF_1|^2+|PF_2|^2=m^2+x^2=\\dfrac32m^2$，$c=\\dfrac{\\sqrt6}{4}m$；$2a=m+x=\\left(1+\\dfrac{\\sqrt2}{2}\\right)m$，$a=\\dfrac{2+\\sqrt2}{4}m$。故 $e=\\dfrac ca=\\dfrac{\\sqrt6}{2+\\sqrt2}=\\sqrt6-\\sqrt3$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "离心率",
+        "焦点三角形",
+        "椭圆定义"
+      ]
+    },
+    {
+      "id": "zy-b8-q37",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $A$、$B$ 是椭圆 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$ 长轴的两个端点，若椭圆上存在点 $Q$ 使 $\\angle AQB=120^\\circ$，求椭圆离心率的取值范围。",
+      "optionsJson": null,
+      "answer": "$e\\in\\left[\\dfrac{\\sqrt6}{3},1\\right)$",
+      "solutionMd": "设 $Q$ 在椭圆上，$\\angle AQB$ 的最大值在短轴端点处取到：$Q(0,\\pm b)$ 时，由对称性 $y$ 轴平分 $\\angle AQB$，故 $\\tan\\dfrac{\\angle AQB}{2}=\\dfrac ab$，最大角为 $2\\arctan\\dfrac ab$。要使椭圆上存在点 $Q$ 使 $\\angle AQB=120^\\circ$，只需最大角不小于 $120^\\circ$（角随 $Q$ 移动连续变化，从接近 $0$ 到最大值），即 $2\\arctan\\dfrac ab\\ge120^\\circ$，$\\dfrac ab\\ge\\sqrt3$，$\\dfrac{b^2}{a^2}\\le\\dfrac13$，也就是 $1-e^2\\le\\dfrac13$，$e^2\\ge\\dfrac23$，$e\\ge\\dfrac{\\sqrt6}{3}$。故 $e\\in\\left[\\dfrac{\\sqrt6}{3},1\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "离心率范围",
+        "最大张角",
+        "存在性"
+      ]
+    },
+    {
+      "id": "zy-b8-q38",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $F_1(-c,0)$、$F_2(c,0)$ 是椭圆的两个焦点，$P$ 是以 $F_1F_2$ 为直径的圆与椭圆的一个交点，若 $\\angle PF_1F_2=5\\angle PF_2F_1$，求椭圆的离心率。",
+      "optionsJson": null,
+      "answer": "$e=\\dfrac{\\sqrt6}{3}$",
+      "solutionMd": "因为 $P$ 在以 $F_1F_2$ 为直径的圆上，所以 $\\angle F_1PF_2=90^\\circ$。设 $\\angle PF_2F_1=\\theta$，则 $\\angle PF_1F_2=5\\theta$，由 $6\\theta=90^\\circ$ 得 $\\theta=15^\\circ$，$5\\theta=75^\\circ$。在直角三角形 $F_1PF_2$ 中，$|PF_2|=2c\\sin75^\\circ$，$|PF_1|=2c\\sin15^\\circ$，所以 $2a=2c(\\sin75^\\circ+\\sin15^\\circ)=2c\\cdot2\\sin45^\\circ\\cos30^\\circ=\\sqrt6c$，故 $e=\\dfrac ca=\\dfrac{2c}{\\sqrt6c}=\\dfrac{\\sqrt6}{3}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "离心率",
+        "直径所对圆周角",
+        "正弦定理"
+      ]
+    },
+    {
+      "id": "zy-b8-q39",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "直线 $y=2k$ 与曲线 $9k^2x^2+y^2=18k^2|x|$（$k\\ne0$）的公共点个数为 ________。",
+      "optionsJson": null,
+      "answer": "$4$",
+      "solutionMd": "把 $y=2k$ 代入并除以 $k^2$ 得 $9x^2+4=18|x|$，令 $t=|x|\\ge0$，则 $9t^2-18t+4=0$，解得 $t=\\dfrac{18\\pm\\sqrt{324-144}}{18}=1\\pm\\dfrac{\\sqrt5}{3}$。两个值都大于 $0$，每个 $t$ 对应 $x=\\pm t$ 两个点，共 $4$ 个公共点。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "曲线与直线",
+        "公共点个数",
+        "分类讨论"
+      ]
+    },
+    {
+      "id": "zy-b8-q40",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "若对任意实数 $k$，直线 $l:y=kx+b$ 与椭圆 $C:\\dfrac{(x-\\sqrt2)^2}{4}+\\dfrac{(y-1)^2}{16}=1$ 恒有公共点，求实数 $b$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$b\\in[1-2\\sqrt2,\\ 1+2\\sqrt2]$",
+      "solutionMd": "直线 $y=kx+b$ 恒过定点 $(0,b)$。对任意斜率 $k$ 都与椭圆有公共点，等价于点 $(0,b)$ 在椭圆上或椭圆内部（若点在椭圆外，存在过它且与椭圆相离的直线）。代入得 $\\dfrac{(0-\\sqrt2)^2}{4}+\\dfrac{(b-1)^2}{16}\\le1$，即 $\\dfrac12+\\dfrac{(b-1)^2}{16}\\le1$，$(b-1)^2\\le8$，所以 $1-2\\sqrt2\\le b\\le1+2\\sqrt2$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "直线与椭圆",
+        "恒有公共点",
+        "定点"
+      ]
+    },
+    {
+      "id": "zy-b8-q41",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知椭圆 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$ 的离心率为 $\\dfrac{\\sqrt3}{2}$，过右焦点 $F$ 且斜率为 $k\\ (k>0)$ 的直线与椭圆交于 $A$、$B$ 两点，若 $|AF|=3|FB|$，求 $k$ 的值。",
+      "optionsJson": null,
+      "answer": "$k=\\sqrt2$",
+      "solutionMd": "设 $p=\\dfrac{b^2}{c}$。以 $F$ 为极点、$x$ 轴正方向为极轴，椭圆上点的焦半径为 $r=\\dfrac{ep}{1+e\\cos\\alpha}$（$\\alpha$ 为 $FA$ 与 $x$ 轴正方向的夹角）。直线过 $F$，$A$、$B$ 分居 $F$ 两侧，所以 $|AF|=\\dfrac{ep}{1+e\\cos\\alpha}$，$|FB|=\\dfrac{ep}{1-e\\cos\\alpha}$。由 $|AF|=3|FB|$ 得 $\\dfrac{1}{1+e\\cos\\alpha}=\\dfrac{3}{1-e\\cos\\alpha}$，即 $1-e\\cos\\alpha=3+3e\\cos\\alpha$，$e\\cos\\alpha=-\\dfrac12$，故 $\\cos\\alpha=-\\dfrac{1}{2e}=-\\dfrac{1}{\\sqrt3}$。因为 $k>0$，取 $\\sin\\alpha=-\\dfrac{\\sqrt2}{\\sqrt3}$，则 $k=\\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=\\sqrt2$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "离心率",
+        "焦点弦",
+        "焦半径公式"
+      ]
+    },
+    {
+      "id": "zy-b8-q42",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知椭圆的两个焦点为 $F_1(-2\\sqrt2,0)$、$F_2(2\\sqrt2,0)$，长轴长为 $6$，直线 $y=x+2$ 与该椭圆交于 $A$、$B$ 两点，求线段 $AB$ 中点的坐标。",
+      "optionsJson": null,
+      "answer": "$\\left(-\\dfrac95,\\dfrac15\\right)$",
+      "solutionMd": "由 $2a=6$ 得 $a=3$，$c=2\\sqrt2$，$b^2=a^2-c^2=9-8=1$，椭圆为 $\\dfrac{x^2}{9}+y^2=1$。把 $y=x+2$ 代入：$x^2+9(x+2)^2=9$，整理得 $10x^2+36x+27=0$，$x_1+x_2=-\\dfrac{18}{5}$，所以 $x_{\\text{中}}=-\\dfrac95$，$y_{\\text{中}}=x_{\\text{中}}+2=\\dfrac15$。故中点为 $\\left(-\\dfrac95,\\dfrac15\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆",
+        "弦中点",
+        "联立"
+      ]
+    },
+    {
+      "id": "zy-b8-q43",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "斜率为 $1$ 的直线 $l$ 过椭圆 $\\dfrac{x^2}{4}+y^2=1$ 的右焦点，且交椭圆于 $A$、$B$ 两点，求 $|AB|$。",
+      "optionsJson": null,
+      "answer": "$\\dfrac85$",
+      "solutionMd": "由椭圆方程得 $a=2$，$b=1$，$c=\\sqrt3$，右焦点 $F(\\sqrt3,0)$，所以 $l:y=x-\\sqrt3$。代入椭圆：$x^2+4(x-\\sqrt3)^2=4$，整理得 $5x^2-8\\sqrt3x+8=0$，$\\Delta=(8\\sqrt3)^2-4\\times5\\times8=192-160=32$，$|x_1-x_2|=\\dfrac{\\sqrt{32}}{5}=\\dfrac{4\\sqrt2}{5}$。故 $|AB|=\\sqrt{1+1^2}\\cdot\\dfrac{4\\sqrt2}{5}=\\dfrac{8}{5}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "弦长",
+        "直线与椭圆",
+        "韦达定理"
+      ]
+    },
+    {
+      "id": "zy-b8-q44",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知中心在原点、焦点在坐标轴上的椭圆与直线 $x+y-1=0$ 交于 $A$、$B$ 两点，且 $|AB|=2\\sqrt2$，线段 $AB$ 的中点与原点连线的斜率为 $\\dfrac{\\sqrt2}{2}$，求该椭圆的方程。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{x^2}{3}+\\dfrac{\\sqrt2y^2}{3}=1$",
+      "solutionMd": "设椭圆为 $Ax^2+By^2=1$（$A>0$，$B>0$，$A\\ne B$）。把 $y=1-x$ 代入得 $(A+B)x^2-2Bx+(B-1)=0$。设 $A(x_1,y_1)$、$B(x_2,y_2)$，则 $x_1+x_2=\\dfrac{2B}{A+B}$，中点 $M$ 的横坐标 $x_M=\\dfrac{B}{A+B}$，纵坐标 $y_M=1-x_M=\\dfrac{A}{A+B}$，于是 $k_{OM}=\\dfrac{A}{B}=\\dfrac{\\sqrt2}{2}$，即 $B=\\sqrt2A$。由弦长：$|AB|=\\sqrt2|x_1-x_2|=2\\sqrt2$ 得 $|x_1-x_2|=2$，即 $(x_1+x_2)^2-4x_1x_2=4$：$\\dfrac{4B^2}{(A+B)^2}-\\dfrac{4(B-1)}{A+B}=4$，即 $\\dfrac{B^2}{s^2}-\\dfrac{B-1}{s}=1$（$s=A+B$）。把 $B=\\sqrt2A$ 代入 $s=(1+\\sqrt2)A$，$\\dfrac Bs=\\dfrac{\\sqrt2}{1+\\sqrt2}=2-\\sqrt2$，于是 $(2-\\sqrt2)^2-(2-\\sqrt2)+\\dfrac1s=1$，即 $\\dfrac1s=1-(6-4\\sqrt2)+(2-\\sqrt2)=3\\sqrt2-3$，$s=\\dfrac{\\sqrt2+1}{3}$。所以 $A=\\dfrac{s}{1+\\sqrt2}=\\dfrac13$，$B=\\dfrac{\\sqrt2}{3}$，椭圆方程为 $\\dfrac{x^2}{3}+\\dfrac{\\sqrt2y^2}{3}=1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆方程",
+        "弦中点",
+        "弦长"
+      ]
+    },
+    {
+      "id": "zy-b8-q45",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知椭圆 $\\dfrac{x^2}{2}+y^2=1$ 的左焦点为 $F$，$O$ 为坐标原点，求经过 $O$、$F$ 且与椭圆的左准线相切的圆的方程。",
+      "optionsJson": null,
+      "answer": "$(x+\\dfrac12)^2+(y\\pm\\sqrt2)^2=\\dfrac94$",
+      "solutionMd": "椭圆中 $a^2=2$，$b^2=1$，$c=1$，左焦点 $F(-1,0)$，左准线为 $x=-\\dfrac{a^2}{c}=-2$。圆心在 $OF$ 的垂直平分线 $x=-\\dfrac12$ 上，设圆心 $C\\left(-\\dfrac12,m\\right)$。圆与 $x=-2$ 相切，半径 $r=\\left|-\\dfrac12+2\\right|=\\dfrac32$；又圆过 $O(0,0)$，所以 $\\left(\\dfrac12\\right)^2+m^2=\\left(\\dfrac32\\right)^2$，$m^2=2$，$m=\\pm\\sqrt2$。所求圆的方程为 $\\left(x+\\dfrac12\\right)^2+(y\\pm\\sqrt2)^2=\\dfrac94$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "圆的方程",
+        "准线",
+        "相切"
+      ]
+    },
+    {
+      "id": "zy-b8-q46",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设过椭圆 $\\dfrac{x^2}{2}+y^2=1$ 的左焦点 $F$ 的直线 $l$（不与 $x$ 轴重合）交椭圆于 $A$、$B$ 两点，且线段 $AB$ 的中点在直线 $x+y=0$ 上，求直线 $l$ 的方程。",
+      "optionsJson": null,
+      "answer": "$x-2y+1=0$",
+      "solutionMd": "左焦点 $F(-1,0)$。设 $l:y=k(x+1)$（$k\\ne0$，且 $l$ 不与 $x$ 轴重合），代入椭圆：$x^2+2k^2(x+1)^2=2$，整理得 $(1+2k^2)x^2+4k^2x+(2k^2-2)=0$。中点横坐标 $x_M=-\\dfrac{2k^2}{1+2k^2}$，纵坐标 $y_M=k(x_M+1)=k\\cdot\\dfrac{1}{1+2k^2}=\\dfrac{k}{1+2k^2}$。由 $M$ 在 $x+y=0$ 上得 $-\\dfrac{2k^2}{1+2k^2}+\\dfrac{k}{1+2k^2}=0$，即 $k(1-2k)=0$，因 $k\\ne0$，所以 $k=\\dfrac12$。故 $l:y=\\dfrac12(x+1)$，即 $x-2y+1=0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "直线与椭圆",
+        "中点弦",
+        "联立"
+      ]
+    },
+    {
+      "id": "zy-b8-q47",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "设 $P$ 为椭圆 $\\dfrac{x^2}{4}+y^2=1$ 短轴上的一个端点，$Q$ 为椭圆上的动点，求 $|PQ|$ 的最大值。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{4\\sqrt3}{3}$",
+      "solutionMd": "不妨取 $P(0,1)$，设 $Q(2\\cos\\theta,\\ \\sin\\theta)$，记 $s=\\sin\\theta\\in[-1,1]$。则 $|PQ|^2=4\\cos^2\\theta+(\\sin\\theta-1)^2=4(1-s^2)+s^2-2s+1=5-3s^2-2s$，这是开口向下的二次函数，对称轴 $s=-\\dfrac13\\in[-1,1]$，故最大值在 $s=-\\dfrac13$ 处取得：$|PQ|^2_{\\max}=5-3\\cdot\\dfrac19+\\dfrac23=\\dfrac{16}{3}$，$|PQ|_{\\max}=\\dfrac{4\\sqrt3}{3}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆",
+        "距离最值",
+        "参数方程"
+      ]
+    },
+    {
+      "id": "zy-b8-q48",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知点 $B$ 在圆 $x^2+(y-4)^2=1$ 上运动，点 $Q$ 在椭圆 $\\dfrac{x^2}{4}+y^2=1$ 上运动，求 $|BQ|$ 的最大值与最小值。",
+      "optionsJson": null,
+      "answer": "最大值为 $6$，最小值为 $2$",
+      "solutionMd": "圆心 $C(0,4)$，半径 $1$。设 $Q(2\\cos\\theta,\\ \\sin\\theta)$，记 $s=\\sin\\theta\\in[-1,1]$，则 $|CQ|^2=4\\cos^2\\theta+(\\sin\\theta-4)^2=4(1-s^2)+s^2-8s+16=20-3s^2-8s$，它在 $[-1,1]$ 上递减，所以 $|CQ|_{\\max}=|s=-1$ 时 $=5$，$|CQ|_{\\min}=|s=1$ 时 $=3$。于是 $|BQ|_{\\max}=5+1=6$（此时 $Q(0,-1)$，$B(0,5)$），$|BQ|_{\\min}=3-1=2$（此时 $Q(0,1)$，$B(0,3)$）。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆",
+        "圆",
+        "距离最值"
+      ]
+    },
+    {
+      "id": "zy-b8-q49",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设 $AB$ 为过椭圆 $\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$ 中心的弦，$F$ 为椭圆的焦点，求 $\\triangle FAB$ 面积的最大值。",
+      "optionsJson": null,
+      "answer": "$12$",
+      "solutionMd": "设 $A(5\\cos\\theta,\\ 4\\sin\\theta)$，则 $B(-5\\cos\\theta,-4\\sin\\theta)$。取 $F(3,0)$，$\\overrightarrow{FA}=(5\\cos\\theta-3,\\ 4\\sin\\theta)$，$\\overrightarrow{FB}=(-5\\cos\\theta-3,-4\\sin\\theta)$，$S=\\dfrac12|\\overrightarrow{FA}\\times\\overrightarrow{FB}|$。因 $B=-A$，可算得 $S=|x_Ay_F-x_Fy_A|=|0-3\\cdot4\\sin\\theta|=12|\\sin\\theta|\\le12$。当 $\\theta=\\dfrac\\pi2$ 时（即 $A$、$B$ 为短轴两端点）取最大值 $12$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "椭圆",
+        "面积最值",
+        "中心弦"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-102",
+      "title": "线性规划：先画可行域，再找最优解",
+      "tagline": "每条不等式定半平面，交点定顶点，目标函数化成平行线",
+      "summary": "把每个不等式画成直线并取对应一侧（常代原点检验），取交集得可行域；可行域是凸多边形，顶点由边界方程两两联立求出。目标函数 $z=ax+by$ 化成 $y=-\\dfrac abx+\\dfrac zb$，沿法向平移看截距最大或最小。含绝对值的不等式分四个象限去绝对值再合并（如 $|x|+|y|\\le a$ 是正方形）。",
+      "steps": [
+        "把约束逐条化成 $y\\ge kx+b$ 或 $y\\le kx+b$，代 $(0,0)$ 检验取哪一侧（直线过原点时代 $(1,0)$）",
+        "边界两两联立求可行域顶点；含参数时按参数讨论“直线扫过”的位置",
+        "把 $z=ax+by$ 化为 $y=-\\dfrac abx+\\dfrac zb$，由 $b$ 的正负判断是截距最大还是最小",
+        "把顶点代入比较；整点问题直接数格点或枚举"
+      ],
+      "formulas": [
+        {
+          "latex": "z=ax+by\\ \\Leftrightarrow\\ y=-\\dfrac{a}{b}x+\\dfrac{z}{b}",
+          "caption": "目标函数的几何意义"
+        },
+        {
+          "latex": "|x|+|y|\\le a\\ (a>0)\\Leftrightarrow\\ \\text{边长为 }\\sqrt2a\\text{ 的正方形}",
+          "caption": "绝对值区域"
+        }
+      ],
+      "exampleMd": "例：$2x+3y\\le24$、$x-y\\le7$、$y\\le6$、$x\\ge0$、$y\\ge0$ 的可行域为五边形 $(0,0)(7,0)(9,2)(3,6)(0,6)$，$z=3x+y$ 在 $(9,2)$ 取最大值 $29$。",
+      "pitfallMd": "“实线还是虚线、取哪一侧”弄反；顶点漏掉（坐标轴与边界线的交点）；$b<0$ 时截距最大对应 $z$ 最小。",
+      "questionIds": [
+        "zy-b8-q01",
+        "zy-b8-q02",
+        "zy-b8-q03",
+        "zy-b8-q04"
+      ],
+      "sortOrder": 102
+    },
+    {
+      "id": "method-103",
+      "title": "目标函数的三种几何意义：截距、斜率、距离",
+      "tagline": "$z=ax+by$ 看截距，$\\dfrac yx$ 看斜率，$x^2+y^2$ 看距离",
+      "summary": "线性规划的目标函数不一定是线性的：$z=ax+by$ 是平行直线族的截距；$\\dfrac yx$（或 $\\dfrac{y-b}{x-a}$）是定点与动点连线的斜率；$x^2+y^2$ 是到原点距离的平方；$(x-a)^2+(y-b)^2$ 是到定点 $(a,b)$ 距离的平方。先翻译成几何量，再看在哪个顶点或相切处取到。",
+      "steps": [
+        "判断形状：一次式→截距型；分式→斜率型；平方和→距离型",
+        "斜率型：以定点和动点连线转动，过顶点或与边界相切时取极值",
+        "距离型：以定点为圆心画同心圆，与可行域最近、最远处取最值（可能在顶点，也可能在边的垂足）",
+        "两类位置都要比较：顶点与垂足，别只算一个"
+      ],
+      "formulas": [
+        {
+          "latex": "\\text{斜率型：}\\dfrac{y-y_0}{x-x_0}\\ \\text{为定点 }(x_0,y_0)\\text{ 与动点连线的斜率}",
+          "caption": "斜率型"
+        },
+        {
+          "latex": "\\text{距离型：}(x-a)^2+(y-b)^2\\ \\text{为到 }(a,b)\\text{ 距离的平方}",
+          "caption": "距离型"
+        }
+      ],
+      "exampleMd": "例：$x-y+2\\le0$、$x\\ge1$、$x+y-7\\le0$ 时 $\\dfrac yx$ 的范围是 $\\left[\\dfrac95,6\\right]$；$x\\ge1$、$x-y+1\\le0$、$2x-y-2\\le0$ 时 $x^2+y^2$ 的最小值是 $5$（在 $(1,2)$ 取到）。",
+      "pitfallMd": "斜率型忘记“定点不在原点”；距离型只代顶点不查垂足（或反之）；把 $\\dfrac yx$ 的范围算成两点间斜率。",
+      "questionIds": [
+        "zy-b8-q08",
+        "zy-b8-q09",
+        "zy-b8-q22"
+      ],
+      "sortOrder": 103
+    },
+    {
+      "id": "method-104",
+      "title": "已知最优解（或最优解有无穷多个）反求参数",
+      "tagline": "最优解在顶点取到；无穷多个最优解 ⇔ 等值线与某条边平行",
+      "summary": "两类题：① 给出目标函数的最大（小）值或最优解，把最优顶点代入列方程解参数，先判断最优解在哪个顶点（比较斜率或代入试探）；② 最优解有无穷多个：目标函数等值线与可行域的一条边平行，即 $-\\dfrac ab$ 等于该边斜率。",
+      "steps": [
+        "先画可行域（含参数时先画已知的不等式）",
+        "最优解必在顶点；假设某顶点最优代入，解出参数后回代检验",
+        "“最优解无穷多个”⟺ 目标函数等值线与某条边界平行：$-\\dfrac ab=k_{\\text{边}}$",
+        "检验：最大值是否确实在该顶点（或该边）取得，别把最小那边的平行边弄混"
+      ],
+      "formulas": [
+        {
+          "latex": "z=ax+by\\ \\text{与边 }l\\text{ 平行}\\ \\Leftrightarrow\\ -\\dfrac{a}{b}=k_l",
+          "caption": "无穷多个最优解"
+        },
+        {
+          "latex": "\\text{线性目标函数的最值一定在可行域的顶点（或整条边）取到}",
+          "caption": "顶点原则"
+        }
+      ],
+      "exampleMd": "例：可行域 $\\triangle ABC$，$A(5,3)$、$B(1,1)$、$C\\left(1,\\dfrac{29}{5}\\right)$，$z=mx+y\\ (m>0)$ 的最优解有无穷多个：$k_{AC}=-\\dfrac7{10}$，故 $-m=-\\dfrac7{10}$，$m=\\dfrac7{10}$。",
+      "pitfallMd": "忘了检验“$m>0$”或最优性；平行时把最大、最小对应的两条平行边搞混；含参问题算出两个值不检验。",
+      "questionIds": [
+        "zy-b8-q10",
+        "zy-b8-q11",
+        "zy-b8-q12"
+      ],
+      "sortOrder": 104
+    },
+    {
+      "id": "method-105",
+      "title": "整数线性规划：先解连续问题，再找附近整点",
+      "tagline": "连续最优解取整；范围小时直接枚举",
+      "summary": "变量要求 $x$、$y\\in\\mathbf Z$（或 $\\mathbf N$）时，连续最优解往往不是整点。做法：① 求连续最优解；② 在它附近取整（上下取整各试），代回约束检验；③ 变量范围很小时（如 $x\\le5$）直接对整数 $x$ 枚举，取使目标最大的整数 $y$。",
+      "steps": [
+        "按普通线性规划求可行域与连续最优点",
+        "把连续最优解的坐标取整（上、下各试）并检验是否满足全部约束",
+        "或固定整数 $x$，由约束解出 $y$ 的整数上下界，取端点",
+        "比较所有可行整点的目标值"
+      ],
+      "formulas": [
+        {
+          "latex": "x,y\\in\\mathbf Z\\ \\Rightarrow\\ \\text{在连续最优解附近替换为整点并检验}",
+          "caption": "取整试探"
+        },
+        {
+          "latex": "x\\le\\dfrac{11}{2}\\Rightarrow x\\in\\{0,1,2,3,4,5\\}",
+          "caption": "枚举范围"
+        }
+      ],
+      "exampleMd": "例：$x,y\\in\\mathbf N$，$5x-11y\\ge-22$、$2x+3y\\ge9$、$2x\\le11$ 时，$z=10x+10y$ 的最大值在 $(5,4)$ 处取到，为 $90$。",
+      "pitfallMd": "取整后不检验可行性；忘记 $x$（或 $y$）是整数而直接用连续最优值作答；漏掉边界上的整点。",
+      "questionIds": [
+        "zy-b8-q07",
+        "zy-b8-q13"
+      ],
+      "sortOrder": 105
+    },
+    {
+      "id": "method-106",
+      "title": "圆的方程：标准式与一般式的互化",
+      "tagline": "$(x-a)^2+(y-b)^2=r^2$ 与 $x^2+y^2+Dx+Ey+F=0$",
+      "summary": "标准式直接读出圆心 $(a,b)$ 与半径 $r$；一般式配方得圆心 $\\left(-\\dfrac D2,-\\dfrac E2\\right)$、半径 $\\dfrac12\\sqrt{D^2+E^2-4F}$（需 $D^2+E^2-4F>0$）。求方程：已知圆心半径用标准式；过三点用一般式解 $D$、$E$、$F$。研究切线、弦长、最值前都先化成标准式。",
+      "steps": [
+        "看条件选式：圆心+半径→标准式；三点→一般式",
+        "一般式配方：$x^2+Dx=\\left(x+\\dfrac D2\\right)^2-\\dfrac{D^2}{4}$，$y$ 同理",
+        "注意隐含条件 $D^2+E^2-4F>0$，含参时用它列不等式",
+        "化成标准式后再做位置关系、弦长、切线"
+      ],
+      "formulas": [
+        {
+          "latex": "(x-a)^2+(y-b)^2=r^2",
+          "caption": "标准方程"
+        },
+        {
+          "latex": "x^2+y^2+Dx+Ey+F=0\\ (D^2+E^2-4F>0)",
+          "caption": "一般方程"
+        }
+      ],
+      "exampleMd": "例：过 $O(0,0)$、$A(1,1)$、$B(4,2)$ 的圆：设 $x^2+y^2+Dx+Ey=0$，得 $D=-8$、$E=6$，即 $(x-4)^2+(y+3)^2=25$。",
+      "pitfallMd": "圆心写成 $\\left(\\dfrac D2,\\dfrac E2\\right)$（应为 $-\\dfrac D2,-\\dfrac E2$）；忘记 $D^2+E^2-4F>0$；半径漏除以 $2$ 或漏开根号。",
+      "questionIds": [
+        "zy-b8-q14",
+        "zy-b8-q15"
+      ],
+      "sortOrder": 106
+    },
+    {
+      "id": "method-107",
+      "title": "直径式方程与待定系数法求圆",
+      "tagline": "以 $AB$ 为直径：$(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0$",
+      "summary": "以 $A(x_1,y_1)$、$B(x_2,y_2)$ 为直径端点的圆方程是 $(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0$（由 $PA\\perp PB$ 得向量点乘为 $0$）。也可先求中点与半弦。已知三点：有原点时用 $x^2+y^2+Dx+Ey=0$ 简化，否则用一般式列三元一次方程组。",
+      "steps": [
+        "看到“以 $AB$ 为直径”直接用直径式，展开即一般式",
+        "或求 $AB$ 中点（圆心）与 $\\dfrac12|AB|$（半径）写标准式",
+        "过三点：设 $x^2+y^2+Dx+Ey+F=0$，代三点解系数",
+        "含特殊点（过原点）时 $F=0$，只剩两个未知数"
+      ],
+      "formulas": [
+        {
+          "latex": "(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0",
+          "caption": "直径式"
+        },
+        {
+          "latex": "\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=0\\ \\Leftrightarrow\\ \\angle APB=90^\\circ",
+          "caption": "直径式的由来"
+        }
+      ],
+      "exampleMd": "例：以 $A(-1,3)$、$B(5,-1)$ 为直径的圆：$(x+1)(x-5)+(y-3)(y+1)=0$，即 $(x-2)^2+(y-1)^2=13$。",
+      "pitfallMd": "直径式写成 $(x+x_1)(x+x_2)$（应为减）；一般式没把 $x^2+y^2$ 的系数化成 $1$；三点方程解错。",
+      "questionIds": [
+        "zy-b8-q14",
+        "zy-b8-q15"
+      ],
+      "sortOrder": 107
+    },
+    {
+      "id": "method-108",
+      "title": "直线与圆的位置关系与弦长",
+      "tagline": "比较 $d$ 与 $r$；弦长 $=2\\sqrt{r^2-d^2}$",
+      "summary": "位置关系：圆心到直线的距离 $d$ 与 $r$ 比较（$d<r$ 相交、$d=r$ 相切、$d>r$ 相离），或联立后看 $\\Delta$。弦长：几何法（垂径定理）$2\\sqrt{r^2-d^2}$ 最快；代数法 $\\sqrt{1+k^2}\\,|x_1-x_2|$。若曲线只是圆的一部分（半圆、弧），必须检验交点是否落在该部分上！",
+      "steps": [
+        "化标准式取圆心与半径，直线化一般式",
+        "求圆心到直线距离 $d$（或联立算 $\\Delta$），判断位置关系",
+        "弦长用 $2\\sqrt{r^2-d^2}$ 或 $\\sqrt{1+k^2}\\cdot\\dfrac{\\sqrt\\Delta}{|A|}$",
+        "曲线只是一部分时，求出交点检验范围，并用临界位置（相切、过端点）定参数范围"
+      ],
+      "formulas": [
+        {
+          "latex": "|AB|=2\\sqrt{r^2-d^2}",
+          "caption": "弦长（几何法）"
+        },
+        {
+          "latex": "|AB|=\\sqrt{1+k^2}\\,|x_1-x_2|",
+          "caption": "弦长（代数法）"
+        }
+      ],
+      "exampleMd": "例：$x-y+1=0$ 被 $x^2+y^2=4$ 截得弦长 $\\sqrt{14}$；$y=1+\\sqrt{4-x^2}$ 与 $y=k(x-2)+4$ 交于两点 $\\Leftrightarrow\\ \\dfrac{5}{12}<k\\le\\dfrac34$。",
+      "pitfallMd": "只对整圆比 $d$ 与 $r$、忘了半圆的范围限制；弦长中 $d$ 算错；把 $\\sqrt{1+k^2}$ 用在 $y$ 差的系数上。",
+      "questionIds": [
+        "zy-b8-q18",
+        "zy-b8-q19",
+        "zy-b8-q24"
+      ],
+      "sortOrder": 108
+    },
+    {
+      "id": "method-109",
+      "title": "圆的切线：过圆上一点与过圆外一点",
+      "tagline": "上一点：垂直于半径；外一点：$d=r$ 解斜率 + 补竖直线",
+      "summary": "过圆上一点 $P$ 的切线垂直于 $CP$，可直接写（$CP$ 斜率不存在时切线水平）。过圆外一点 $P$ 有两条切线：设 $y-y_0=k(x-x_0)$，令圆心到直线距离等于 $r$ 解 $k$；若只解出一个 $k$，另一条是竖直切线 $x=x_0$。切线长 $=\\sqrt{|PC|^2-r^2}$。",
+      "steps": [
+        "判断点在圆上还是圆外（代入或比较 $|PC|$ 与 $r$）",
+        "在圆上：$k_{\\text{切}}=-\\dfrac{1}{k_{CP}}$；$k_{CP}$ 不存在时写 $y=y_P$",
+        "在圆外：设点斜式，用点到直线距离 $=r$ 解 $k$，只有一个解时补竖直线",
+        "切线长用 $\\sqrt{|PC|^2-r^2}$；多条切线时切线长相等可列等式"
+      ],
+      "formulas": [
+        {
+          "latex": "|PT|=\\sqrt{|PC|^2-r^2}",
+          "caption": "切线长"
+        },
+        {
+          "latex": "d=\\dfrac{|kx_0-y_0+b|}{\\sqrt{k^2+1}}=r",
+          "caption": "过外一点求切线斜率"
+        }
+      ],
+      "exampleMd": "例：过 $P(4,5)$ 作圆 $(x-2)^2+y^2=4$ 的切线：$|5-2k|=2\\sqrt{k^2+1}$ 得 $k=\\dfrac{21}{20}$，另补 $x=4$；切线长 $\\sqrt{29-4}=5$。",
+      "pitfallMd": "漏掉斜率不存在的那条切线；忘记检验点是否在圆上（在圆上只有一条）；切线长算成 $|PC|$ 或 $|PC|-r$。",
+      "questionIds": [
+        "zy-b8-q16",
+        "zy-b8-q20",
+        "zy-b8-q21"
+      ],
+      "sortOrder": 109
+    },
+    {
+      "id": "method-110",
+      "title": "两圆位置关系与公切线",
+      "tagline": "比较 $d$ 与 $r_1+r_2$、$|r_1-r_2|$；公切线条数随之确定",
+      "summary": "位置关系：$d>r_1+r_2$ 外离、$d=r_1+r_2$ 外切、$|r_1-r_2|<d<r_1+r_2$ 相交、$d=|r_1-r_2|$ 内切、$d<|r_1-r_2|$ 内含（公切线条数依次 4、3、2、1、0）。公切线：外公切线交于两圆心的外分点（相似中心），内公切线交于内分点；也可设 $y=kx+b$，用两个距离等于半径联立。",
+      "steps": [
+        "求两圆心与半径，比较 $d$ 与 $r_1+r_2$、$|r_1-r_2|$ 判断位置关系",
+        "圆心连线水平（或竖直）时先看出竖直（或水平）的切线",
+        "外公切线：用相似求交点 $P$，令 $PC_1:PC_2=r_1:r_2$（外分），再过 $P$ 作切线",
+        "内公切线：同法用内分点；外切时内公切线就是过切点的公垂线"
+      ],
+      "formulas": [
+        {
+          "latex": "d=r_1+r_2\\ \\Rightarrow\\ \\text{外切（3 条公切线）}",
+          "caption": "外切的情形"
+        },
+        {
+          "latex": "\\dfrac{PC_1}{PC_2}=\\dfrac{r_1}{r_2}\\ (\\text{外公切线})",
+          "caption": "相似中心"
+        }
+      ],
+      "exampleMd": "例：$x^2+y^2=4$ 与 $(x-3)^2+y^2=1$ 外切：内公切线 $x=2$；外公切线交于 $(6,0)$，由 $\\dfrac{|6k|}{\\sqrt{k^2+1}}=2$ 得 $k=\\pm\\dfrac{\\sqrt2}{4}$。",
+      "pitfallMd": "外切时写成 4 条公切线；漏掉竖直线切线；公切线设 $y=kx+b$ 时把绝对值拆开丢掉一种符号。",
+      "questionIds": [
+        "zy-b8-q17"
+      ],
+      "sortOrder": 110
+    },
+    {
+      "id": "method-111",
+      "title": "圆中的最值：斜率型、距离型与参数法",
+      "tagline": "$\\dfrac yx$ 看斜率，$x^2+y^2$ 看距离，三角换元",
+      "summary": "① 斜率型：$\\dfrac yx$（或 $\\dfrac{y-b}{x-a}$）是定点与圆上点连线的斜率，临界是过定点的两条切线，用 $d=r$ 求 $k$。② 距离型：$x^2+y^2$ 是到原点距离的平方，范围 $\\left[|d-r|^2,\\ (d+r)^2\\right]$（$d$ 为圆心到原点距离）。③ 三角分式 $\\dfrac{\\cos\\theta+1}{\\sin\\theta+2}$ 也看成单位圆上的斜率。④ 参数法：$(a+r\\cos\\theta,\\ b+r\\sin\\theta)$ 化为三角函数。",
+      "steps": [
+        "判断目标类型：分式→斜率型；平方和→距离型；三角分式→单位圆斜率",
+        "斜率型：设过定点的直线，由 $d=r$ 求两条切线的斜率，得范围",
+        "距离型：$|OC|\\pm r$，注意原点在圆内时最小值可以是 $0$",
+        "参数法：代入 $(a+r\\cos\\theta,b+r\\sin\\theta)$，化成 $A\\sin(\\theta+\\varphi)$ 型"
+      ],
+      "formulas": [
+        {
+          "latex": "\\dfrac yx=\\text{原点与 }(x,y)\\text{ 连线的斜率}",
+          "caption": "斜率型"
+        },
+        {
+          "latex": "|OP|\\in[\\,|d-r|,\\ d+r\\,]",
+          "caption": "距离型（$d=|OC|$）"
+        }
+      ],
+      "exampleMd": "例：$(x-2)^2+y^2=3$ 时 $\\dfrac yx$ 最大值为 $\\sqrt3$；$y=\\dfrac{\\cos\\theta+1}{\\sin\\theta+2}$ 看成 $(-2,-1)$ 到单位圆的斜率，值域为 $\\left[0,\\dfrac43\\right]$。",
+      "pitfallMd": "斜率型定点定位错（$\\dfrac{y-b}{x-a}$ 的定点是 $(a,b)$）；距离型忘记加减半径或忘记原点在圆内的情形；只算顶点不注意相切。",
+      "questionIds": [
+        "zy-b8-q22",
+        "zy-b8-q23"
+      ],
+      "sortOrder": 111
+    },
+    {
+      "id": "method-112",
+      "title": "椭圆的标准方程：定义法与待定系数法",
+      "tagline": "到两焦点距离之和为 $2a$（$2a>|F_1F_2|$）；$c^2=a^2-b^2$",
+      "summary": "定义：到两定点 $F_1$、$F_2$ 的距离之和为常数 $2a$（$2a>|F_1F_2|$）的点的轨迹。标准方程：焦点在 $x$ 轴 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$；焦点在 $y$ 轴 $\\dfrac{y^2}{a^2}+\\dfrac{x^2}{b^2}=1$。求方程：定焦点位置（或两式都写），再由定义、长轴长、焦距求 $a$、$b$；过两点的题设 $mx^2+ny^2=1$；共焦点设 $\\dfrac{y^2}{b^2+c_0^2}+\\dfrac{x^2}{b^2}=1$。",
+      "steps": [
+        "定焦点位置：在 $x$ 轴还是 $y$ 轴（不确定就两种情况都写）",
+        "求 $a$：$2a=$ 距离和（定义）$=$ 长轴长；$c$ 由焦距；$b^2=a^2-c^2$",
+        "过两点：设 $mx^2+ny^2=1\\ (m,n>0,m\\ne n)$ 代入解 $m$、$n$，不必讨论焦点",
+        "共焦点：焦点的 $c$ 不变，设 $\\dfrac{y^2}{m+a_0^2}+\\dfrac{x^2}{m}=1$ 或 $\\dfrac{x^2}{m+b_0^2}+\\dfrac{y^2}{m}=1$"
+      ],
+      "formulas": [
+        {
+          "latex": "\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0),\\ \\ c^2=a^2-b^2",
+          "caption": "焦点在 $x$ 轴"
+        },
+        {
+          "latex": "|PF_1|+|PF_2|=2a>|F_1F_2|",
+          "caption": "椭圆定义"
+        }
+      ],
+      "exampleMd": "例：$9x^2+4y^2=36$ 即 $\\dfrac{x^2}{4}+\\dfrac{y^2}{9}=1$（焦点在 $y$ 轴，$c^2=5$），共焦点且过 $(2,-3)$：设 $\\dfrac{y^2}{m+5}+\\dfrac{x^2}{m}=1$，得 $m=10$，椭圆为 $\\dfrac{y^2}{15}+\\dfrac{x^2}{10}=1$。",
+      "pitfallMd": "焦点在 $y$ 轴时仍把 $a^2$ 写在 $x^2$ 下面；待定 $mx^2+ny^2=1$ 时把 $m,n$ 直接当 $a^2,b^2$；轨迹题忘记剔除不满足定义的点。",
+      "questionIds": [
+        "zy-b8-q25",
+        "zy-b8-q26",
+        "zy-b8-q28"
+      ],
+      "sortOrder": 112
+    },
+    {
+      "id": "method-113",
+      "title": "椭圆几何性质与离心率：特征直角三角形定全部",
+      "tagline": "$e=\\dfrac ca$；$a$、$b$、$c$ 构成直角三角形；$e$ 越大越扁",
+      "summary": "椭圆 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$：范围 $|x|\\le a$、$|y|\\le b$；长轴 $2a$、短轴 $2b$、焦距 $2c$；离心率 $e=\\dfrac ca\\in(0,1)$。核心图：短轴端点、焦点、中心构成边为 $a,b,c$ 的直角三角形（$a$ 为斜边）。求离心率本质是找 $a,b,c$ 的齐次关系式，用 $b^2=a^2-c^2$ 化成 $e$ 的方程；存在性问题还要转成不等式。",
+      "steps": [
+        "画图标注 $a,b,c,F_1,F_2$ 与顶点，找含这些量的直角三角形或相似三角形",
+        "把条件（垂直、平行、角、面积、比例）翻译成 $a,b,c$ 的等式",
+        "用 $b^2=a^2-c^2$ 消去 $b$，同除以 $a$ 的最高次幂得 $e$ 的齐次方程",
+        "解出 $e$ 并检验 $0<e<1$；范围题把“存在”翻译成最大/最小量满足的不等式"
+      ],
+      "formulas": [
+        {
+          "latex": "e=\\dfrac ca=\\sqrt{1-\\dfrac{b^2}{a^2}}",
+          "caption": "离心率"
+        },
+        {
+          "latex": "a^2=b^2+c^2",
+          "caption": "特征直角三角形"
+        }
+      ],
+      "exampleMd": "例：过焦点垂直长轴的弦与原点构成等腰直角三角形：$c^2=\\dfrac{b^4}{a^2}\\Rightarrow e^2+e-1=0\\Rightarrow e=\\dfrac{\\sqrt5-1}{2}$；长轴端点 $A,B$ 与椭圆上点 $Q$ 满足 $\\angle AQB=120^\\circ$：最大角 $2\\arctan\\dfrac ab\\ge120^\\circ\\Rightarrow e\\ge\\dfrac{\\sqrt6}{3}$。",
+      "pitfallMd": "焦点在 $y$ 轴时 $a,b$ 位置弄反；把 $e$ 算成 $\\dfrac cb$；两个解不取舍；存在性问题只列等式不列不等式。",
+      "questionIds": [
+        "zy-b8-q32",
+        "zy-b8-q34",
+        "zy-b8-q35",
+        "zy-b8-q37"
+      ],
+      "sortOrder": 113
+    },
+    {
+      "id": "method-114",
+      "title": "求离心率的五条路径：焦点三角形、定义法、角平分线",
+      "tagline": "把几何条件化成 $a,b,c$ 的齐次式，再解 $e$",
+      "summary": "① 焦点三角形：$r_1+r_2=2a$，余弦定理 $4c^2=r_1^2+r_2^2-2r_1r_2\\cos\\theta$；② 定义法：已知 $r_1:r_2$，配合 $r_1+r_2=2a$；③ 直角：$\\angle F_1PF_2=90^\\circ\\Rightarrow r_1^2+r_2^2=4c^2$；④ 角平分线/角度倍数：角平分线定理给比例，正弦定理给边长比；⑤ 点差法/坐标法：由中点、斜率条件得 $a,b$ 关系。",
+      "steps": [
+        "画图标记 $F_1,F_2,P,r_1,r_2,\\theta$，写出 $r_1+r_2=2a$ 与 $|F_1F_2|=2c$",
+        "把条件（垂直、比例、角平分线、角度倍数）写成 $r_1,r_2,c$ 的关系",
+        "消去 $r_1,r_2$ 得 $a,c$ 的关系，求 $e$",
+        "检验 $0<e<1$；若是“存在点”型，检查所得 $e$ 是否使点真的存在"
+      ],
+      "formulas": [
+        {
+          "latex": "r_1+r_2=2a,\\ \\ |F_1F_2|=2c",
+          "caption": "两个恒等式"
+        },
+        {
+          "latex": "\\angle F_1PF_2=90^\\circ\\Rightarrow r_1^2+r_2^2=4c^2",
+          "caption": "直角条件"
+        }
+      ],
+      "exampleMd": "例：$F_1(-3,0)$、$F_2(3,0)$，$PF_1\\perp PF_2$，角平分线交 $F_1F_2$ 于 $M(1,0)$：$\\dfrac{|PF_1|}{|PF_2|}=\\dfrac{|F_1M|}{|MF_2|}=2$，设 $|PF_2|=t$ 得 $5t^2=36$，$a^2=\\dfrac{81}{5}$，$b^2=\\dfrac{36}{5}$。",
+      "pitfallMd": "焦半径正负号用错（左、右焦点公式不同）；角平分线定理用成“到两边距离相等”；忘记 $r_1+r_2=2a$ 就急着算。",
+      "questionIds": [
+        "zy-b8-q36",
+        "zy-b8-q38",
+        "zy-b8-q41"
+      ],
+      "sortOrder": 114
+    },
+    {
+      "id": "method-115",
+      "title": "焦点三角形与焦点弦：两个常用公式",
+      "tagline": "$S=b^2\\tan\\dfrac\\theta2$；$|AB|=\\dfrac{2ep}{1-e^2\\cos^2\\alpha}$，$p=\\dfrac{b^2}{c}$",
+      "summary": "焦点三角形 $PF_1F_2$：周长 $2a+2c$，$S=b^2\\tan\\dfrac\\theta2=\\dfrac12r_1r_2\\sin\\theta$（$\\theta=\\angle F_1PF_2$），$\\theta$ 最大在短轴端点（此时 $S_{\\max}=bc$）。焦点弦：以右焦点为例，$r=\\dfrac{ep}{1+e\\cos\\alpha}$（$\\alpha$ 为从焦点出发与 $x$ 轴正向的夹角），$|AB|=\\dfrac{2ep}{1-e^2\\cos^2\\alpha}$；通径（$\\alpha=90^\\circ$）长 $\\dfrac{2b^2}{a}$。",
+      "steps": [
+        "焦点三角形：写 $r_1+r_2=2a$，余弦定理写 $4c^2=r_1^2+r_2^2-2r_1r_2\\cos\\theta$，联立求 $r_1r_2$ 与面积",
+        "求面积用 $S=b^2\\tan\\dfrac\\theta2$ 或 $\\dfrac12r_1r_2\\sin\\theta$；最值看短轴端点",
+        "焦点弦：设过焦点的直线倾斜角 $\\alpha$（或斜率 $k$），用焦半径公式或联立加弦长公式",
+        "注意左、右焦点公式里 $\\cos\\alpha$ 的符号相反；比例题用 $r(\\alpha)$ 与 $r(\\alpha+\\pi)$ 联立"
+      ],
+      "formulas": [
+        {
+          "latex": "S_{\\triangle PF_1F_2}=b^2\\tan\\dfrac{\\theta}{2}",
+          "caption": "焦点三角形面积"
+        },
+        {
+          "latex": "|AB|=\\dfrac{2ep}{1-e^2\\cos^2\\alpha},\\ \\ p=\\dfrac{b^2}{c}",
+          "caption": "焦点弦长"
+        }
+      ],
+      "exampleMd": "例：$e=\\dfrac{\\sqrt3}{2}$，过右焦点的直线与椭圆交于 $A,B$ 且 $|AF|=3|FB|$：$\\dfrac{1}{1+e\\cos\\alpha}=\\dfrac{3}{1-e\\cos\\alpha}$ 得 $e\\cos\\alpha=-\\dfrac12$，$\\cos\\alpha=-\\dfrac{1}{\\sqrt3}$，故 $k=\\sqrt2$。",
+      "pitfallMd": "把 $p=\\dfrac{b^2}{c}$ 写成 $\\dfrac{b^2}{a}$；$S=\\dfrac12r_1r_2\\sin\\theta$ 里用成 $\\cos\\theta$；焦点弦上两点对应的方向差 $\\pi$ 被忽略。",
+      "questionIds": [
+        "zy-b8-q41",
+        "zy-b8-q42",
+        "zy-b8-q43"
+      ],
+      "sortOrder": 115
+    },
+    {
+      "id": "method-116",
+      "title": "直线与椭圆：联立、弦长公式与点差法",
+      "tagline": "联立看 $\\Delta$；弦长 $\\sqrt{1+k^2}|x_1-x_2|$；中点弦用点差法",
+      "summary": "位置关系：联立消元得二次方程，$\\Delta>0$ 两交点、$\\Delta=0$ 相切。弦长：$|AB|=\\sqrt{1+k^2}|x_1-x_2|=\\sqrt{1+k^2}\\dfrac{\\sqrt\\Delta}{|A|}$。中点弦：$A,B$ 在椭圆上，两式相减得 $k_{AB}\\cdot k_{OM}=-\\dfrac{b^2}{a^2}$（点差法）。恒有公共点：直线过定点，要求定点在椭圆内或椭圆上（代入 $\\le1$）。",
+      "steps": [
+        "联立：把直线代入椭圆，整理成 $Ax^2+Bx+C=0$，确认 $\\Delta>0$",
+        "弦长：用韦达定理与 $|x_1-x_2|=\\dfrac{\\sqrt\\Delta}{|A|}$",
+        "中点弦：设 $A(x_1,y_1)$、$B(x_2,y_2)$，代入椭圆两式相减，得斜率与中点关系",
+        "含参恒有公共点：把直线写成过定点的形式，令定点在椭圆内或椭圆上"
+      ],
+      "formulas": [
+        {
+          "latex": "|AB|=\\sqrt{1+k^2}\\,\\dfrac{\\sqrt{\\Delta}}{|A|}",
+          "caption": "弦长公式"
+        },
+        {
+          "latex": "k_{AB}\\cdot k_{OM}=-\\dfrac{b^2}{a^2}",
+          "caption": "中点弦（点差法）"
+        }
+      ],
+      "exampleMd": "例：$\\dfrac{x^2}{9}+y^2=1$ 与 $y=x+2$ 的交点弦中点为 $\\left(-\\dfrac95,\\dfrac15\\right)$；斜率为 $1$ 的直线过 $\\dfrac{x^2}{4}+y^2=1$ 右焦点，弦长 $\\dfrac85$。",
+      "pitfallMd": "忘记 $\\Delta>0$ 的前提；用 $y$ 差时系数应为 $\\sqrt{1+\\dfrac1{k^2}}$；点差法求出中点后不检验中点是否在椭圆内部。",
+      "questionIds": [
+        "zy-b8-q42",
+        "zy-b8-q43",
+        "zy-b8-q44",
+        "zy-b8-q46"
+      ],
+      "sortOrder": 116
+    },
+    {
+      "id": "method-117",
+      "title": "椭圆中的最值：参数方程与几何转化",
+      "tagline": "设 $P(a\\cos\\theta,b\\sin\\theta)$，把最值变成三角函数或距离",
+      "summary": "① 参数法：$P(a\\cos\\theta,b\\sin\\theta)$，目标化成 $A\\sin(\\theta+\\varphi)+B$。② 距离型：$|PQ|^2$ 化为关于 $\\sin\\theta$ 的二次函数，注意 $\\sin\\theta\\in[-1,1]$ 与对称轴位置。③ 面积型：$S=\\dfrac12|\\det|$ 化成三角函数。④ 双动点（圆上一点与椭圆上一点）：先求圆心到椭圆上点的距离最值，再 $\\pm r$。⑤ 中心弦三角形面积：$S_{\\triangle FAB}=|x_Ay_F-x_Fy_A|$ 型。",
+      "steps": [
+        "设 $P(a\\cos\\theta,b\\sin\\theta)$（或 $P(m\\cos\\theta,n\\sin\\theta)$）写出目标",
+        "三角型：化成 $A\\sin(\\theta+\\varphi)+B$，注意角的范围（如第一象限限 $\\theta\\in\\left(0,\\dfrac\\pi2\\right)$）",
+        "距离型：记 $s=\\sin\\theta\\in[-1,1]$，二次函数最值注意对称轴是否在区间内",
+        "双动点：先求圆心到椭圆上点的距离，最后 $|BC|_{\\max}=d_{\\max}+r$，$|BC|_{\\min}=d_{\\min}-r$"
+      ],
+      "formulas": [
+        {
+          "latex": "P(a\\cos\\theta,\\ b\\sin\\theta)",
+          "caption": "椭圆的参数方程"
+        },
+        {
+          "latex": "|PC|_{\\max}=d_{\\max}+r,\\ \\ |PC|_{\\min}=d_{\\min}-r",
+          "caption": "圆上动点"
+        }
+      ],
+      "exampleMd": "例：$\\dfrac{x^2}{4}+y^2=1$ 短轴端点 $P$ 与动点 $Q$：$|PQ|^2=5-3s^2-2s$，对称轴 $s=-\\dfrac13$，$|PQ|_{\\max}=\\dfrac{4\\sqrt3}{3}$；第一象限 $P$ 与 $A(a,0)$、$B(0,b)$ 构成 $S=\\dfrac{(\\sqrt2-1)ab}{2}$（$\\theta=\\dfrac\\pi4$）。",
+      "pitfallMd": "二次函数最值忘记 $s\\in[-1,1]$ 的限制；参数化写成 $(a\\sin\\theta,b\\cos\\theta)$ 与题设不符；双动点忘记加减半径；面积型忘记绝对值。",
+      "questionIds": [
+        "zy-b8-q33",
+        "zy-b8-q47",
+        "zy-b8-q48",
+        "zy-b8-q49"
+      ],
+      "sortOrder": 117
+    }
+  ]
+}
