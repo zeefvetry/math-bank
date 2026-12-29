@@ -215,13 +215,14 @@ describe('methods API', () => {
     expect((await json(res)).error.code).toBe('UNAUTHORIZED');
   });
 
-  it('lists the 6 method cards with LaTeX content and valid related questions', async () => {
+  it('lists the 13 method cards with LaTeX content and valid related questions', async () => {
     const res = await request('/api/methods', {}, cookie);
     expect(res.status).toBe(200);
     const payload = await json(res);
-    expect(payload.data).toHaveLength(6);
+    expect(payload.data).toHaveLength(13);
     expect(payload.data[0].id).toBe('method-01');
     expect(payload.data[5].id).toBe('method-06');
+    expect(payload.data[12].id).toBe('method-13');
 
     for (const method of payload.data) {
       expect(method.title.length).toBeGreaterThan(0);
@@ -483,7 +484,7 @@ describe('admin API', () => {
     expect(overview.data.users).toBe(1);
     expect(overview.data.admins).toBe(1);
     expect(overview.data.questions).toEqual({ total: 35, published: 35, draft: 0 });
-    expect(overview.data.methods).toEqual({ total: 6, published: 6, draft: 0 });
+    expect(overview.data.methods).toEqual({ total: 13, published: 13, draft: 0 });
     expect(overview.data.attempts).toBe(0);
   });
 
@@ -726,9 +727,9 @@ describe('admin API', () => {
     expect(created.data.formulas[0].latex).toBe('\\Delta=b^2-4ac');
     expect(created.data.updatedAt).toBeTruthy();
 
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(13);
     const adminList = await json(await request('/api/admin/methods', {}, cookie));
-    expect(adminList.data).toHaveLength(7);
+    expect(adminList.data).toHaveLength(14);
 
     const published = await json(
       await request(
@@ -738,7 +739,7 @@ describe('admin API', () => {
       ),
     );
     expect(published.data.status).toBe('published');
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(7);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(14);
 
     const updated = await json(
       await request(
@@ -766,7 +767,7 @@ describe('admin API', () => {
     expect(updated.data.questionIds).toEqual(['log-01', 'log-02']);
 
     await request('/api/admin/methods/method-test-01', { method: 'DELETE' }, cookie);
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(13);
     expect((await request('/api/admin/methods/method-test-01', {}, cookie)).status).toBe(404);
   });
 
@@ -1615,10 +1616,10 @@ describe('admin batch import API', () => {
 
     // 草稿不进入公开接口
     expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(35);
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(13);
     const overview = await json(await request('/api/admin/overview', {}, cookie));
     expect(overview.data.questions).toEqual({ total: 37, published: 35, draft: 2 });
-    expect(overview.data.methods).toEqual({ total: 7, published: 6, draft: 1 });
+    expect(overview.data.methods).toEqual({ total: 14, published: 13, draft: 1 });
   });
 
   it('handles knowledge point dependencies, existing IDs and per-item validation errors', async () => {
@@ -1836,7 +1837,7 @@ VALUES ('imp-sql-m1', 'SQL 导入方法', '含公式', '导语含 $a^2+b^2=c^2$�
 
     // 导入后仍为草稿，公开端不可见
     expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(35);
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(6);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(13);
 
     // SQL 中不支持事务控制等非 INSERT 语句
     const transaction = await request(
