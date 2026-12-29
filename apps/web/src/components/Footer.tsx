@@ -17,6 +17,12 @@ export function Footer() {
           <a href={PRIVACY_HASH} className="transition-colors hover:text-accent">
             隐私政策
           </a>
+          <a
+            href="mailto:soralabe@foxmail.com"
+            className="transition-colors hover:text-accent"
+          >
+            联系服务邮箱：soralabe@foxmail.com
+          </a>
           <span>题目持续整理入库 · 基于 Cloudflare Workers 构建</span>
         </div>
       </div>
