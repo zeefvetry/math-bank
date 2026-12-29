@@ -103,7 +103,7 @@ describe('questions API', () => {
     }
   });
 
-  it('lists knowledge points and 227 seeded questions with balanced LaTeX', async () => {
+  it('lists knowledge points and 266 seeded questions with balanced LaTeX', async () => {
     const kps = await json(await request('/api/knowledge-points', {}, cookie));
     expect(kps.data).toHaveLength(7);
 
@@ -116,10 +116,12 @@ describe('questions API', () => {
     const allPage4 = await json(await request('/api/questions?page=4&pageSize=50', {}, cookie));
     expect(allPage4.data).toHaveLength(50);
     const allPage5 = await json(await request('/api/questions?page=5&pageSize=50', {}, cookie));
-    expect(allPage5.data).toHaveLength(27);
-    expect(all.meta.total).toBe(227);
+    expect(allPage5.data).toHaveLength(50);
+    const allPage6 = await json(await request('/api/questions?page=6&pageSize=50', {}, cookie));
+    expect(allPage6.data).toHaveLength(16);
+    expect(all.meta.total).toBe(266);
 
-    for (const q of [...all.data, ...allPage2.data, ...allPage3.data, ...allPage4.data, ...allPage5.data]) {
+    for (const q of [...all.data, ...allPage2.data, ...allPage3.data, ...allPage4.data, ...allPage5.data, ...allPage6.data]) {
       expect(q.stemMd.split('$').length % 2).toBe(1);
       expect(q.solutionMd.split('$').length % 2).toBe(1);
       expect(q.answer.length).toBeGreaterThan(0);
@@ -224,11 +226,11 @@ describe('methods API', () => {
     expect((await json(res)).error.code).toBe('UNAUTHORIZED');
   });
 
-  it('lists the 85 method cards with LaTeX content and valid related questions', async () => {
+  it('lists the 101 method cards with LaTeX content and valid related questions', async () => {
     const res = await request('/api/methods', {}, cookie);
     expect(res.status).toBe(200);
     const payload = await json(res);
-    expect(payload.data).toHaveLength(85);
+    expect(payload.data).toHaveLength(101);
     expect(payload.data[0].id).toBe('method-01');
     expect(payload.data[5].id).toBe('method-06');
     expect(payload.data[12].id).toBe('method-13');
@@ -238,6 +240,7 @@ describe('methods API', () => {
     expect(payload.data[56].id).toBe('method-57');
     expect(payload.data[70].id).toBe('method-71');
     expect(payload.data[84].id).toBe('method-85');
+    expect(payload.data[100].id).toBe('method-101');
 
     for (const method of payload.data) {
       expect(method.title.length).toBeGreaterThan(0);
@@ -498,8 +501,8 @@ describe('admin API', () => {
     const overview = await json(await request('/api/admin/overview', {}, cookie));
     expect(overview.data.users).toBe(1);
     expect(overview.data.admins).toBe(1);
-    expect(overview.data.questions).toEqual({ total: 227, published: 227, draft: 0 });
-    expect(overview.data.methods).toEqual({ total: 85, published: 85, draft: 0 });
+    expect(overview.data.questions).toEqual({ total: 266, published: 266, draft: 0 });
+    expect(overview.data.methods).toEqual({ total: 101, published: 101, draft: 0 });
     expect(overview.data.attempts).toBe(0);
   });
 
@@ -593,7 +596,7 @@ describe('admin API', () => {
     expect(duplicate.status).toBe(409);
 
     // 草稿不进公开题库
-    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(227);
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(266);
     expect((await request('/api/questions/admin-test-01', {}, cookie)).status).toBe(404);
     expect((await json(await request('/api/questions?q=复数', {}, cookie))).data).toHaveLength(0);
 
@@ -611,7 +614,7 @@ describe('admin API', () => {
       ),
     );
     expect(published.data.status).toBe('published');
-    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(228);
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(267);
     const publicDetail = await json(await request('/api/questions/admin-test-01', {}, cookie));
     expect(publicDetail.data.answer).toBe('B');
 
@@ -670,7 +673,7 @@ describe('admin API', () => {
       { method: 'PATCH', json: { status: 'draft' } },
       cookie,
     );
-    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(227);
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(266);
     expect((await request('/api/questions/admin-test-01', {}, cookie)).status).toBe(404);
 
     // 无作答记录的题目可删除
@@ -742,9 +745,9 @@ describe('admin API', () => {
     expect(created.data.formulas[0].latex).toBe('\\Delta=b^2-4ac');
     expect(created.data.updatedAt).toBeTruthy();
 
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(85);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(101);
     const adminList = await json(await request('/api/admin/methods', {}, cookie));
-    expect(adminList.data).toHaveLength(86);
+    expect(adminList.data).toHaveLength(102);
 
     const published = await json(
       await request(
@@ -754,7 +757,7 @@ describe('admin API', () => {
       ),
     );
     expect(published.data.status).toBe('published');
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(86);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(102);
 
     const updated = await json(
       await request(
@@ -782,7 +785,7 @@ describe('admin API', () => {
     expect(updated.data.questionIds).toEqual(['log-01', 'log-02']);
 
     await request('/api/admin/methods/method-test-01', { method: 'DELETE' }, cookie);
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(85);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(101);
     expect((await request('/api/admin/methods/method-test-01', {}, cookie)).status).toBe(404);
   });
 
@@ -1630,11 +1633,11 @@ describe('admin batch import API', () => {
     expect(method.data.formulas[0].latex).toBe('x^2=a');
 
     // 草稿不进入公开接口
-    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(227);
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(85);
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(266);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(101);
     const overview = await json(await request('/api/admin/overview', {}, cookie));
-    expect(overview.data.questions).toEqual({ total: 229, published: 227, draft: 2 });
-    expect(overview.data.methods).toEqual({ total: 86, published: 85, draft: 1 });
+    expect(overview.data.questions).toEqual({ total: 268, published: 266, draft: 2 });
+    expect(overview.data.methods).toEqual({ total: 102, published: 101, draft: 1 });
   });
 
   it('handles knowledge point dependencies, existing IDs and per-item validation errors', async () => {
@@ -1851,8 +1854,8 @@ VALUES ('imp-sql-m1', 'SQL 导入方法', '含公式', '导语含 $a^2+b^2=c^2$�
     expect(method.data.formulas[0]).toEqual({ latex: 'a^2+b^2=c^2', caption: '勾股定理' });
 
     // 导入后仍为草稿，公开端不可见
-    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(227);
-    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(85);
+    expect((await json(await request('/api/questions?pageSize=50', {}, cookie))).meta.total).toBe(266);
+    expect((await json(await request('/api/methods', {}, cookie))).data).toHaveLength(101);
 
     // SQL 中不支持事务控制等非 INSERT 语句
     const transaction = await request(

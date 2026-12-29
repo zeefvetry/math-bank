@@ -1,0 +1,1099 @@
+{
+  "source": "H:\\wky\\wky2025\\高中资料202503\\【数学】状元笔记.pdf.pdf",
+  "batch": 7,
+  "pages": "151-175",
+  "questions": [
+    {
+      "id": "zy-b7-q01",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "正四面体的棱长为 $a$，求它的内切球半径 $r$、外接球半径 $R$ 以及 $R:r$ 的值。",
+      "optionsJson": null,
+      "answer": "$r=\\dfrac{\\sqrt6}{12}a$，$R=\\dfrac{\\sqrt6}{4}a$，$R:r=3:1$",
+      "solutionMd": "正四面体的高 $h=\\sqrt{a^2-\\left(\\dfrac{\\sqrt3}{3}a\\right)^2}=\\dfrac{\\sqrt6}{3}a$。外接球与内切球的球心重合，都在高上，设球心为 $O$，则 $R+r=h$；又 $R^2-r^2=\\left(\\dfrac{\\sqrt3}{3}a\\right)^2=\\dfrac{a^2}{3}$，即 $(R-r)\\cdot\\dfrac{\\sqrt6}{3}a=\\dfrac{a^2}{3}$，得 $R-r=\\dfrac{\\sqrt6}{6}a$。两式联立得 $R=\\dfrac{\\sqrt6}{4}a$，$r=\\dfrac{\\sqrt6}{12}a$，所以 $R:r=3:1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "正四面体",
+        "外接球",
+        "内切球"
+      ]
+    },
+    {
+      "id": "zy-b7-q02",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "在四面体 $ABCD$ 中，$AB\\perp CD$，$AC\\perp BD$，求证：$AD\\perp BC$。",
+      "optionsJson": null,
+      "answer": "$AD\\perp BC$（证明见解析）",
+      "solutionMd": "用向量：以 $A$ 为起点，记 $\\overrightarrow{AB}=\\vec b$，$\\overrightarrow{AC}=\\vec c$，$\\overrightarrow{AD}=\\vec d$。由 $AB\\perp CD$ 得 $\\vec b\\cdot(\\vec d-\\vec c)=0$，即 $\\vec b\\cdot\\vec d=\\vec b\\cdot\\vec c$；由 $AC\\perp BD$ 得 $\\vec c\\cdot(\\vec d-\\vec b)=0$，即 $\\vec c\\cdot\\vec d=\\vec b\\cdot\\vec c$。所以 $\\vec b\\cdot\\vec d=\\vec c\\cdot\\vec d$，即 $\\vec d\\cdot(\\vec b-\\vec c)=0$，也就是 $\\overrightarrow{AD}\\cdot\\overrightarrow{CB}=0$，故 $AD\\perp BC$。几何看法：$AB\\perp CD$、$AC\\perp BD$ 等价于 $A$ 在平面 $BCD$ 内的射影是 $\\triangle BCD$ 的垂心，于是 $AD$ 在对面的射影也垂直于 $BC$，即 $AD\\perp BC$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "四面体",
+        "对棱垂直",
+        "向量法"
+      ]
+    },
+    {
+      "id": "zy-b7-q03",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在三棱锥 $P-ABC$ 中，$\\angle ACB=90^\\circ$，$PA\\perp$ 平面 $ABC$，$AE\\perp PB$ 于 $E$，$AF\\perp PC$ 于 $F$。求证：$PB\\perp$ 平面 $AEF$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "因为 $\\angle ACB=90^\\circ$，所以 $BC\\perp AC$；又 $PA\\perp$ 平面 $ABC$，$BC\\subset$ 平面 $ABC$，所以 $PA\\perp BC$。由 $AC\\cap PA=A$ 得 $BC\\perp$ 平面 $PAC$。又 $AF\\subset$ 平面 $PAC$，所以 $BC\\perp AF$。已知 $AF\\perp PC$，且 $BC\\cap PC=C$，所以 $AF\\perp$ 平面 $PBC$，从而 $AF\\perp PB$。又 $AE\\perp PB$，$AE\\cap AF=A$，所以 $PB\\perp$ 平面 $AEF$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线面垂直",
+        "判定定理",
+        "三棱锥"
+      ]
+    },
+    {
+      "id": "zy-b7-q04",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "$O$ 是 $\\triangle ABC$ 的外心，点 $P$ 在平面 $ABC$ 外，且 $PA=PB=PC$。求证：$PO\\perp$ 平面 $ABC$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "作 $P$ 在平面 $ABC$ 内的射影 $H$，则 $PH\\perp$ 平面 $ABC$。因为 $PA=PB=PC$，由勾股定理得 $HA=HB=HC$，所以 $H$ 是 $\\triangle ABC$ 的外心。而三角形的外心唯一，故 $H$ 与 $O$ 重合，即 $PO\\perp$ 平面 $ABC$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "外心",
+        "线面垂直",
+        "射影"
+      ]
+    },
+    {
+      "id": "zy-b7-q05",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "在正方体 $ABCD-A_1B_1C_1D_1$ 中，求证：平面 $A_1BD\\parallel$ 平面 $CB_1D_1$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "因为 $A_1D_1\\parallel BC$ 且 $A_1D_1=BC$，所以四边形 $A_1BCD_1$ 是平行四边形，故 $A_1B\\parallel D_1C$。同理 $BD\\parallel B_1D_1$。又 $A_1B\\cap BD=B$，$D_1C\\cap B_1D_1=D_1$，且 $A_1B$、$BD\\subset$ 平面 $A_1BD$，$D_1C$、$B_1D_1\\subset$ 平面 $CB_1D_1$，由面面平行的判定定理得平面 $A_1BD\\parallel$ 平面 $CB_1D_1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "面面平行",
+        "正方体",
+        "平行四边形"
+      ]
+    },
+    {
+      "id": "zy-b7-q06",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "在正方体 $ABCD-A_1B_1C_1D_1$ 中，求证：平面 $A_1BD\\perp$ 平面 $ACC_1A_1$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "在正方形 $ABCD$ 中 $AC\\perp BD$；又 $AA_1\\perp$ 平面 $ABCD$，$BD\\subset$ 平面 $ABCD$，所以 $AA_1\\perp BD$。由 $AC\\cap AA_1=A$ 得 $BD\\perp$ 平面 $ACC_1A_1$。又 $BD\\subset$ 平面 $A_1BD$，所以平面 $A_1BD\\perp$ 平面 $ACC_1A_1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "面面垂直",
+        "正方体",
+        "对角线"
+      ]
+    },
+    {
+      "id": "zy-b7-q07",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 是正方形，$PD\\perp$ 底面 $ABCD$。求证：平面 $PAC\\perp$ 平面 $PBD$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "因为 $ABCD$ 是正方形，所以 $AC\\perp BD$；又 $PD\\perp$ 底面 $ABCD$，$AC\\subset$ 底面 $ABCD$，所以 $PD\\perp AC$。由 $BD\\cap PD=D$ 得 $AC\\perp$ 平面 $PBD$。又 $AC\\subset$ 平面 $PAC$，所以平面 $PAC\\perp$ 平面 $PBD$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "面面垂直",
+        "正方形",
+        "四棱锥"
+      ]
+    },
+    {
+      "id": "zy-b7-q08",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "已知 $AB\\perp$ 平面 $BCD$，$BD\\perp CD$。求证：平面 $ABD\\perp$ 平面 $ACD$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "因为 $BD\\perp CD$，且 $AB\\perp$ 平面 $BCD$，$CD\\subset$ 平面 $BCD$，所以 $AB\\perp CD$。又 $AB\\cap BD=B$，所以 $CD\\perp$ 平面 $ABD$。又 $CD\\subset$ 平面 $ACD$，所以平面 $ACD\\perp$ 平面 $ABD$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "面面垂直",
+        "线面垂直",
+        "判定定理"
+      ]
+    },
+    {
+      "id": "zy-b7-q09",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在四棱锥 $P-ABCD$ 中，$AB=AD$，$BC=CD$，$PA\\perp$ 平面 $ABCD$。求证：平面 $PAC\\perp$ 平面 $PBD$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "因为 $AB=AD$，$BC=CD$，所以点 $A$、$C$ 都在线段 $BD$ 的垂直平分线上，故 $AC\\perp BD$。又 $PA\\perp$ 平面 $ABCD$，$BD\\subset$ 平面 $ABCD$，所以 $PA\\perp BD$。由 $AC\\cap PA=A$ 得 $BD\\perp$ 平面 $PAC$。又 $BD\\subset$ 平面 $PBD$，所以平面 $PAC\\perp$ 平面 $PBD$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "面面垂直",
+        "垂直平分线",
+        "四棱锥"
+      ]
+    },
+    {
+      "id": "zy-b7-q10",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "长方体 $ABCD-A_1B_1C_1D_1$ 中，$AB=2$，$AD=AA_1=1$，$E$ 为 $AB$ 的中点。求点 $E$ 到平面 $A_1CD_1$ 的距离。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{\\sqrt5}{5}$",
+      "solutionMd": "先说明 $B$ 在平面 $A_1CD_1$ 内：$A_1B\\parallel D_1C$ 且 $A_1B=D_1C=\\sqrt5$，故 $A_1BCD_1$ 是平行四边形，$B\\subset$ 平面 $A_1CD_1$。于是 $E$ 到该平面的距离是 $A$ 到该平面距离的一半。用等体积法求 $A$ 到平面 $A_1CD_1$ 的距离 $d$：$V_{A-A_1CD_1}=V_{C-AA_1D_1}=\\dfrac13\\cdot\\dfrac12\\cdot1\\cdot1\\cdot2=\\dfrac13$。在 $\\triangle A_1CD_1$ 中 $A_1D_1=1$，$A_1C=\\sqrt6$，$CD_1=\\sqrt5$，由余弦定理 $\\cos\\angle D_1A_1C=\\dfrac{1+6-5}{2\\cdot1\\cdot\\sqrt6}=\\dfrac{1}{\\sqrt6}$，$\\sin\\angle D_1A_1C=\\sqrt{\\dfrac56}$，面积 $S=\\dfrac12\\cdot1\\cdot\\sqrt6\\cdot\\sqrt{\\dfrac56}=\\dfrac{\\sqrt5}{2}$。由 $\\dfrac13\\cdot\\dfrac{\\sqrt5}{2}\\cdot d=\\dfrac13$ 得 $d=\\dfrac{2\\sqrt5}{5}$。所以 $E$ 到平面 $A_1CD_1$ 的距离为 $\\dfrac12d=\\dfrac{\\sqrt5}{5}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "点到平面距离",
+        "等体积法",
+        "长方体"
+      ]
+    },
+    {
+      "id": "zy-b7-q11",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 是边长为 $2$ 的正方形，$PA\\perp$ 底面 $ABCD$，$PA=2$。求点 $B$ 到平面 $PCD$ 的距离。",
+      "optionsJson": null,
+      "answer": "$\\sqrt2$",
+      "solutionMd": "因为 $AB\\parallel CD$，$CD\\subset$ 平面 $PCD$，$AB\\not\\subset$ 平面 $PCD$，所以 $AB\\parallel$ 平面 $PCD$，点 $B$ 到平面 $PCD$ 的距离等于点 $A$ 到平面 $PCD$ 的距离。由 $PA\\perp$ 底面得 $PA\\perp CD$，又 $AD\\perp CD$，故 $CD\\perp$ 平面 $PAD$，所以 $CD\\perp PD$。计算得 $PD=2\\sqrt2$，$CD=2$，$PC=\\sqrt{PA^2+AC^2}=\\sqrt{4+8}=2\\sqrt3$，满足 $PD^2+CD^2=PC^2$，故 $\\triangle PCD$ 是以 $D$ 为直角顶点的直角三角形，$S_{\\triangle PCD}=\\dfrac12\\cdot2\\sqrt2\\cdot2=2\\sqrt2$。由 $V_{A-PCD}=V_{P-ACD}$ 得 $\\dfrac13\\cdot2\\sqrt2\\cdot d=\\dfrac13\\cdot\\dfrac12\\cdot2\\cdot2\\cdot2$，解得 $d=\\sqrt2$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "点到平面距离",
+        "等体积法",
+        "线面平行转化"
+      ]
+    },
+    {
+      "id": "zy-b7-q12",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "在棱长为 $1$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，求 $A_1B$ 与平面 $BB_1D_1D$ 所成角的大小。",
+      "optionsJson": null,
+      "answer": "$30^\\circ$",
+      "solutionMd": "连结 $A_1C_1$ 交 $B_1D_1$ 于 $O_1$。在正方体中 $A_1C_1\\perp B_1D_1$，且 $BB_1\\perp$ 平面 $A_1B_1C_1D_1$，$A_1C_1\\subset$ 平面 $A_1B_1C_1D_1$，所以 $BB_1\\perp A_1C_1$，故 $A_1C_1\\perp$ 平面 $BB_1D_1D$。于是 $O_1$ 是 $A_1$ 在该平面内的射影，$\\angle A_1BO_1$ 就是 $A_1B$ 与平面 $BB_1D_1D$ 所成的角。$A_1B=\\sqrt2$，$A_1O_1=\\dfrac{\\sqrt2}{2}$，所以 $\\sin\\angle A_1BO_1=\\dfrac{A_1O_1}{A_1B}=\\dfrac12$，$\\angle A_1BO_1=30^\\circ$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线面角",
+        "正方体",
+        "射影"
+      ]
+    },
+    {
+      "id": "zy-b7-q13",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "在棱长为 $1$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，求体对角线 $BD_1$ 与底面 $ABCD$ 所成角的余弦值。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{\\sqrt6}{3}$",
+      "solutionMd": "$D_1$ 在底面 $ABCD$ 上的射影是 $D$，所以 $\\angle D_1BD$ 就是 $BD_1$ 与底面所成的角。$BD=\\sqrt2$，$DD_1=1$，$BD_1=\\sqrt3$，所以 $\\cos\\angle D_1BD=\\dfrac{BD}{BD_1}=\\dfrac{\\sqrt2}{\\sqrt3}=\\dfrac{\\sqrt6}{3}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线面角",
+        "正方体",
+        "体对角线"
+      ]
+    },
+    {
+      "id": "zy-b7-q14",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在正四面体 $A-BCD$ 中，棱长为 $a$，$E$ 为 $BC$ 的中点，$O$ 为底面 $BCD$ 的中心。求：（1）侧棱 $AB$ 与底面 $BCD$ 所成角的余弦值；（2）二面角 $A-BC-D$ 的余弦值；（3）异面直线 $AD$ 与 $BC$ 所成的角。",
+      "optionsJson": null,
+      "answer": "（1）$\\dfrac{\\sqrt3}{3}$；（2）$\\dfrac13$；（3）$90^\\circ$",
+      "solutionMd": "（1）$AO\\perp$ 平面 $BCD$，$O$ 是正三角形 $BCD$ 的中心，$BO=\\dfrac{\\sqrt3}{3}a$，所以 $\\cos\\angle ABO=\\dfrac{BO}{AB}=\\dfrac{\\sqrt3}{3}$。（2）因为 $AE\\perp BC$，$OE\\perp BC$，所以 $\\angle AEO$ 是二面角 $A-BC-D$ 的平面角；$AE=\\dfrac{\\sqrt3}{2}a$，$OE=\\dfrac{\\sqrt3}{6}a$，所以 $\\cos\\angle AEO=\\dfrac{OE}{AE}=\\dfrac13$。（3）因为 $BC\\perp AE$，$BC\\perp DE$，所以 $BC\\perp$ 平面 $ADE$，从而 $BC\\perp AD$，异面直线 $AD$ 与 $BC$ 所成的角为 $90^\\circ$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "正四面体",
+        "线面角",
+        "二面角",
+        "异面直线"
+      ]
+    },
+    {
+      "id": "zy-b7-q15",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在棱长为 $1$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，求二面角 $A_1-BD-A$ 的余弦值。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{\\sqrt3}{3}$",
+      "solutionMd": "设 $O$ 为底面 $ABCD$ 的中心，则 $O$ 为 $BD$ 的中点。因为 $A_1B=A_1D=\\sqrt2$，所以 $A_1O\\perp BD$；又 $AO\\perp BD$，故 $\\angle A_1OA$ 是二面角 $A_1-BD-A$ 的平面角。$AO=\\dfrac{\\sqrt2}{2}$，$A_1A=1$，$A_1O=\\sqrt{1+\\dfrac12}=\\dfrac{\\sqrt6}{2}$，所以 $\\cos\\angle A_1OA=\\dfrac{AO}{A_1O}=\\dfrac{\\sqrt3}{3}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "二面角",
+        "正方体",
+        "平面角"
+      ]
+    },
+    {
+      "id": "zy-b7-q16",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "正方形 $ABCD$ 的边长为 $2$，$E$ 为 $AB$ 的中点，$F$ 在边 $BC$ 上。将 $\\triangle AED$ 和 $\\triangle DCF$ 沿 $DE$、$DF$ 折起，使 $A$、$C$ 重合于点 $A^{\\prime}$。（1）求证：$A^{\\prime}D\\perp EF$；（2）若 $BF=\\dfrac14BC$，求三棱锥 $A^{\\prime}-EFD$ 的体积。",
+      "optionsJson": null,
+      "answer": "（1）见解析；（2）$\\dfrac{\\sqrt5}{6}$",
+      "solutionMd": "（1）折叠前后长度不变：$A^{\\prime}D=AD=2$，$A^{\\prime}E=AE=1$，$DE=\\sqrt{1^2+2^2}=\\sqrt5$，所以 $A^{\\prime}D^2+A^{\\prime}E^2=DE^2$，得 $A^{\\prime}D\\perp A^{\\prime}E$。又 $A^{\\prime}F=CF=2-\\dfrac12=\\dfrac32$，$DF=\\sqrt{2^2+\\left(\\dfrac32\\right)^2}=\\dfrac52$，所以 $A^{\\prime}D^2+A^{\\prime}F^2=DF^2$，得 $A^{\\prime}D\\perp A^{\\prime}F$。因为 $A^{\\prime}E\\cap A^{\\prime}F=A^{\\prime}$，所以 $A^{\\prime}D\\perp$ 平面 $A^{\\prime}EF$，而 $EF\\subset$ 平面 $A^{\\prime}EF$，故 $A^{\\prime}D\\perp EF$。（2）在 $\\triangle A^{\\prime}EF$ 中 $A^{\\prime}E=1$，$A^{\\prime}F=\\dfrac32$，$EF=\\sqrt{1^2+\\left(\\dfrac12\\right)^2}=\\dfrac{\\sqrt5}{2}$，由余弦定理 $\\cos\\angle EA^{\\prime}F=\\dfrac{1+\\dfrac94-\\dfrac54}{2\\cdot1\\cdot\\dfrac32}=\\dfrac23$，故 $\\sin\\angle EA^{\\prime}F=\\dfrac{\\sqrt5}{3}$，$S_{\\triangle A^{\\prime}EF}=\\dfrac12\\cdot1\\cdot\\dfrac32\\cdot\\dfrac{\\sqrt5}{3}=\\dfrac{\\sqrt5}{4}$。由（1）$A^{\\prime}D\\perp$ 平面 $A^{\\prime}EF$，所以 $V_{D-A^{\\prime}EF}=\\dfrac13\\cdot\\dfrac{\\sqrt5}{4}\\cdot2=\\dfrac{\\sqrt5}{6}$，即三棱锥 $A^{\\prime}-EFD$ 的体积为 $\\dfrac{\\sqrt5}{6}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "折叠",
+        "体积",
+        "勾股定理逆定理"
+      ]
+    },
+    {
+      "id": "zy-b7-q17",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "在正三棱柱 $ABC-A_1B_1C_1$ 中，$AB=2$，点 $P$ 在棱 $A_1B$ 上且 $AB\\perp CP$。（1）求证：$P$ 为 $A_1B$ 的中点；（2）若 $A_1B\\perp AC_1$，求三棱锥 $P-A_1AC$ 的体积。",
+      "optionsJson": null,
+      "answer": "（1）见解析；（2）$\\dfrac{\\sqrt6}{6}$",
+      "solutionMd": "以 $A$ 为原点，以 $AB$ 所在直线为 $x$ 轴、底面内过 $A$ 且垂直于 $AB$ 的直线为 $y$ 轴、$AA_1$ 所在直线为 $z$ 轴建系，设侧棱长为 $h$，则 $B(2,0,0)$，$C(1,\\sqrt3,0)$，$A_1(0,0,h)$，$C_1(1,\\sqrt3,h)$。（1）设 $\\overrightarrow{A_1P}=t\\overrightarrow{A_1B}$，由 $\\overrightarrow{A_1B}=(2,0,-h)$ 得 $P(2t,0,h(1-t))$，$\\overrightarrow{CP}=(2t-1,-\\sqrt3,h(1-t))$。由 $AB\\perp CP$ 得 $\\overrightarrow{AB}\\cdot\\overrightarrow{CP}=2(2t-1)=0$，$t=\\dfrac12$，故 $P$ 为 $A_1B$ 的中点。（2）由 $A_1B\\perp AC_1$ 得 $\\overrightarrow{A_1B}\\cdot\\overrightarrow{AC_1}=(2,0,-h)\\cdot(1,\\sqrt3,h)=2-h^2=0$，所以 $h=\\sqrt2$，$P\\left(1,0,\\dfrac{\\sqrt2}{2}\\right)$。$AA_1\\perp$ 底面，所以 $AA_1\\perp AC$，$S_{\\triangle A_1AC}=\\dfrac12\\cdot\\sqrt2\\cdot2=\\sqrt2$。平面 $A_1AC$ 的方程为 $y=\\sqrt3x$，点 $P$ 到该平面的距离 $d=\\dfrac{|\\sqrt2\\cdot0-\\sqrt6\\cdot1|}{\\sqrt{6+2}}=\\dfrac{\\sqrt3}{2}$。故 $V_{P-A_1AC}=\\dfrac13\\cdot\\sqrt2\\cdot\\dfrac{\\sqrt3}{2}=\\dfrac{\\sqrt6}{6}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "正三棱柱",
+        "体积",
+        "向量法",
+        "坐标法"
+      ]
+    },
+    {
+      "id": "zy-b7-q18",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "在正方体 $ABCD-A_1B_1C_1D_1$ 中，求证：$BD_1\\perp$ 平面 $AB_1C$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "以 $A$ 为原点，$AB$、$AD$、$AA_1$ 所在直线分别为 $x$、$y$、$z$ 轴，设棱长为 $1$，则 $B(1,0,0)$，$D_1(0,1,1)$，$B_1(1,0,1)$，$C(1,1,0)$。于是 $\\overrightarrow{BD_1}=(-1,1,1)$，$\\overrightarrow{AB_1}=(1,0,1)$，$\\overrightarrow{AC}=(1,1,0)$。因为 $\\overrightarrow{BD_1}\\cdot\\overrightarrow{AB_1}=-1+0+1=0$，$\\overrightarrow{BD_1}\\cdot\\overrightarrow{AC}=-1+1+0=0$，所以 $BD_1\\perp AB_1$，$BD_1\\perp AC$。又 $AB_1\\cap AC=A$，所以 $BD_1\\perp$ 平面 $AB_1C$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线面垂直",
+        "正方体",
+        "向量法"
+      ]
+    },
+    {
+      "id": "zy-b7-q19",
+      "kpId": "kp-solid",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "证明平面与平面垂直的性质定理：如果两个平面互相垂直，那么在一个平面内垂直于它们交线的直线垂直于另一个平面。即：$\\alpha\\perp\\beta$，$\\alpha\\cap\\beta=l$，$a\\subset\\alpha$，$a\\perp l$，求证 $a\\perp\\beta$。",
+      "optionsJson": null,
+      "answer": "见解析",
+      "solutionMd": "设 $a\\cap l=P$（若 $a\\parallel l$，则由 $a\\subset\\alpha$ 得 $a\\parallel\\beta$，不可能有 $a\\perp\\beta$，故必有交点）。在平面 $\\beta$ 内过 $P$ 作 $b\\perp l$。因为 $a\\perp l$，$b\\perp l$，所以 $\\angle(a,b)$ 就是二面角 $\\alpha-l-\\beta$ 的平面角；又 $\\alpha\\perp\\beta$，故该平面角为 $90^\\circ$，即 $a\\perp b$。于是 $a\\perp l$，$a\\perp b$，且 $l\\cap b=P$，$l$、$b\\subset\\beta$，所以 $a\\perp\\beta$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "面面垂直",
+        "性质定理",
+        "平面角"
+      ]
+    },
+    {
+      "id": "zy-b7-q20",
+      "kpId": "kp-solid",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "棱长为 $2$ 的正四面体的外接球的表面积为 ________。",
+      "optionsJson": null,
+      "answer": "$6\\pi$",
+      "solutionMd": "正四面体外接球半径 $R=\\dfrac{\\sqrt6}{4}a$，代入 $a=2$ 得 $R=\\dfrac{\\sqrt6}{2}$，所以表面积 $S=4\\pi R^2=4\\pi\\cdot\\dfrac64=6\\pi$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "正四面体",
+        "外接球",
+        "表面积"
+      ]
+    },
+    {
+      "id": "zy-b7-q21",
+      "kpId": "kp-solid",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "在棱长为 $1$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，$BD_1$ 与平面 $BB_1C_1C$ 所成角的正弦值为 ________。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{\\sqrt3}{3}$",
+      "solutionMd": "因为 $D_1C_1\\perp B_1C_1$，$D_1C_1\\perp C_1C$，所以 $D_1C_1\\perp$ 平面 $BB_1C_1C$，$C_1$ 是 $D_1$ 在该平面内的射影，$\\angle D_1BC_1$ 为所求角。$D_1C_1=1$，$BD_1=\\sqrt3$，所以 $\\sin\\angle D_1BC_1=\\dfrac{D_1C_1}{BD_1}=\\dfrac{1}{\\sqrt3}=\\dfrac{\\sqrt3}{3}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线面角",
+        "正方体",
+        "正弦"
+      ]
+    },
+    {
+      "id": "zy-b7-q22",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求直线 $x\\sin\\alpha+\\sqrt3 y+2=0$ 的倾斜角的取值范围。",
+      "optionsJson": null,
+      "answer": "$\\left[0,\\dfrac{\\pi}{6}\\right]\\cup\\left[\\dfrac{5\\pi}{6},\\pi\\right)$",
+      "solutionMd": "直线的斜率 $k=-\\dfrac{\\sin\\alpha}{\\sqrt3}\\in\\left[-\\dfrac{\\sqrt3}{3},\\dfrac{\\sqrt3}{3}\\right]$。设倾斜角为 $\\theta\\in[0,\\pi)$，则 $\\tan\\theta\\in\\left[-\\dfrac{\\sqrt3}{3},\\dfrac{\\sqrt3}{3}\\right]$，结合正切函数在 $[0,\\pi)$ 上的图象，得 $\\theta\\in\\left[0,\\dfrac{\\pi}{6}\\right]\\cup\\left[\\dfrac{5\\pi}{6},\\pi\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "倾斜角",
+        "斜率",
+        "范围"
+      ]
+    },
+    {
+      "id": "zy-b7-q23",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "已知三点 $A(2,-3)$，$B(4,3)$，$C(5,m)$ 共线，求实数 $m$ 的值。",
+      "optionsJson": null,
+      "answer": "$m=6$",
+      "solutionMd": "$k_{AB}=\\dfrac{3-(-3)}{4-2}=3$，$k_{BC}=\\dfrac{m-3}{5-4}=m-3$。由三点共线得 $k_{AB}=k_{BC}$，即 $m-3=3$，所以 $m=6$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "三点共线",
+        "斜率"
+      ]
+    },
+    {
+      "id": "zy-b7-q24",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知点 $A(-3,4)$，$B(3,2)$，过点 $P(2,-1)$ 的直线 $l$ 与线段 $AB$ 有公共点，求直线 $l$ 的斜率 $k$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$k\\le -1$ 或 $k\\ge 3$，即 $k\\in(-\\infty,-1]\\cup[3,+\\infty)$",
+      "solutionMd": "$k_{PA}=\\dfrac{4-(-1)}{-3-2}=-1$，$k_{PB}=\\dfrac{2-(-1)}{3-2}=3$。设线段 $AB$ 上的动点为 $Q(t)$，随着 $Q$ 从 $A$ 移到 $B$，直线 $PQ$ 的斜率由 $-1$ 连续减小到 $-\\infty$（此时 $PQ$ 垂直于 $x$ 轴，斜率不存在），再变为 $+\\infty$ 后减小到 $3$。所以 $k\\le -1$ 或 $k\\ge 3$，即 $k\\in(-\\infty,-1]\\cup[3,+\\infty)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "斜率范围",
+        "线段",
+        "数形结合"
+      ]
+    },
+    {
+      "id": "zy-b7-q25",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求过点 $A(1,4)$ 且与直线 $2x+3y+5=0$ 平行的直线方程。",
+      "optionsJson": null,
+      "answer": "$2x+3y-14=0$",
+      "solutionMd": "设所求直线为 $2x+3y+C=0$，代入 $A(1,4)$ 得 $2+12+C=0$，所以 $C=-14$，所求直线方程为 $2x+3y-14=0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "直线方程",
+        "平行",
+        "待定系数"
+      ]
+    },
+    {
+      "id": "zy-b7-q26",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求过点 $P(3,1)$ 且与点 $A(1,2)$、$B(-1,4)$ 距离相等的直线方程。",
+      "optionsJson": null,
+      "answer": "$x+y-4=0$ 或 $2x+3y-9=0$",
+      "solutionMd": "分两种情况。（1）直线与 $AB$ 平行：$k_{AB}=\\dfrac{4-2}{-1-1}=-1$，直线为 $y-1=-(x-3)$，即 $x+y-4=0$。（2）直线经过 $AB$ 的中点 $M(0,3)$：斜率 $k=\\dfrac{1-3}{3-0}=-\\dfrac23$，直线为 $y-3=-\\dfrac23x$，即 $2x+3y-9=0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "直线方程",
+        "距离相等",
+        "中点"
+      ]
+    },
+    {
+      "id": "zy-b7-q27",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求点 $P(-1,2)$ 到直线 $2x+y-10=0$ 的距离。",
+      "optionsJson": null,
+      "answer": "$2\\sqrt5$",
+      "solutionMd": "由点到直线的距离公式，$d=\\dfrac{|2\\times(-1)+2-10|}{\\sqrt{2^2+1^2}}=\\dfrac{10}{\\sqrt5}=2\\sqrt5$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "点到直线距离",
+        "公式"
+      ]
+    },
+    {
+      "id": "zy-b7-q28",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求两平行直线 $l_1:3x+4y-7=0$ 与 $l_2:3x+4y+8=0$ 之间的距离。",
+      "optionsJson": null,
+      "answer": "$3$",
+      "solutionMd": "两直线中 $x$、$y$ 的系数已经相同，故 $d=\\dfrac{|C_1-C_2|}{\\sqrt{A^2+B^2}}=\\dfrac{|-7-8|}{\\sqrt{9+16}}=\\dfrac{15}{5}=3$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "平行线距离",
+        "公式"
+      ]
+    },
+    {
+      "id": "zy-b7-q29",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "过点 $A(3,3)$ 的直线 $l$ 被两条平行直线 $l_1:3x+4y-7=0$ 与 $l_2:3x+4y+8=0$ 截得的线段长为 $3\\sqrt2$，求直线 $l$ 的方程。",
+      "optionsJson": null,
+      "answer": "$x-7y+18=0$ 或 $7x+y-24=0$",
+      "solutionMd": "设 $l$ 与 $l_1$、$l_2$ 分别交于 $M$、$N$，两平行线间距离 $d=\\dfrac{|8-(-7)|}{5}=3$。设 $l$ 与这两条平行线的夹角为 $\\varphi$，则 $|MN|=\\dfrac{d}{\\sin\\varphi}$，于是 $\\sin\\varphi=\\dfrac{3}{3\\sqrt2}=\\dfrac{\\sqrt2}{2}$，$\\varphi=45^\\circ$。$l_1$ 的斜率为 $-\\dfrac34$，设 $l$ 的斜率为 $k$，由 $\\left|\\dfrac{k+\\dfrac34}{1-\\dfrac34k}\\right|=1$ 得 $k=\\dfrac17$ 或 $k=-7$。所以 $l:y-3=\\dfrac17(x-3)$ 即 $x-7y+18=0$，或 $l:y-3=-7(x-3)$ 即 $7x+y-24=0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "截线段",
+        "夹角公式",
+        "平行线距离"
+      ]
+    },
+    {
+      "id": "zy-b7-q30",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "求点 $P(1,2)$ 关于直线 $x-y-1=0$ 的对称点 $P^{\\prime}$ 的坐标。",
+      "optionsJson": null,
+      "answer": "$P^{\\prime}(3,0)$",
+      "solutionMd": "设 $P^{\\prime}(x_0,y_0)$。由 $PP^{\\prime}$ 垂直于已知直线、且 $PP^{\\prime}$ 的中点在已知直线上，得 $\\dfrac{y_0-2}{x_0-1}=-1$，$\\dfrac{x_0+1}{2}-\\dfrac{y_0+2}{2}-1=0$。化简得 $x_0+y_0=3$，$x_0-y_0=3$，解得 $x_0=3$，$y_0=0$，即 $P^{\\prime}(3,0)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "对称点",
+        "垂直平分"
+      ]
+    },
+    {
+      "id": "zy-b7-q31",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "光线从点 $A(-2,4)$ 射到直线 $2x-y-7=0$ 上，反射后经过点 $B(5,8)$，求入射光线和反射光线所在直线的方程。",
+      "optionsJson": null,
+      "answer": "入射光线：$2x-11y+48=0$；反射光线：$2x+y-18=0$",
+      "solutionMd": "设 $A$ 关于直线 $2x-y-7=0$ 的对称点为 $A^{\\prime}(x_0,y_0)$。由 $AA^{\\prime}$ 垂直于该直线得 $\\dfrac{y_0-4}{x_0+2}=-\\dfrac12$，即 $x_0+2y_0-6=0$；由中点 $\\left(\\dfrac{x_0-2}{2},\\dfrac{y_0+4}{2}\\right)$ 在直线上得 $2\\cdot\\dfrac{x_0-2}{2}-\\dfrac{y_0+4}{2}-7=0$，即 $2x_0-y_0-22=0$。联立解得 $x_0=10$，$y_0=-2$，即 $A^{\\prime}(10,-2)$。反射光线所在直线为 $A^{\\prime}B$：斜率 $\\dfrac{8-(-2)}{5-10}=-2$，方程为 $y-8=-2(x-5)$，即 $2x+y-18=0$。它与 $2x-y-7=0$ 的交点为 $\\left(\\dfrac{25}{4},\\dfrac{11}{2}\\right)$，入射光线过 $A\\left(-2,4\\right)$ 与 $\\left(\\dfrac{25}{4},\\dfrac{11}{2}\\right)$，斜率 $\\dfrac{\\dfrac{11}{2}-4}{\\dfrac{25}{4}+2}=\\dfrac{2}{11}$，方程为 $y-4=\\dfrac{2}{11}(x+2)$，即 $2x-11y+48=0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "光线反射",
+        "对称点",
+        "直线方程"
+      ]
+    },
+    {
+      "id": "zy-b7-q32",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知点 $A(4,-1)$，$B(8,2)$，点 $P$ 在直线 $x-y-1=0$ 上，求 $|PA|+|PB|$ 的最小值及此时点 $P$ 的坐标。\n\n![将军饮马求距离和最小](/api/media/questions/b7a00701-0000-4000-8000-000000000002.png)",
+      "optionsJson": null,
+      "answer": "$\\sqrt{65}$，$P\\left(\\dfrac{32}{9},\\dfrac{23}{9}\\right)$",
+      "solutionMd": "$A$ 关于直线 $x-y-1=0$（即 $y=x-1$）的对称点为 $A^{\\prime}(0,3)$。则 $|PA|=|PA^{\\prime}|$，所以 $|PA|+|PB|=|PA^{\\prime}|+|PB|\\ge|A^{\\prime}B|=\\sqrt{(8-0)^2+(2-3)^2}=\\sqrt{65}$，当且仅当 $A^{\\prime}$、$P$、$B$ 三点共线时取等号。此时 $A^{\\prime}B$ 的方程为 $y=3-\\dfrac{x}{8}$，与 $y=x-1$ 联立得 $x-1=3-\\dfrac{x}{8}$，解得 $x=\\dfrac{32}{9}$，$y=\\dfrac{23}{9}$。所以最小值为 $\\sqrt{65}$，此时 $P\\left(\\dfrac{32}{9},\\dfrac{23}{9}\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "将军饮马",
+        "对称",
+        "距离和最小"
+      ]
+    },
+    {
+      "id": "zy-b7-q33",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设变量 $x$、$y$ 满足约束条件 $x+y+1\\ge0$，$2x-y+2\\ge0$，$4x+y-4\\le0$，求目标函数 $z=x+2y$ 的最大值。\n\n![不等式组表示的平面区域](/api/media/questions/b7a00701-0000-4000-8000-000000000003.png)",
+      "optionsJson": null,
+      "answer": "$\\dfrac{17}{3}$",
+      "solutionMd": "画出可行域（如图），它是三条直线围成的三角形区域（含边界）。三个顶点为 $(-1,0)$、$\\left(\\dfrac13,\\dfrac83\\right)$、$\\left(\\dfrac53,-\\dfrac83\\right)$。分别代入目标函数：$(-1,0)$ 处 $z=-1$；$\\left(\\dfrac13,\\dfrac83\\right)$ 处 $z=\\dfrac13+\\dfrac{16}{3}=\\dfrac{17}{3}$；$\\left(\\dfrac53,-\\dfrac83\\right)$ 处 $z=\\dfrac53-\\dfrac{16}{3}=-\\dfrac{11}{3}$。故 $z$ 的最大值为 $\\dfrac{17}{3}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "线性规划",
+        "可行域",
+        "目标函数"
+      ]
+    },
+    {
+      "id": "zy-b7-q34",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求证：直线 $(2m+1)x+(m+1)y-7m-4=0$（$m$ 为任意实数）恒过一个定点，并求出该定点的坐标。",
+      "optionsJson": null,
+      "answer": "定点 $(3,1)$",
+      "solutionMd": "把方程按参数 $m$ 整理：$m(2x+y-7)+(x+y-4)=0$。要使它对任意实数 $m$ 都成立，只需 $2x+y-7=0$ 且 $x+y-4=0$，两式相减得 $x=3$，代回得 $y=1$。所以直线恒过定点 $(3,1)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "直线系",
+        "定点",
+        "参数"
+      ]
+    },
+    {
+      "id": "zy-b7-q35",
+      "kpId": "kp-analytic",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "直线 $x+\\sqrt3y-5=0$ 的倾斜角为 ________。",
+      "optionsJson": null,
+      "answer": "$150^\\circ$（即 $\\dfrac{5\\pi}{6}$）",
+      "solutionMd": "斜率 $k=-\\dfrac{1}{\\sqrt3}=-\\dfrac{\\sqrt3}{3}$，设倾斜角为 $\\theta\\in[0,\\pi)$，由 $\\tan\\theta=-\\dfrac{\\sqrt3}{3}$ 得 $\\theta=\\dfrac{5\\pi}{6}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "倾斜角",
+        "斜率"
+      ]
+    },
+    {
+      "id": "zy-b7-q36",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "已知直线 $l_1:x+(m+1)y-2=0$ 与 $l_2:mx+2y+1=0$ 平行，求实数 $m$ 的值。",
+      "optionsJson": null,
+      "answer": "$m=1$ 或 $m=-2$",
+      "solutionMd": "由 $1\\times2-(m+1)m=0$ 得 $m^2+m-2=0$，解得 $m=1$ 或 $m=-2$。检验：$m=1$ 时 $l_1:x+2y-2=0$，$l_2:x+2y+1=0$，平行且不重合；$m=-2$ 时 $l_1:x-y-2=0$，$l_2:-2x+2y+1=0$ 即 $x-y-\\dfrac12=0$，平行且不重合。故 $m=1$ 或 $m=-2$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "两直线平行",
+        "一般式"
+      ]
+    },
+    {
+      "id": "zy-b7-q37",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "已知直线 $l_1:(m+1)x+(m-1)y+1=0$ 与 $l_2:(m-1)x+(m+1)y-1=0$ 互相垂直，求实数 $m$ 的值。",
+      "optionsJson": null,
+      "answer": "$m=1$ 或 $m=-1$",
+      "solutionMd": "两直线垂直的充要条件是 $A_1A_2+B_1B_2=0$，即 $(m+1)(m-1)+(m-1)(m+1)=0$，化简得 $2(m^2-1)=0$，所以 $m=1$ 或 $m=-1$。检验：$m=1$ 时 $l_1:2x+1=0$，$l_2:2y-1=0$，一竖一横，垂直；$m=-1$ 时 $l_1:-2y+1=0$，$l_2:-2x-1=0$，也垂直。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "两直线垂直",
+        "一般式"
+      ]
+    },
+    {
+      "id": "zy-b7-q38",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "已知 $\\triangle ABC$ 的两个顶点 $A(-2,3)$，$B(4,-1)$，重心 $G(2,1)$，求顶点 $C$ 的坐标。",
+      "optionsJson": null,
+      "answer": "$C(4,1)$",
+      "solutionMd": "设 $C(x,y)$。由重心坐标公式得 $\\dfrac{-2+4+x}{3}=2$，$\\dfrac{3-1+y}{3}=1$，解得 $x=4$，$y=1$，即 $C(4,1)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "重心",
+        "坐标公式"
+      ]
+    },
+    {
+      "id": "zy-b7-q39",
+      "kpId": "kp-analytic",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "求直线 $l_1:x-y-2=0$ 关于直线 $l:3x-y+3=0$ 对称的直线 $l_2$ 的方程。",
+      "optionsJson": null,
+      "answer": "$7x+y+22=0$",
+      "solutionMd": "对点 $(x_0,y_0)$，设 $t=\\dfrac{3x_0-y_0+3}{10}$，则它关于 $l$ 的对称点为 $(x_0-6t,\\ y_0+2t)$。在 $l_1$ 上取 $M(2,0)$、$N(0,-2)$：对 $M$，$t=\\dfrac{9}{10}$，对称点为 $M^{\\prime}\\left(-\\dfrac{17}{5},\\dfrac95\\right)$；对 $N$，$t=\\dfrac12$，对称点为 $N^{\\prime}(-3,-1)$。$l_2$ 过 $M^{\\prime}$、$N^{\\prime}$，斜率 $k=\\dfrac{\\dfrac95+1}{-\\dfrac{17}{5}+3}=-7$，方程为 $y+1=-7(x+3)$，即 $7x+y+22=0$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "对称直线",
+        "两点确定直线",
+        "斜率"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-86",
+      "title": "正四面体的“三半径”与常用数据",
+      "tagline": "高 $\\dfrac{\\sqrt6}{3}a$，外接球 $\\dfrac{\\sqrt6}{4}a$，内切球 $\\dfrac{\\sqrt6}{12}a$，比值 $3:1$",
+      "summary": "棱长为 $a$ 的正四面体是立体几何的“标准模型”：高 $h=\\dfrac{\\sqrt6}{3}a$，外接球半径 $R=\\dfrac{\\sqrt6}{4}a$，内切球半径 $r=\\dfrac{\\sqrt6}{12}a$，$R:r=3:1$。外接球与内切球的球心重合（正四面体的中心），都在高上。求法固定：列两个方程 $R+r=h$ 与 $R^2-r^2=\\left(\\dfrac{\\sqrt3}{3}a\\right)^2$，解出 $R$、$r$。",
+      "steps": [
+        "画出高、底面外接圆半径、侧棱组成的直角三角形，先算高 $h$",
+        "外接球心与内切球心都在高上，且 $R+r=h$",
+        "再用 $R^2-r^2=(\\text{底面外接圆半径})^2$ 列第二式，解出 $R$、$r$",
+        "表面积、体积问题把 $R$、$r$ 代入公式即可"
+      ],
+      "formulas": [
+        {
+          "latex": "h=\\dfrac{\\sqrt6}{3}a,\\ \\ R=\\dfrac{\\sqrt6}{4}a,\\ \\ r=\\dfrac{\\sqrt6}{12}a",
+          "caption": "正四面体三半径"
+        },
+        {
+          "latex": "R+r=h,\\ \\ R^2-r^2=\\left(\\dfrac{\\sqrt3}{3}a\\right)^2",
+          "caption": "求球心的两个方程"
+        }
+      ],
+      "exampleMd": "例：棱长为 $2$ 的正四面体，$R=\\dfrac{\\sqrt6}{2}$，外接球表面积 $4\\pi R^2=6\\pi$；棱长为 $a$ 时 $R:r=3:1$。",
+      "pitfallMd": "不要把正四面体的 $R=\\dfrac{\\sqrt6}{4}a$ 与正方体的 $R=\\dfrac{\\sqrt3}{2}a$ 记混；内切球半径要用 $r=h-R$ 或 $r=\\dfrac14 h$，注意 $r=\\dfrac{1}{4}h=\\dfrac{\\sqrt6}{12}a$ 的前提是正四面体。",
+      "questionIds": [
+        "zy-b7-q01",
+        "zy-b7-q14",
+        "zy-b7-q20"
+      ],
+      "sortOrder": 86
+    },
+    {
+      "id": "method-87",
+      "title": "面面平行：判定看“两组相交线”，性质看“交线”",
+      "tagline": "一个平面内两条相交直线都平行于另一个平面",
+      "summary": "判定定理：一个平面内的两条相交直线都平行于另一个平面，则这两个平面平行（线面平行 $\\Rightarrow$ 面面平行）。性质定理：两个平面平行，第三个平面与它们都相交，则两条交线平行（面面平行 $\\Rightarrow$ 线线平行）。找平行线常用平行四边形对边（含棱柱的侧棱）、中位线。",
+      "steps": [
+        "要证 $\\alpha\\parallel\\beta$：在 $\\alpha$ 内找两条相交直线，分别证它们平行于 $\\beta$ 内（或平行于 $\\beta$）的直线",
+        "要证线线平行：把两条线放进“第三个平面”与两个平行平面的交线位置",
+        "书写时两条相交线都要交代：线在面内、两线相交、两线分别平行",
+        "正方形、正方体中优先找“对边平行且相等”构造平行四边形"
+      ],
+      "formulas": [
+        {
+          "latex": "a\\subset\\alpha,\\ b\\subset\\alpha,\\ a\\cap b=P,\\ a\\parallel\\beta,\\ b\\parallel\\beta\\ \\Rightarrow\\ \\alpha\\parallel\\beta",
+          "caption": "面面平行判定"
+        },
+        {
+          "latex": "\\alpha\\parallel\\beta,\\ \\gamma\\cap\\alpha=a,\\ \\gamma\\cap\\beta=b\\ \\Rightarrow\\ a\\parallel b",
+          "caption": "面面平行性质"
+        }
+      ],
+      "exampleMd": "例：正方体中证平面 $A_1BD\\parallel$ 平面 $CB_1D_1$：由 $A_1D_1\\parallel BC$ 且相等得平行四边形 $A_1BCD_1$，故 $A_1B\\parallel D_1C$；同理 $BD\\parallel B_1D_1$。两组相交线分别平行，故两平面平行。",
+      "pitfallMd": "判定时必须同时满足“两条”“相交”“分别在面内”；只平行于一条线不能得面面平行。用性质时要说清 $\\gamma$ 是哪个平面、交线是哪两条。",
+      "questionIds": [
+        "zy-b7-q05"
+      ],
+      "sortOrder": 87
+    },
+    {
+      "id": "method-88",
+      "title": "面面垂直的判定：一条线垂直一个面，过它的面垂直这个面",
+      "tagline": "线面垂直 $\\Rightarrow$ 面面垂直：先证线面，再“装”进另一个平面",
+      "summary": "判定定理：一个平面过另一个平面的垂线，则这两个平面垂直。用法固定：要证 $\\alpha\\perp\\beta$，就在 $\\alpha$ 中找一条直线 $a$，证明 $a\\perp\\beta$（再用线面垂直的判定：$a$ 垂直于 $\\beta$ 内两条相交直线）。题目的全部难点都在“挑哪条线、在哪个面里找两条相交线”。",
+      "steps": [
+        "先看结论：要证哪两个平面垂直，就在其中一个平面里选定“候选垂线”",
+        "候选垂线常用：正方形的对角线、等腰三角形的中线、垂直于底面的侧棱、勾股逆定理得到的边",
+        "证 $a\\perp\\beta$：在 $\\beta$ 内找两条相交直线都与 $a$ 垂直",
+        "最后写“$a\\subset\\alpha$，故 $\\alpha\\perp\\beta$”"
+      ],
+      "formulas": [
+        {
+          "latex": "a\\perp\\beta,\\ a\\subset\\alpha\\ \\Rightarrow\\ \\alpha\\perp\\beta",
+          "caption": "面面垂直的判定"
+        },
+        {
+          "latex": "a\\perp m,\\ a\\perp n,\\ m\\cap n=P,\\ m,n\\subset\\beta\\ \\Rightarrow\\ a\\perp\\beta",
+          "caption": "配套的线面垂直判定"
+        }
+      ],
+      "exampleMd": "例：四棱锥 $P-ABCD$ 中底面为正方形、$PD\\perp$ 底面：$AC\\perp BD$ 且 $AC\\perp PD$ $\\Rightarrow AC\\perp$ 平面 $PBD$，又 $AC\\subset$ 平面 $PAC$，故平面 $PAC\\perp$ 平面 $PBD$。",
+      "pitfallMd": "漏写“线在面内”这一条件；只找到一条垂线就下结论（需两条相交）；把“面面垂直”误当成“两条线垂直”来用。",
+      "questionIds": [
+        "zy-b7-q06",
+        "zy-b7-q07",
+        "zy-b7-q08",
+        "zy-b7-q09"
+      ],
+      "sortOrder": 88
+    },
+    {
+      "id": "method-89",
+      "title": "面面垂直的性质：在面内垂直于交线的线垂直另一个面",
+      "tagline": "$\\alpha\\perp\\beta$，$\\alpha\\cap\\beta=l$，$a\\subset\\alpha$，$a\\perp l$ $\\Rightarrow$ $a\\perp\\beta$",
+      "summary": "性质定理把“面面垂直”降级成“线面垂直”，是求距离、证线面垂直的桥。用法：先找两个平面的交线 $l$，再在其中一个平面内找（或作）$a\\perp l$，于是 $a\\perp$ 另一个平面，这条 $a$ 就是“两个平面之间的高”。证明定理时，在 $\\beta$ 内过 $P$ 作 $b\\perp l$，说明 $a\\perp b$（平面角为 $90^\\circ$）。",
+      "steps": [
+        "找交线 $l$：注意交线常常是隐藏的（如面 $ABC$ 与面 $BCD$ 的交线是 $BC$）",
+        "在已知垂直的平面内找“垂直于交线”的直线",
+        "由性质得线面垂直，进而得“垂直面内所有直线”或作为高算体积",
+        "反过来用：要证面面垂直，回到上一张卡的判定"
+      ],
+      "formulas": [
+        {
+          "latex": "\\alpha\\perp\\beta,\\ \\alpha\\cap\\beta=l,\\ a\\subset\\alpha,\\ a\\perp l\\ \\Rightarrow\\ a\\perp\\beta",
+          "caption": "面面垂直的性质"
+        },
+        {
+          "latex": "a\\perp\\beta,\\ b\\subset\\beta\\ \\Rightarrow\\ a\\perp b",
+          "caption": "得到线线垂直"
+        }
+      ],
+      "exampleMd": "例：证明性质定理本身：在 $\\beta$ 内过 $a\\cap l=P$ 作 $b\\perp l$，则 $\\angle(a,b)$ 是二面角的平面角，由 $\\alpha\\perp\\beta$ 得 $a\\perp b$，又 $a\\perp l$，故 $a\\perp\\beta$。",
+      "pitfallMd": "“在面内”和“垂直交线”两个条件缺一不可；不要与判定定理混用（判定是线面垂直$\\Rightarrow$面面垂直，性质是面面垂直$\\Rightarrow$线面垂直）。",
+      "questionIds": [
+        "zy-b7-q19"
+      ],
+      "sortOrder": 89
+    },
+    {
+      "id": "method-90",
+      "title": "点到平面的距离：等体积法（换顶点）",
+      "tagline": "$d=\\dfrac{3V}{S}$：同一个四面体换一个面作底",
+      "summary": "求点 $P$ 到平面 $\\alpha$ 的距离，若作垂线困难，就找一个含 $P$ 的四面体 $P-ABC$，换顶点算两次体积：$V=\\dfrac13 S_{\\triangle ABC}\\cdot d=\\dfrac13 S_{\\triangle PAB}\\cdot h_C$，解出 $d$。两个常用转化：$AB\\parallel\\alpha$ 时，点 $B$ 到 $\\alpha$ 的距离等于点 $A$ 到 $\\alpha$ 的距离；$M$ 是线段 $AX$ 中点且 $X\\subset\\alpha$ 时，$d(M)=\\dfrac12 d(A)$。",
+      "steps": [
+        "先找（或构造）一个包含所求点的四面体，另一个顶点在目标平面内",
+        "换一个面作底，算出四面体体积（常借助已知的线面垂直）",
+        "算出目标三角形的面积（先验证是不是直角三角形）",
+        "代入 $V=\\dfrac13 S d$ 求 $d$；必要时先用平行线或中点把距离转化"
+      ],
+      "formulas": [
+        {
+          "latex": "d=\\dfrac{3V}{S}",
+          "caption": "等体积法的核心"
+        },
+        {
+          "latex": "AB\\parallel\\alpha\\ \\Rightarrow\\ d(A,\\alpha)=d(B,\\alpha)",
+          "caption": "平行转化"
+        }
+      ],
+      "exampleMd": "例：长方体 $AB=2$、$AD=AA_1=1$，$E$ 为 $AB$ 中点：由 $A_1BCD_1$ 是平行四边形得 $B\\subset$ 平面 $A_1CD_1$，故 $d(E)=\\dfrac12 d(A)$；等体积法得 $d(A)=\\dfrac{2\\sqrt5}{5}$，所以 $d(E)=\\dfrac{\\sqrt5}{5}$。",
+      "pitfallMd": "面积算错（$\\triangle A_1CD_1$ 不是直角三角形，要用两边夹角算）；体积“换顶点”必须是同一个四面体；转化距离时把方向说清（谁是谁的一半）。",
+      "questionIds": [
+        "zy-b7-q10",
+        "zy-b7-q11"
+      ],
+      "sortOrder": 90
+    },
+    {
+      "id": "method-91",
+      "title": "折叠问题：抓住“折前折后不变量”",
+      "tagline": "折痕同侧的线段与角不变，折痕两侧的对应量会变",
+      "summary": "把平面图形折成空间图形：折痕同侧的线段长度、角度不变；折痕两侧的点到折痕的距离不变，但“两点间距离”“两线夹角”会变。解题三步：① 把折前折后相等的线段逐条列出（如 $A^{\\prime}D=AD$、$A^{\\prime}E=AE$、$A^{\\prime}F=CF$）；② 用勾股定理逆定理找“折后的垂直”；③ 体积用“垂直于某面的棱作高”。",
+      "steps": [
+        "先把折叠前后的等量关系全部写出来（顶点重合常给出两条线段相等）",
+        "把“折后要证的垂直”翻译成三边关系，用勾股逆定理验证",
+        "证线面垂直时找两条与它垂直的相交线（多半在同一个三角形里）",
+        "求体积：选那条“垂直于底面”的棱作高，底面积用余弦定理算"
+      ],
+      "formulas": [
+        {
+          "latex": "A^{\\prime}D^2+A^{\\prime}E^2=DE^2\\ \\Rightarrow\\ A^{\\prime}D\\perp A^{\\prime}E",
+          "caption": "折后的垂直靠勾股逆定理"
+        },
+        {
+          "latex": "V=\\dfrac13\\cdot S_{\\triangle A^{\\prime}EF}\\cdot A^{\\prime}D",
+          "caption": "以 A′D 为高"
+        }
+      ],
+      "exampleMd": "例：正方形边长为 $2$，$E$ 为 $AB$ 中点，$BF=\\dfrac14 BC$：折后 $A^{\\prime}D=2$、$A^{\\prime}E=1$、$DE=\\sqrt5$ 得 $A^{\\prime}D\\perp A^{\\prime}E$；$A^{\\prime}F=\\dfrac32$、$DF=\\dfrac52$ 得 $A^{\\prime}D\\perp A^{\\prime}F$，故 $A^{\\prime}D\\perp$ 平面 $A^{\\prime}EF$，从而 $A^{\\prime}D\\perp EF$；$V=\\dfrac13\\cdot\\dfrac{\\sqrt5}{4}\\cdot2=\\dfrac{\\sqrt5}{6}$。",
+      "pitfallMd": "把折前的角（如 $\\angle ADC=90^\\circ$）直接当作折后的角；忘记“$A$、$C$ 重合”给出的等长条件；体积题没有先证哪条棱是高。",
+      "questionIds": [
+        "zy-b7-q16"
+      ],
+      "sortOrder": 91
+    },
+    {
+      "id": "method-92",
+      "title": "直线与平面所成的角：找射影，放进直角三角形",
+      "tagline": "线面角 $\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]$；$\\sin\\theta=\\dfrac{d}{l}$（$d$ 为点到面的距离，$l$ 为斜线段长）",
+      "summary": "定义：平面的一条斜线与它在平面上的射影所成的锐角；直线与平面平行或在面内时为 $0$，垂直时为 $\\dfrac{\\pi}{2}$。求法：① 找斜线上一点在平面内的射影（常用面面垂直的性质、正方形对角线、中点）；② 连射影得角；③ 在直角三角形中算。射影不好找时用 $\\sin\\theta=\\dfrac{d}{l}$。",
+      "steps": [
+        "找射影：从斜线上一点向平面作垂线，垂足就是射影点（常借“面面垂直的性质”）",
+        "连斜足与射影点，标出所求角（一定要落在直角三角形里）",
+        "算长度：斜线段、垂线段、射影段；求正弦用垂线段比斜线段",
+        "与“最小角定理”“三余弦定理”联用时注意角是哪一个"
+      ],
+      "formulas": [
+        {
+          "latex": "\\sin\\theta=\\dfrac{d}{l}",
+          "caption": "用距离求线面角"
+        },
+        {
+          "latex": "\\cos\\theta=\\cos\\theta_1\\cdot\\cos\\theta_2",
+          "caption": "三余弦定理"
+        }
+      ],
+      "exampleMd": "例：正方体中 $A_1B$ 与平面 $BB_1D_1D$：$A_1C_1\\perp$ 平面 $BB_1D_1D$，$O_1$ 为射影点，$\\angle A_1BO_1$ 为所求，$\\sin=\\dfrac{A_1O_1}{A_1B}=\\dfrac12$，故角为 $30^\\circ$。",
+      "pitfallMd": "角的范围是 $[0,\\dfrac{\\pi}{2}]$；射影点找错（必须是从斜线上一点向平面作垂线的垂足）；求余弦时把“斜边”和“邻边”弄反。",
+      "questionIds": [
+        "zy-b7-q12",
+        "zy-b7-q13",
+        "zy-b7-q21"
+      ],
+      "sortOrder": 92
+    },
+    {
+      "id": "method-93",
+      "title": "二面角与它的平面角：在棱上取点，两面内各作垂线",
+      "tagline": "棱上取 $O$，两半平面内作 $OA\\perp l$、$OB\\perp l$，$\\angle AOB$ 即平面角",
+      "summary": "二面角的范围是 $[0,\\pi]$。平面角的定义：在棱 $l$ 上取一点 $O$，在两半平面内分别作 $OA\\perp l$、$OB\\perp l$，则 $\\angle AOB$ 是二面角的平面角，它与 $O$ 的位置无关。三种找法：定义法（两个面是等腰三角形或正方形时取中点）、三垂线法、垂面法（作垂直于棱的截面）。",
+      "steps": [
+        "找出两个面的交线（棱）",
+        "在棱上取“好算”的点 $O$（多为中点、顶点），在两个面内各作棱的垂线",
+        "说明这两条线都垂直于棱，从而 $\\angle AOB$ 是平面角",
+        "放进三角形里算（余弦定理或直角三角形），注意结果可能是钝角"
+      ],
+      "formulas": [
+        {
+          "latex": "\\cos\\theta=\\dfrac{S_{\\text{射影}}}{S_{\\text{原图}}}",
+          "caption": "面积射影法（选填题好用）"
+        },
+        {
+          "latex": "\\theta\\in[0,\\pi]",
+          "caption": "二面角的范围"
+        }
+      ],
+      "exampleMd": "例：正方体中二面角 $A_1-BD-A$：$O$ 为 $BD$ 中点，$A_1O\\perp BD$、$AO\\perp BD$，$\\angle A_1OA$ 为平面角，$\\cos\\angle A_1OA=\\dfrac{AO}{A_1O}=\\dfrac{\\sqrt3}{3}$。",
+      "pitfallMd": "二面角可以是钝角，不能一律取锐角（“两平面所成角”才取锐角）；平面角的两条线必须都在面内且都垂直于棱；交线没画出来时要先找。",
+      "questionIds": [
+        "zy-b7-q14",
+        "zy-b7-q15"
+      ],
+      "sortOrder": 93
+    },
+    {
+      "id": "method-94",
+      "title": "三垂线定理与三余弦定理：把线面角、面内角连起来",
+      "tagline": "$\\cos\\theta=\\cos\\theta_1\\cos\\theta_2$；$PO\\perp\\alpha$，$OA\\perp a$ $\\Rightarrow$ $PA\\perp a$",
+      "summary": "三余弦定理：斜线 $AB$ 与平面 $\\alpha$ 所成的角为 $\\theta_1$，它在 $\\alpha$ 内的射影与 $\\alpha$ 内一条直线所成的角为 $\\theta_2$，斜线与这条直线所成的角为 $\\theta$，则 $\\cos\\theta=\\cos\\theta_1\\cos\\theta_2$。由此得最小角定理：斜线与它在平面内射影所成的角，是斜线与平面内过斜足的直线所成角中最小的。三垂线定理：$PO\\perp\\alpha$ 于 $O$，$a\\subset\\alpha$，若 $OA\\perp a$ 则 $PA\\perp a$；逆定理反之。",
+      "steps": [
+        "先确认 $PO\\perp\\alpha$（三垂线定理的前提）",
+        "分清三个角：斜线与平面（$\\theta_1$）、射影与面内直线（$\\theta_2$）、斜线与面内直线（$\\theta$）",
+        "套 $\\cos\\theta=\\cos\\theta_1\\cos\\theta_2$ 或直接求，避免反复作角",
+        "遇到“证两条斜线垂直/求异面角”时，先作垂线段再用三垂线"
+      ],
+      "formulas": [
+        {
+          "latex": "\\cos\\theta=\\cos\\theta_1\\cdot\\cos\\theta_2",
+          "caption": "三余弦定理"
+        },
+        {
+          "latex": "PO\\perp\\alpha,\\ a\\subset\\alpha,\\ OA\\perp a\\ \\Rightarrow\\ PA\\perp a",
+          "caption": "三垂线定理"
+        }
+      ],
+      "exampleMd": "例：三棱锥 $P-ABC$ 中 $\\angle ACB=90^\\circ$、$PA\\perp$ 面 $ABC$、$AE\\perp PB$、$AF\\perp PC$：先由 $BC\\perp$ 平面 $PAC$ 得 $AF\\perp$ 平面 $PBC$，再得 $PB\\perp$ 平面 $AEF$。",
+      "pitfallMd": "把 $\\theta$（斜线与面内直线）和 $\\theta_1$（斜线与平面）混为一谈；用三垂线定理前忘了“$PO\\perp$ 平面”；$\\theta_2$ 必须是射影与那条面内线的夹角。",
+      "questionIds": [
+        "zy-b7-q03",
+        "zy-b7-q12",
+        "zy-b7-q15"
+      ],
+      "sortOrder": 94
+    },
+    {
+      "id": "method-95",
+      "title": "用向量（坐标）处理立体几何：建系与点乘判垂直",
+      "tagline": "先建两两垂直的坐标系，垂直 $\\Leftrightarrow$ 点乘为 $0$",
+      "summary": "正方体、长方体、正三棱柱、正四面体都能建系：选一个顶点作原点，三条两两垂直的棱作坐标轴。证垂直：两方向向量点乘为 $0$；证线面垂直：一个方向向量与平面内两条相交直线的方向向量都点乘为 $0$；求长度、角度都用坐标。棱长设 $1$ 或按题目数据设。",
+      "steps": [
+        "选原点（共点的三条两两垂直的棱）建立坐标系，写清各点坐标",
+        "把“垂直”翻译成向量的点乘等于 $0$，列式计算",
+        "求角度：线面角用 $\\sin\\theta=\\dfrac{|\\vec v\\cdot\\vec n|}{|\\vec v||\\vec n|}$，二面角看两法向量夹角再定锐钝",
+        "几何证明题仍建议用几何书写；坐标法适合求值、验算和“定值”题"
+      ],
+      "formulas": [
+        {
+          "latex": "\\vec a\\cdot\\vec b=0\\ \\Leftrightarrow\\ a\\perp b",
+          "caption": "垂直的判断"
+        },
+        {
+          "latex": "\\sin\\theta=\\dfrac{|\\vec v\\cdot\\vec n|}{|\\vec v||\\vec n|}",
+          "caption": "线面角（$\\vec n$ 为法向量）"
+        }
+      ],
+      "exampleMd": "例：正方体中 $\\overrightarrow{BD_1}=(-1,1,1)$ 与 $\\overrightarrow{AB_1}=(1,0,1)$、$\\overrightarrow{AC}=(1,1,0)$ 都垂直，故 $BD_1\\perp$ 平面 $AB_1C$；正三棱柱中 $A_1B\\cdot AC_1=2-h^2=0$ 得 $h=\\sqrt2$。",
+      "pitfallMd": "坐标系没有“两两垂直”就乱用；坐标写错一个全盘皆错；空间角用坐标算时最后的“锐角还是钝角”要判断。",
+      "questionIds": [
+        "zy-b7-q02",
+        "zy-b7-q17",
+        "zy-b7-q18"
+      ],
+      "sortOrder": 95
+    },
+    {
+      "id": "method-96",
+      "title": "直线的倾斜角与斜率：注意“tan 的区间陷阱”",
+      "tagline": "$\\alpha\\in[0,\\pi)$，$k=\\tan\\alpha$；$\\alpha=\\dfrac{\\pi}{2}$ 时斜率不存在",
+      "summary": "倾斜角 $\\alpha\\in[0,\\pi)$；斜率 $k=\\tan\\alpha=\\dfrac{y_2-y_1}{x_2-x_1}$（$x_1\\ne x_2$）。$k$ 与 $\\alpha$ 的关系要画正切图象看：$k\\ge0$ 对应 $\\alpha\\in[0,\\dfrac{\\pi}{2})$，$k<0$ 对应 $\\alpha\\in(\\dfrac{\\pi}{2},\\pi)$。过定点的直线与线段有公共点，用两个端点的斜率夹范围；三点共线用 $k_{AB}=k_{AC}=k_{BC}$。",
+      "steps": [
+        "先看斜率表达式：$k=f(\\text{参数})$，求 $f$ 的值域",
+        "再由 $\\tan\\alpha$ 的值域反推 $\\alpha$ 的范围（注意 $[0,\\pi)$ 上正切不单调，要分段）",
+        "“过定点与线段相交”题：算出两个端点斜率，判断直线是否跨过 $90^\\circ$",
+        "三点共线题优先用“斜率相等”或向量共线"
+      ],
+      "formulas": [
+        {
+          "latex": "k=\\tan\\alpha=\\dfrac{y_2-y_1}{x_2-x_1}",
+          "caption": "斜率公式"
+        },
+        {
+          "latex": "\\vec v=(1,k)",
+          "caption": "方向向量"
+        }
+      ],
+      "exampleMd": "例：直线 $x\\sin\\alpha+\\sqrt3y+2=0$ 的斜率 $k\\in\\left[-\\dfrac{\\sqrt3}{3},\\dfrac{\\sqrt3}{3}\\right]$，倾斜角范围为 $\\left[0,\\dfrac{\\pi}{6}\\right]\\cup\\left[\\dfrac{5\\pi}{6},\\pi\\right)$。",
+      "pitfallMd": "斜率范围不一定是“夹在中间”，可能是两个外侧区间；不要漏“斜率不存在”的竖直线；倾斜角范围是 $[0,\\pi)$。",
+      "questionIds": [
+        "zy-b7-q22",
+        "zy-b7-q23",
+        "zy-b7-q24",
+        "zy-b7-q35"
+      ],
+      "sortOrder": 96
+    },
+    {
+      "id": "method-97",
+      "title": "两条直线的平行与垂直：用一般式判定最省事",
+      "tagline": "$l_1\\parallel l_2$：$A_1B_2-A_2B_1=0$；$l_1\\perp l_2$：$A_1A_2+B_1B_2=0$",
+      "summary": "设 $l_1:A_1x+B_1y+C_1=0$，$l_2:A_2x+B_2y+C_2=0$。平行：$A_1B_2-A_2B_1=0$ 且两直线不重合（需检验）；垂直：$A_1A_2+B_1B_2=0$（对竖直、水平都成立）。用斜率写法 $k_1=k_2$、$k_1k_2=-1$ 时要单独讨论斜率不存在的情况。",
+      "steps": [
+        "先统一成一般式 $Ax+By+C=0$",
+        "平行：列 $A_1B_2-A_2B_1=0$，解出参数后逐一代回检验“是否重合”",
+        "垂直：直接列 $A_1A_2+B_1B_2=0$",
+        "含参问题最后都要把解代回原方程检验（平行不重合、垂直都成立）"
+      ],
+      "formulas": [
+        {
+          "latex": "l_1\\parallel l_2\\ \\Leftrightarrow\\ A_1B_2-A_2B_1=0\\ (\\text{且不重合})",
+          "caption": "平行条件"
+        },
+        {
+          "latex": "l_1\\perp l_2\\ \\Leftrightarrow\\ A_1A_2+B_1B_2=0",
+          "caption": "垂直条件"
+        }
+      ],
+      "exampleMd": "例：$x+(m+1)y-2=0$ 与 $mx+2y+1=0$ 平行 $\\Rightarrow m^2+m-2=0$，$m=1$ 或 $-2$（检验均不重合）；$l_1:(m+1)x+(m-1)y+1=0$ 与 $l_2:(m-1)x+(m+1)y-1=0$ 垂直 $\\Rightarrow 2(m^2-1)=0$，$m=\\pm1$。",
+      "pitfallMd": "平行时忘记检验重合；用 $k_1k_2=-1$ 时漏掉“一横一竖”；斜截式里把“截距相同”漏检。",
+      "questionIds": [
+        "zy-b7-q36",
+        "zy-b7-q37"
+      ],
+      "sortOrder": 97
+    },
+    {
+      "id": "method-98",
+      "title": "直线方程的五种形式：按条件挑最省事的一种",
+      "tagline": "点斜式、斜截式、两点式、截距式、一般式",
+      "summary": "点斜式 $y-y_0=k(x-x_0)$；斜截式 $y=kx+b$；两点式 $\\dfrac{y-y_1}{y_2-y_1}=\\dfrac{x-x_1}{x_2-x_1}$；截距式 $\\dfrac{x}{a}+\\dfrac{y}{b}=1$；一般式 $Ax+By+C=0$。平行于 $Ax+By+C=0$ 的直线设为 $Ax+By+m=0$；垂直于它的设为 $Bx-Ay+n=0$。已知一点用点斜式；已知两截距用截距式；已知方向用斜截式。",
+      "steps": [
+        "看已知条件：一点+斜率→点斜式；两点→两点式或点斜式；两截距→截距式",
+        "与已知直线平行/垂直时直接设 $Ax+By+m=0$ 或 $Bx-Ay+n=0$，只待定一个字母",
+        "含参问题最后代回检验（截距是否存在、是否重合）",
+        "结果统一整理成一般式 $Ax+By+C=0$"
+      ],
+      "formulas": [
+        {
+          "latex": "y-y_0=k(x-x_0)",
+          "caption": "点斜式"
+        },
+        {
+          "latex": "\\dfrac{x}{a}+\\dfrac{y}{b}=1",
+          "caption": "截距式（$a,b\\ne0$）"
+        }
+      ],
+      "exampleMd": "例：过 $A(1,4)$ 且与 $2x+3y+5=0$ 平行：设 $2x+3y+C=0$，代入得 $C=-14$，即 $2x+3y-14=0$。",
+      "pitfallMd": "“截距相等”可能两条截距都是 $0$（直线过原点），截距式用不了；两点式要求分母不为 $0$，竖直或水平时改写成 $x=x_0$ 或 $y=y_0$。",
+      "questionIds": [
+        "zy-b7-q25",
+        "zy-b7-q26"
+      ],
+      "sortOrder": 98
+    },
+    {
+      "id": "method-99",
+      "title": "距离公式：点到直线与两平行线之间",
+      "tagline": "$d=\\dfrac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}$；平行线 $d=\\dfrac{|C_1-C_2|}{\\sqrt{A^2+B^2}}$",
+      "summary": "点 $P(x_0,y_0)$ 到 $Ax+By+C=0$ 的距离 $d=\\dfrac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}$。两平行线间距离：先把 $x$、$y$ 的系数化成一致，再用 $d=\\dfrac{|C_1-C_2|}{\\sqrt{A^2+B^2}}$。“直线被两条平行线截得定长线段”：设线段长 $L$、两平行线间距离 $d$，则 $\\sin\\varphi=\\dfrac{d}{L}$（$\\varphi$ 是截线与平行线的夹角），据此求斜率。",
+      "steps": [
+        "确认直线是一般式，套公式前先看 $A^2+B^2$",
+        "平行线距离：先把系数化一致",
+        "截线段问题：画图，$d$、$L$、$\\varphi$ 构成直角三角形，$\\sin\\varphi=\\dfrac{d}{L}$",
+        "由夹角 $\\varphi$ 用 $\\tan\\varphi=\\left|\\dfrac{k-k_1}{1+k_1k_2}\\right|$ 解出斜率，注意两解"
+      ],
+      "formulas": [
+        {
+          "latex": "d=\\dfrac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}",
+          "caption": "点到直线的距离"
+        },
+        {
+          "latex": "d=\\dfrac{|C_1-C_2|}{\\sqrt{A^2+B^2}}",
+          "caption": "平行线间距离"
+        }
+      ],
+      "exampleMd": "例：$3x+4y-7=0$ 与 $3x+4y+8=0$ 距离 $3$；过 $A(3,3)$ 被它们截得 $3\\sqrt2$：$\\sin\\varphi=\\dfrac{3}{3\\sqrt2}$ 得 $\\varphi=45^\\circ$，解 $\\tan\\varphi=1$ 得 $k=\\dfrac17$ 或 $k=-7$，直线为 $x-7y+18=0$ 或 $7x+y-24=0$。",
+      "pitfallMd": "平行线距离公式前未把系数化一致；被截线段题里的角是“截线与平行线的夹角”而不是“与坐标轴的夹角”；夹角公式解出的两个解要检验。",
+      "questionIds": [
+        "zy-b7-q27",
+        "zy-b7-q28",
+        "zy-b7-q29"
+      ],
+      "sortOrder": 99
+    },
+    {
+      "id": "method-100",
+      "title": "对称问题：点、直线、光线与“距离和最小”",
+      "tagline": "垂直 + 中点在轴上；光反射求对称点，距离和最值用将军饮马",
+      "summary": "点 $P(x_0,y_0)$ 关于 $Ax+By+C=0$ 的对称点：令 $t=\\dfrac{Ax_0+By_0+C}{A^2+B^2}$，对称点为 $(x_0-2At,\\ y_0-2Bt)$。直线关于直线对称：在已知直线上取两点（或取交点加一点），分别求对称点再连线。光线反射：反射光线时用“像点”代替；求 $|PA|+|PB|$ 最小（$P$ 在定直线上）用将军饮马：作 $A$ 关于动点所在直线的对称点 $A^{\\prime}$，$|A^{\\prime}B|$ 就是最小值。",
+      "steps": [
+        "点关于线对称：列“垂直”和“中点在线上”两个方程，或直接用 $t$ 公式",
+        "直线关于线对称：取两点的对称点（有交点时取交点+一点更快）",
+        "光线问题：反射光线的反向延长线过 A 的像点，入射光线过像点与 B 的连线",
+        "距离和最值：作对称点，连线段，求交点得动点坐标"
+      ],
+      "formulas": [
+        {
+          "latex": "x^{\\prime}=x_0-2At,\\ \\ y^{\\prime}=y_0-2Bt,\\ \\ t=\\dfrac{Ax_0+By_0+C}{A^2+B^2}",
+          "caption": "点关于直线对称"
+        },
+        {
+          "latex": "|PA|+|PB|\\ \\ge\\ |A^{\\prime}B|",
+          "caption": "将军饮马"
+        }
+      ],
+      "exampleMd": "例：$A(4,-1)$ 关于 $x-y-1=0$ 的对称点为 $A^{\\prime}(0,3)$，$|A^{\\prime}B|=\\sqrt{65}$ 为最小值，$P\\left(\\dfrac{32}{9},\\dfrac{23}{9}\\right)$；$x-y-2=0$ 关于 $3x-y+3=0$ 的对称直线为 $7x+y+22=0$。",
+      "pitfallMd": "对称点公式里的系数 $2$ 别丢；求对称直线只取一个点不够（需两点或交点+一点）；“距离和最小”作对称点，“距离差最大”不作对称（延长线）。",
+      "questionIds": [
+        "zy-b7-q30",
+        "zy-b7-q31",
+        "zy-b7-q32",
+        "zy-b7-q39"
+      ],
+      "sortOrder": 100
+    },
+    {
+      "id": "method-101",
+      "title": "直线系、过定点与线性规划",
+      "tagline": "按参数整理求定点；线性规划在顶点处取最值",
+      "summary": "过定点：把含参数的直线方程按参数 $m$ 整理成 $A(m)x+B(m)y+C(m)=0$ 的形式，令含 $m$ 的系数与常数部分分别为 $0$，解出的点即定点。线性规划：① 画每条边界直线（注意实虚与方向，常取原点代入检验）；② 求交点得可行域顶点；③ 把 $z=ax+by$ 化成斜率为 $-\\dfrac ab$ 的平行线看截距，或把顶点直接代入比较。",
+      "steps": [
+        "定点题：按参数整理、系数分别设为零、解方程组",
+        "线性规划：逐条画边界，取原点检验在哪一侧，标出可行域",
+        "求所有顶点坐标（把边界方程两两联立求解）",
+        "把顶点代入目标函数比较，或画平行线族看截距"
+      ],
+      "formulas": [
+        {
+          "latex": "(2m+1)x+(m+1)y-7m-4=m(2x+y-7)+(x+y-4)=0",
+          "caption": "按参数整理"
+        },
+        {
+          "latex": "z=ax+by\\ \\text{在可行域的顶点处取最值}",
+          "caption": "最优解在顶点"
+        }
+      ],
+      "exampleMd": "例：约束 $x+y+1\\ge0$、$2x-y+2\\ge0$、$4x+y-4\\le0$，顶点 $(-1,0)$、$\\left(\\dfrac13,\\dfrac83\\right)$、$\\left(\\dfrac53,-\\dfrac83\\right)$，$z=x+2y$ 的最大值为 $\\dfrac{17}{3}$。",
+      "pitfallMd": "画边界时把“实线/虚线”和“取哪一侧”弄错；目标函数清成“截距”时 $b$ 的符号决定最大最小；顶点坐标算错（联立方程粗心）。",
+      "questionIds": [
+        "zy-b7-q33",
+        "zy-b7-q34"
+      ],
+      "sortOrder": 101
+    }
+  ]
+}
