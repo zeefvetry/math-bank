@@ -1,0 +1,678 @@
+{
+  "source": "H:\\wky\\wky2025\\高中资料202503\\【数学】状元笔记.pdf.pdf",
+  "batch": 1,
+  "pages": "1-25",
+  "questions": [
+    {
+      "id": "zy-b1-q01",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "解不等式 $\\sin x>\\dfrac{1}{2}$。![单位圆解 sin x > 1/2](/api/media/questions/b1a00101-0000-4000-8000-000000000001.png)",
+      "optionsJson": null,
+      "answer": "$x\\in\\left(2k\\pi+\\dfrac{\\pi}{6},,2k\\pi+\\dfrac{5\\pi}{6}\\right),\\ k\\in\\mathbb{Z}$",
+      "solutionMd": "在单位圆上作直线 $y=\\dfrac{1}{2}$，与单位圆交于 $\\left(\\dfrac{\\sqrt3}{2},\\dfrac12\\right)$、$\\left(-\\dfrac{\\sqrt3}{2},\\dfrac12\\right)$，对应终边角为 $\\dfrac{\\pi}{6}$、$\\dfrac{5\\pi}{6}$。$\\sin x$ 为终边上点的纵坐标，取上半圆弧（不含端点），故 $2k\\pi+\\dfrac{\\pi}{6}<x<2k\\pi+\\dfrac{5\\pi}{6}$，$k\\in\\mathbb{Z}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "三角不等式",
+        "单位圆"
+      ]
+    },
+    {
+      "id": "zy-b1-q02",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "解不等式 $\\cos x\\leq\\dfrac{\\sqrt{3}}{2}$。![单位圆解 cos x ≤ √3/2](/api/media/questions/b1a00102-0000-4000-8000-000000000002.png)",
+      "optionsJson": null,
+      "answer": "$x\\in\\left[2k\\pi+\\dfrac{\\pi}{6},,2k\\pi+\\dfrac{11\\pi}{6}\\right],\\ k\\in\\mathbb{Z}$",
+      "solutionMd": "在单位圆上作直线 $x=\\dfrac{\\sqrt3}{2}$，交点对应终边角为 $\\dfrac{\\pi}{6}$ 与 $\\dfrac{11\\pi}{6}$。$\\cos x$ 为横坐标，要求横坐标不超过 $\\dfrac{\\sqrt3}{2}$，取左侧大圆弧（含端点），故 $2k\\pi+\\dfrac{\\pi}{6}\\leq x\\leq 2k\\pi+\\dfrac{11\\pi}{6}$，$k\\in\\mathbb{Z}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "三角不等式",
+        "单位圆"
+      ]
+    },
+    {
+      "id": "zy-b1-q03",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "解不等式 $-\\dfrac{\\sqrt{3}}{2}\\leq\\cos x\\leq\\dfrac{1}{2}$。![单位圆解 -√3/2 ≤ cos x ≤ 1/2](/api/media/questions/b1a00103-0000-4000-8000-000000000003.png)",
+      "optionsJson": null,
+      "answer": "$x\\in\\left[2k\\pi+\\dfrac{\\pi}{3},2k\\pi+\\dfrac{5\\pi}{6}\\right]\\cup\\left[2k\\pi+\\dfrac{7\\pi}{6},2k\\pi+\\dfrac{5\\pi}{3}\\right],\\ k\\in\\mathbb{Z}$",
+      "solutionMd": "作两条竖线 $x=\\dfrac{1}{2}$ 与 $x=-\\dfrac{\\sqrt3}{2}$，所夹竖直带状区域与单位圆交于两段弧，端点角依次为 $\\dfrac{\\pi}{3}$、$\\dfrac{5\\pi}{6}$、$\\dfrac{7\\pi}{6}$、$\\dfrac{5\\pi}{3}$。由 $\\cos x$ 为横坐标，取这两段弧（含端点），再加周期 $2k\\pi$ 即得解集。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "三角不等式",
+        "单位圆"
+      ]
+    },
+    {
+      "id": "zy-b1-q04",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=\\lg(\\sin x+\\cos x)$ 的单调递增区间。",
+      "optionsJson": null,
+      "answer": "$\\left(2k\\pi-\\dfrac{\\pi}{4},,2k\\pi+\\dfrac{\\pi}{4}\\right],\\ k\\in\\mathbb{Z}$",
+      "solutionMd": "先求定义域：$\\sin x+\\cos x=\\sqrt2\\sin\\left(x+\\dfrac{\\pi}{4}\\right)>0$，得 $2k\\pi-\\dfrac{\\pi}{4}<x<2k\\pi+\\dfrac{3\\pi}{4}$。外层 $\\lg u$ 递增，故只需内层 $\\sqrt2\\sin\\left(x+\\dfrac{\\pi}{4}\\right)$ 在定义域内递增，即 $2k\\pi-\\dfrac{\\pi}{2}<x+\\dfrac{\\pi}{4}\\leq 2k\\pi+\\dfrac{\\pi}{2}$。与定义域取交集得 $\\left(2k\\pi-\\dfrac{\\pi}{4},,2k\\pi+\\dfrac{\\pi}{4}\\right]$。左端点使真数为 $0$，不能取到。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "复合函数",
+        "单调区间",
+        "定义域"
+      ]
+    },
+    {
+      "id": "zy-b1-q05",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=\\sin(\\cos x)$ 的单调递增区间。",
+      "optionsJson": null,
+      "answer": "$[(2k-1)\\pi,\\,2k\\pi],\\ k\\in\\mathbb{Z}$",
+      "solutionMd": "内层 $u=\\cos x\\in[-1,1]$，而 $[-1,1]\\subset\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]$，故外层 $y=\\sin u$ 在 $[-1,1]$ 上单调递增。由同增异减，原函数的增区间即 $\\cos x$ 的增区间：$[2k\\pi-\\pi,\\,2k\\pi]=[(2k-1)\\pi,\\,2k\\pi]$，$k\\in\\mathbb{Z}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "复合函数",
+        "单调性",
+        "同增异减"
+      ]
+    },
+    {
+      "id": "zy-b1-q06",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "用五点法作出 $y=2\\sin\\left(2x+\\dfrac{\\pi}{3}\\right)$ 在一个周期内的简图，并写出五个关键点的坐标。![五点法作 y=2sin(2x+π/3) 图象](/api/media/questions/b1a00105-0000-4000-8000-000000000005.png)",
+      "optionsJson": null,
+      "answer": "关键点：$\\left(-\\dfrac{\\pi}{6},0\\right)$、$\\left(\\dfrac{\\pi}{12},2\\right)$、$\\left(\\dfrac{\\pi}{3},0\\right)$、$\\left(\\dfrac{7\\pi}{12},-2\\right)$、$\\left(\\dfrac{5\\pi}{6},0\\right)$",
+      "solutionMd": "令 $X=2x+\\dfrac{\\pi}{3}$，依次取 $X=0,\\dfrac{\\pi}{2},\\pi,\\dfrac{3\\pi}{2},2\\pi$，由 $x=\\dfrac{X-\\frac{\\pi}{3}}{2}$ 解得 $x=-\\dfrac{\\pi}{6},\\dfrac{\\pi}{12},\\dfrac{\\pi}{3},\\dfrac{7\\pi}{12},\\dfrac{5\\pi}{6}$，对应 $y=0,2,0,-2,0$。在同一坐标系中描出这五点并用光滑曲线顺次连接，即得到一个周期 $T=\\dfrac{2\\pi}{2}=\\pi$ 的简图。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "五点法",
+        "图象变换"
+      ]
+    },
+    {
+      "id": "zy-b1-q07",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知函数 $y=A\\sin(\\omega x+\\varphi)$（$A>0,\\omega>0,|\\varphi|<\\dfrac{\\pi}{2}$）在 $y$ 轴右侧的第一个最高点为 $M(2,2\\sqrt2)$，与 $x$ 轴在原点右侧的第一个交点为 $N(6,0)$，求其解析式。",
+      "optionsJson": null,
+      "answer": "$y=2\\sqrt2\\sin\\left(\\dfrac{\\pi}{8}x+\\dfrac{\\pi}{4}\\right)$",
+      "solutionMd": "由最高点纵坐标得 $A=2\\sqrt2$。从最高点 $M$ 到其后第一个零点 $N$ 的水平距离为 $\\dfrac{T}{4}=6-2=4$，故 $T=16$，$\\omega=\\dfrac{2\\pi}{16}=\\dfrac{\\pi}{8}$。把 $M(2,2\\sqrt2)$ 代入得 $\\dfrac{\\pi}{8}\\times2+\\varphi=\\dfrac{\\pi}{2}+2k\\pi$，即 $\\varphi=\\dfrac{\\pi}{4}+2k\\pi$；由 $|\\varphi|<\\dfrac{\\pi}{2}$ 取 $\\varphi=\\dfrac{\\pi}{4}$。故 $y=2\\sqrt2\\sin\\left(\\dfrac{\\pi}{8}x+\\dfrac{\\pi}{4}\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "由图象求解析式",
+        "五点法"
+      ]
+    },
+    {
+      "id": "zy-b1-q08",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知函数 $y=A\\tan(\\omega x+\\varphi)$（$A>0,\\omega>0,|\\varphi|<\\dfrac{\\pi}{2}$）与 $x$ 轴相邻的两个交点为 $\\left(\\dfrac{\\pi}{6},0\\right)$ 和 $\\left(\\dfrac{5\\pi}{6},0\\right)$，且图象过点 $(0,-3)$，求其解析式。",
+      "optionsJson": null,
+      "answer": "$y=3\\tan\\left(\\dfrac{3}{2}x-\\dfrac{\\pi}{4}\\right)$",
+      "solutionMd": "正切函数相邻两零点间距即周期：$T=\\dfrac{5\\pi}{6}-\\dfrac{\\pi}{6}=\\dfrac{2\\pi}{3}=\\dfrac{\\pi}{\\omega}$，故 $\\omega=\\dfrac{3}{2}$。由 $\\left(\\dfrac{\\pi}{6},0\\right)$ 得 $\\dfrac{3}{2}\\times\\dfrac{\\pi}{6}+\\varphi=k\\pi$，即 $\\varphi=-\\dfrac{\\pi}{4}+k\\pi$，结合 $|\\varphi|<\\dfrac{\\pi}{2}$ 取 $\\varphi=-\\dfrac{\\pi}{4}$。代入 $(0,-3)$：$A\\tan\\left(-\\dfrac{\\pi}{4}\\right)=-A=-3$，得 $A=3$。故 $y=3\\tan\\left(\\dfrac{3}{2}x-\\dfrac{\\pi}{4}\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "正切函数",
+        "由图象求解析式"
+      ]
+    },
+    {
+      "id": "zy-b1-q09",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "challenge",
+      "stemMd": "已知 $\\omega>0$，函数 $y=\\sin\\omega x$ 在区间 $[0,1]$ 上恰好有 $3$ 个最大值点和 $3$ 个最小值点，求 $\\omega$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{11\\pi}{2}\\leq\\omega<\\dfrac{13\\pi}{2}$",
+      "solutionMd": "最大值点满足 $\\omega x=\\dfrac{\\pi}{2}+2k\\pi$，即 $x=\\dfrac{\\frac{\\pi}{2}+2k\\pi}{\\omega}$；恰有 $3$ 个最大值点要求第 $3$ 个（$k=2$）不超过 $1$，第 $4$ 个（$k=3$）大于 $1$，故 $\\dfrac{9\\pi}{2}\\leq\\omega<\\dfrac{13\\pi}{2}$。最小值点满足 $x=\\dfrac{\\frac{3\\pi}{2}+2k\\pi}{\\omega}$；恰有 $3$ 个最小值点同理得 $\\dfrac{11\\pi}{2}\\leq\\omega<\\dfrac{15\\pi}{2}$。两条件取交集得 $\\dfrac{11\\pi}{2}\\leq\\omega<\\dfrac{13\\pi}{2}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "周期参数",
+        "极值点个数"
+      ]
+    },
+    {
+      "id": "zy-b1-q10",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "challenge",
+      "stemMd": "已知 $\\omega>0$，函数 $y=\\sin\\omega x$ 在区间 $[0,1]$ 上至少有 $3$ 个最大值点，求 $\\omega$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$\\omega\\geq\\dfrac{9\\pi}{2}$",
+      "solutionMd": "最大值点为 $x=\\dfrac{\\frac{\\pi}{2}+2k\\pi}{\\omega}$（$k=0,1,2,\\dots$）。至少有 $3$ 个最大值点等价于第 $3$ 个最大值点（$k=2$）落在 $[0,1]$ 内：$\\dfrac{\\frac{\\pi}{2}+4\\pi}{\\omega}=\\dfrac{9\\pi}{2\\omega}\\leq 1$，解得 $\\omega\\geq\\dfrac{9\\pi}{2}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "周期参数",
+        "极值点个数"
+      ]
+    },
+    {
+      "id": "zy-b1-q11",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $f(x)=\\sin 2x-2\\sin^2 x$ 的最小正周期、最大值与最小值，并写出取得最值时 $x$ 的集合。",
+      "optionsJson": null,
+      "answer": "最小正周期 $T=\\pi$；最大值 $\\sqrt2-1$（$x=\\dfrac{\\pi}{8}+k\\pi$）；最小值 $-\\sqrt2-1$（$x=\\dfrac{5\\pi}{8}+k\\pi$），$k\\in\\mathbb{Z}$",
+      "solutionMd": "由降幂公式 $2\\sin^2x=1-\\cos 2x$，得 $f(x)=\\sin 2x+\\cos 2x-1=\\sqrt2\\sin\\left(2x+\\dfrac{\\pi}{4}\\right)-1$。故最小正周期 $T=\\dfrac{2\\pi}{2}=\\pi$。当 $2x+\\dfrac{\\pi}{4}=\\dfrac{\\pi}{2}+2k\\pi$，即 $x=\\dfrac{\\pi}{8}+k\\pi$ 时取最大值 $\\sqrt2-1$；当 $2x+\\dfrac{\\pi}{4}=\\dfrac{3\\pi}{2}+2k\\pi$，即 $x=\\dfrac{5\\pi}{8}+k\\pi$ 时取最小值 $-\\sqrt2-1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "降幂公式",
+        "辅助角",
+        "最值"
+      ]
+    },
+    {
+      "id": "zy-b1-q12",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知函数 $f(x)=2\\sin^2\\left(\\dfrac{\\pi}{4}+x\\right)-\\sqrt3\\cos 2x$，$x\\in\\left[\\dfrac{\\pi}{4},\\dfrac{\\pi}{2}\\right]$。（1）求 $f(x)$ 的最值；（2）若 $|f(x)-m|<2$ 对一切 $x\\in\\left[\\dfrac{\\pi}{4},\\dfrac{\\pi}{2}\\right]$ 恒成立，求实数 $m$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "（1）最小值 $2$，最大值 $3$；（2）$1<m<4$",
+      "solutionMd": "（1）$2\\sin^2\\left(\\dfrac{\\pi}{4}+x\\right)=1-\\cos\\left(\\dfrac{\\pi}{2}+2x\\right)=1+\\sin 2x$，故 $f(x)=1+\\sin 2x-\\sqrt3\\cos 2x=1+2\\sin\\left(2x-\\dfrac{\\pi}{3}\\right)$。由 $x\\in\\left[\\dfrac{\\pi}{4},\\dfrac{\\pi}{2}\\right]$ 得 $2x-\\dfrac{\\pi}{3}\\in\\left[\\dfrac{\\pi}{6},\\dfrac{2\\pi}{3}\\right]$，故 $\\sin\\left(2x-\\dfrac{\\pi}{3}\\right)\\in\\left[\\dfrac{1}{2},1\\right]$，从而 $f(x)\\in[2,3]$。\n（2）$|f(x)-m|<2$ 恒成立等价于对一切 $x$ 有 $f(x)-2<m<f(x)+2$，故需 $m>f_{\\max}-2=1$ 且 $m<f_{\\min}+2=4$，即 $1<m<4$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "辅助角",
+        "闭区间最值",
+        "恒成立"
+      ]
+    },
+    {
+      "id": "zy-b1-q13",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "求函数 $y=\\cos x+\\sqrt3\\sin x$ 在区间 $\\left[\\dfrac{\\pi}{6},\\dfrac{2\\pi}{3}\\right]$ 上的最大值与最小值。",
+      "optionsJson": null,
+      "answer": "最大值 $2$，最小值 $1$",
+      "solutionMd": "由辅助角公式 $y=2\\sin\\left(x+\\dfrac{\\pi}{6}\\right)$。由 $x\\in\\left[\\dfrac{\\pi}{6},\\dfrac{2\\pi}{3}\\right]$ 得 $x+\\dfrac{\\pi}{6}\\in\\left[\\dfrac{\\pi}{3},\\dfrac{5\\pi}{6}\\right]$：当 $x+\\dfrac{\\pi}{6}=\\dfrac{\\pi}{2}$ 时取最大值 $2$；区间右端点 $\\sin\\dfrac{5\\pi}{6}=\\dfrac12$ 小于左端点 $\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$，故在 $x=\\dfrac{2\\pi}{3}$ 处取最小值 $2\\times\\dfrac12=1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "辅助角",
+        "闭区间最值"
+      ]
+    },
+    {
+      "id": "zy-b1-q14",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "basic",
+      "stemMd": "求函数 $y=\\sin^2 x-\\sin x+1$ 的值域。",
+      "optionsJson": null,
+      "answer": "$\\left[\\dfrac{3}{4},\\,3\\right]$",
+      "solutionMd": "令 $t=\\sin x$，则 $t\\in[-1,1]$，且 $y=t^2-t+1=\\left(t-\\dfrac{1}{2}\\right)^2+\\dfrac{3}{4}$。抛物线开口向上，对称轴 $t=\\dfrac12\\in[-1,1]$，故最小值为 $y\\left(\\dfrac12\\right)=\\dfrac34$；比较端点 $y(-1)=3$、$y(1)=1$，最大值为 $3$。故值域为 $\\left[\\dfrac34,3\\right]$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "换元法",
+        "二次函数",
+        "值域"
+      ]
+    },
+    {
+      "id": "zy-b1-q15",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=2-4\\sin x-\\cos 2x$ 的最大值与最小值。",
+      "optionsJson": null,
+      "answer": "最大值 $7$，最小值 $-1$",
+      "solutionMd": "由 $\\cos 2x=1-2\\sin^2x$，令 $t=\\sin x\\in[-1,1]$，得 $y=2-4t-(1-2t^2)=2t^2-4t+1=2(t-1)^2-1$。在 $[-1,1]$ 上该二次函数单调递减，故 $t=1$ 时取最小值 $-1$，$t=-1$ 时取最大值 $2\\times4-1=7$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "二倍角",
+        "换元法",
+        "最值"
+      ]
+    },
+    {
+      "id": "zy-b1-q16",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "求函数 $y=\\sin x+\\cos x+\\sin x\\cos x$ 的最值。",
+      "optionsJson": null,
+      "answer": "最小值 $-1$，最大值 $\\sqrt2+\\dfrac{1}{2}$",
+      "solutionMd": "令 $t=\\sin x+\\cos x=\\sqrt2\\sin\\left(x+\\dfrac{\\pi}{4}\\right)$，则 $t\\in[-\\sqrt2,\\sqrt2]$，且 $t^2=1+2\\sin x\\cos x$，即 $\\sin x\\cos x=\\dfrac{t^2-1}{2}$。于是 $y=t+\\dfrac{t^2-1}{2}=\\dfrac{1}{2}(t+1)^2-1$。当 $t=-1$ 时取最小值 $-1$；当 $t=\\sqrt2$ 时取最大值 $\\dfrac{1}{2}(\\sqrt2+1)^2-1=\\sqrt2+\\dfrac{1}{2}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "换元法",
+        "和积转换",
+        "最值"
+      ]
+    },
+    {
+      "id": "zy-b1-q17",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "求函数 $y=\\dfrac{\\sin^2 x-5\\sin x+7}{3-\\sin x}$ 的最大值与最小值。",
+      "optionsJson": null,
+      "answer": "最小值 $\\dfrac{3}{2}$，最大值 $\\dfrac{13}{4}$",
+      "solutionMd": "令 $t=3-\\sin x$，由 $\\sin x\\in[-1,1]$ 得 $t\\in[2,4]$，且 $\\sin x=3-t$。分子 $\\sin^2x-5\\sin x+7=(3-t)^2-5(3-t)+7=t^2-t+1$，故 $y=\\dfrac{t^2-t+1}{t}=t+\\dfrac{1}{t}-1$。函数 $g(t)=t+\\dfrac1t-1$ 在 $[2,4]$ 上单调递增（因 $g'(t)=1-\\dfrac{1}{t^2}>0$），故 $y_{\\min}=g(2)=\\dfrac{3}{2}$，$y_{\\max}=g(4)=\\dfrac{13}{4}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "换元法",
+        "对勾函数",
+        "最值"
+      ]
+    },
+    {
+      "id": "zy-b1-q18",
+      "kpId": "kp-set",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "设集合 $A=\\{x\\mid ax^2-3x+2=0,\\ a\\in\\mathbb{R},\\ x\\in\\mathbb{R}\\}$，分别求满足下列条件的 $a$ 的取值范围：（1）$A=\\varnothing$；（2）$A$ 中只有一个元素；（3）$A$ 中至多有一个元素。",
+      "optionsJson": null,
+      "answer": "（1）$a>\\dfrac{9}{8}$；（2）$a=0$ 或 $a=\\dfrac{9}{8}$；（3）$a=0$ 或 $a\\geq\\dfrac{9}{8}$",
+      "solutionMd": "必须先讨论最高次系数 $a$ 是否为 $0$。\n（1）$a=0$ 时方程为 $-3x+2=0$，有解；$a\\ne0$ 时为一元二次方程，$A=\\varnothing$ 等价于 $\\Delta=9-8a<0$，即 $a>\\dfrac{9}{8}$。\n（2）$a=0$ 时恰有一根 $x=\\dfrac{2}{3}$；$a\\ne0$ 时 $\\Delta=0$ 即 $a=\\dfrac{9}{8}$。故 $a=0$ 或 $a=\\dfrac{9}{8}$。\n（3）至多一个元素 = 空集或一个元素：$a=0$，或 $a\\ne0$ 且 $\\Delta\\leq0$ 即 $a\\geq\\dfrac{9}{8}$。综上 $a=0$ 或 $a\\geq\\dfrac{9}{8}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "集合的代表元",
+        "空集",
+        "判别式"
+      ]
+    },
+    {
+      "id": "zy-b1-q19",
+      "kpId": "kp-set",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知集合 $A=\\{x\\mid 0<ax+1\\leq5\\}$，$B=\\left\\{x\\mid-\\dfrac{1}{2}<x\\leq2\\right\\}$，若 $A\\subseteq B$，求实数 $a$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$a\\geq 2$ 或 $a<-8$",
+      "solutionMd": "不等式 $0<ax+1\\leq5$ 等价于 $-1<ax\\leq4$。\n① $a>0$：$A=\\left(-\\dfrac{1}{a},\\dfrac{4}{a}\\right]$。由 $A\\subseteq B$ 需 $-\\dfrac{1}{a}\\geq-\\dfrac{1}{2}$ 且 $\\dfrac{4}{a}\\leq2$，两者都给出 $a\\geq2$。\n② $a<0$：$A=\\left[\\dfrac{4}{a},-\\dfrac{1}{a}\\right)$。需 $\\dfrac{4}{a}>-\\dfrac{1}{2}$（左端点可取到，而 $B$ 左端开）且 $-\\dfrac{1}{a}\\leq2$，解得 $a<-8$。\n③ $a=0$：$A=\\mathbb{R}$，不合题意。综上 $a\\geq2$ 或 $a<-8$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "含参集合",
+        "子集",
+        "端点开闭"
+      ]
+    },
+    {
+      "id": "zy-b1-q20",
+      "kpId": "kp-set",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知 $p:|4x-3|\\leq1$，$q:x^2-(2a+1)x+a(a+1)\\leq0$。若 $\\neg p$ 是 $\\neg q$ 的必要不充分条件，求实数 $a$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$0\\leq a\\leq\\dfrac{1}{2}$",
+      "solutionMd": "由 $p$ 得 $A=\\left[\\dfrac{1}{2},1\\right]$；由 $q$ 得 $(x-a)(x-a-1)\\leq0$，即 $B=[a,a+1]$。$\\neg p$ 是 $\\neg q$ 的必要不充分条件，即 $\\neg q\\Rightarrow\\neg p$ 且 $\\neg p\\nRightarrow\\neg q$，等价于 $B^{\\mathrm{c}}\\subsetneqq A^{\\mathrm{c}}$，即 $A\\subsetneqq B$。因此需 $a\\leq\\dfrac{1}{2}$ 且 $a+1\\geq1$，即 $0\\leq a\\leq\\dfrac{1}{2}$；又 $|A|=\\dfrac12<1=|B|$，真包含自动成立。故 $0\\leq a\\leq\\dfrac{1}{2}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "充分必要条件",
+        "四种命题",
+        "补集"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-14",
+      "title": "三角函数公式体系 · 恒等变换速查",
+      "tagline": "同角 · 和差 · 二倍角 · 三倍角 · 降幂 · 半角",
+      "summary": "三角恒等变换的关键是把不同角、不同名函数统一到同一种结构：先用和差角与二倍角展开，再用降幂消去平方，最后用辅助角合并。整理自《状元笔记》第 1–2 页。",
+      "steps": [
+        "先观察角的关系：$\\alpha\\pm\\beta$、$2\\alpha$、$\\dfrac{\\alpha}{2}$、$\\dfrac{\\pi}{2}\\pm\\alpha$ 等，把“已知角”与“目标角”对齐。",
+        "见到 $\\sin^2\\alpha$、$\\cos^2\\alpha$ 优先用降幂公式化为一次式，便于合并与求最值。",
+        "见到 $\\sin\\alpha\\cos\\alpha$ 用二倍角公式 $\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha$ 收拢。",
+        "同角关系用于正余弦互化；含 $\\tan$ 的分式先化弦，有时更简洁。",
+        "最后用 $a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi)$ 合并成一个三角函数，再研究性质。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\sin^2\\alpha+\\cos^2\\alpha=1,\\qquad \\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}",
+          "caption": "同角三角函数基本关系"
+        },
+        {
+          "latex": "\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta",
+          "caption": "正弦和差角公式"
+        },
+        {
+          "latex": "\\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta",
+          "caption": "余弦和差角公式（符号相反）"
+        },
+        {
+          "latex": "\\tan(\\alpha\\pm\\beta)=\\frac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}",
+          "caption": "正切和差角公式"
+        },
+        {
+          "latex": "\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha,\\qquad \\cos2\\alpha=\\cos^2\\alpha-\\sin^2\\alpha=1-2\\sin^2\\alpha=2\\cos^2\\alpha-1",
+          "caption": "二倍角公式"
+        },
+        {
+          "latex": "\\tan2\\alpha=\\frac{2\\tan\\alpha}{1-\\tan^2\\alpha}",
+          "caption": "正切二倍角公式"
+        },
+        {
+          "latex": "\\sin3\\alpha=3\\sin\\alpha-4\\sin^3\\alpha,\\qquad \\cos3\\alpha=4\\cos^3\\alpha-3\\cos\\alpha",
+          "caption": "三倍角公式"
+        },
+        {
+          "latex": "\\sin^2\\alpha=\\frac{1-\\cos2\\alpha}{2},\\qquad \\cos^2\\alpha=\\frac{1+\\cos2\\alpha}{2}",
+          "caption": "降幂（半角）公式"
+        },
+        {
+          "latex": "\\tan\\frac{\\alpha}{2}=\\frac{\\sin\\alpha}{1+\\cos\\alpha}=\\frac{1-\\cos\\alpha}{\\sin\\alpha}",
+          "caption": "万能公式的基础：半角正切"
+        }
+      ],
+      "exampleMd": "化简 $f(x)=\\sin 2x-2\\sin^2 x$：由降幂公式 $2\\sin^2x=1-\\cos2x$，得 $f(x)=\\sin2x+\\cos2x-1=\\sqrt2\\sin\\left(2x+\\dfrac{\\pi}{4}\\right)-1$，周期为 $\\pi$，最大值为 $\\sqrt2-1$。",
+      "pitfallMd": "余弦和差角公式中 $\\mp$ 与 $\\pm$ 符号相反，最容易记错；用 $\\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}$ 时须保证 $\\cos\\alpha\\ne0$；万能代换会缩小定义域，使用前要检查分母是否为零。",
+      "questionIds": [
+        "trig-01",
+        "trig-02",
+        "zy-b1-q11",
+        "zy-b1-q14",
+        "zy-b1-q15"
+      ],
+      "sortOrder": 14
+    },
+    {
+      "id": "method-15",
+      "title": "三角函数图象与性质 · 单位圆解不等式",
+      "tagline": "正弦 / 余弦 / 正切对照 + 三角不等式",
+      "summary": "把三个基本三角函数的定义域、值域、周期性、奇偶性与单调区间列成对照表，再用单位圆或图象写出三角不等式的解集，比死记结论更稳。整理自《状元笔记》第 2–3 页。",
+      "steps": [
+        "先按 $y=\\sin x$、$y=\\cos x$、$y=\\tan x$ 分别记牢定义域、值域、最小正周期与奇偶性。",
+        "求单调区间时先写一个最小正周期内的区间，再整体加上周期（正弦、余弦加 $2k\\pi$，正切加 $k\\pi$）。",
+        "解 $\\sin x>a$ 或 $\\cos x>a$ 时，在单位圆上作水平线 $y=a$ 或竖直线 $x=a$，按“纵坐标 / 横坐标”读出对应弧段。",
+        "注意不等号是否带等号：取等时端点写成闭区间，不取等时写开区间。",
+        "最后加 $2k\\pi$（$k\\in\\mathbb{Z}$）写出全部解集，并核对端点是否重复或遗漏。"
+      ],
+      "formulas": [
+        {
+          "latex": "y=\\sin x:\\quad \\mathbb{R}\\to[-1,1],\\quad T=2\\pi,\\quad \\text{奇函数}",
+          "caption": "正弦函数：增区间 $[-\\frac\\pi2+2k\\pi,\\frac\\pi2+2k\\pi]$"
+        },
+        {
+          "latex": "y=\\cos x:\\quad \\mathbb{R}\\to[-1,1],\\quad T=2\\pi,\\quad \\text{偶函数}",
+          "caption": "余弦函数：增区间 $[-\\pi+2k\\pi,2k\\pi]$"
+        },
+        {
+          "latex": "y=\\tan x:\\quad x\\ne\\frac\\pi2+k\\pi,\\quad T=\\pi,\\quad \\text{奇函数}",
+          "caption": "正切函数：增区间 $(-\\frac\\pi2+k\\pi,\\frac\\pi2+k\\pi)$"
+        },
+        {
+          "latex": "\\sin x>\\frac12\\iff 2k\\pi+\\frac\\pi6<x<2k\\pi+\\frac{5\\pi}6",
+          "caption": "单位圆：读纵坐标"
+        },
+        {
+          "latex": "\\cos x\\leq\\frac{\\sqrt3}{2}\\iff 2k\\pi+\\frac\\pi6\\leq x\\leq 2k\\pi+\\frac{11\\pi}6",
+          "caption": "单位圆：读横坐标"
+        }
+      ],
+      "exampleMd": "![正弦、余弦、正切函数图象](/api/media/questions/b1a00104-0000-4000-8000-000000000004.png)\n\n解 $-\\dfrac{\\sqrt3}{2}\\leq\\cos x\\leq\\dfrac12$：作竖线 $x=\\dfrac12$ 与 $x=-\\dfrac{\\sqrt3}{2}$，两线之间夹出的两段圆弧对应 $\\left[\\dfrac{\\pi}{3},\\dfrac{5\\pi}{6}\\right]$ 与 $\\left[\\dfrac{7\\pi}{6},\\dfrac{5\\pi}{3}\\right]$，各加 $2k\\pi$ 即得解集。",
+      "pitfallMd": "正切函数的定义域要排除 $x=\\dfrac{\\pi}{2}+k\\pi$，它的每个分支都是递增的，但不能说“在整个定义域上单调递增”；单位圆解不等式时 $\\sin x$ 对应纵坐标、$\\cos x$ 对应横坐标，不要弄反；复合函数还要先保证定义域（如 $\\lg(\\sin x+\\cos x)$ 要求真数大于 $0$）。",
+      "questionIds": [
+        "trig-02",
+        "trig-04",
+        "zy-b1-q01",
+        "zy-b1-q02",
+        "zy-b1-q03",
+        "zy-b1-q04"
+      ],
+      "sortOrder": 15
+    },
+    {
+      "id": "method-16",
+      "title": "三角函数图象变换与五点法作图",
+      "tagline": "平移 · 伸缩 · 五点定形",
+      "summary": "从 $y=\\sin x$ 出发，按“相位平移 → 周期伸缩 → 振幅伸缩 → 上下平移”的顺序得到 $y=A\\sin(\\omega x+\\varphi)+h$；作图只需令整体角依次取五个特殊值。整理自《状元笔记》第 4–8 页。",
+      "steps": [
+        "先化为标准形 $y=A\\sin(\\omega x+\\varphi)+h$（$A>0,\\omega>0$），明确振幅 $A$、角频率 $\\omega$、初相 $\\varphi$ 与中线 $h$。",
+        "令 $X=\\omega x+\\varphi$，依次取 $X=0,\\dfrac{\\pi}{2},\\pi,\\dfrac{3\\pi}{2},2\\pi$，由 $x=\\dfrac{X-\\varphi}{\\omega}$ 算出五个横坐标。",
+        "把五个横坐标代入得 $y=h,\\,h+A,\\,h,\\,h-A,\\,h$，描点后用光滑曲线顺次连接。",
+        "图象变换顺序：左加右减只针对 $x$ 本身；先平移 $\\varphi$ 再缩 $\\omega$ 与先缩 $\\omega$ 再平移 $\\dfrac{\\varphi}{\\omega}$ 的平移量不同，务必分清。",
+        "涉及 $|sin x|$、$\\sin x+2|\\sin x|$ 等含绝对值的函数，按正负分段作图再叠加。"
+      ],
+      "formulas": [
+        {
+          "latex": "y=\\sin x\\to y=\\sin(x+\\varphi)\\to y=\\sin(\\omega x+\\varphi)\\to y=A\\sin(\\omega x+\\varphi)\\to y=A\\sin(\\omega x+\\varphi)+h",
+          "caption": "四步图象变换"
+        },
+        {
+          "latex": "X=0,\\ \\frac\\pi2,\\ \\pi,\\ \\frac{3\\pi}2,\\ 2\\pi",
+          "caption": "五点法取的整体角"
+        },
+        {
+          "latex": "x=\\frac{X-\\varphi}{\\omega},\\qquad T=\\frac{2\\pi}{\\omega}",
+          "caption": "由整体角反解横坐标与周期"
+        },
+        {
+          "latex": "\\sin(\\omega x+\\varphi)=0\\iff \\omega x+\\varphi=k\\pi",
+          "caption": "与 $x$ 轴交点（零点）条件"
+        }
+      ],
+      "exampleMd": "![五点法作 y=2sin(2x+π/3) 图象](/api/media/questions/b1a00105-0000-4000-8000-000000000005.png)\n\n作 $y=2\\sin\\left(2x+\\dfrac{\\pi}{3}\\right)$：令 $X=2x+\\dfrac{\\pi}{3}$ 取 $0,\\dfrac{\\pi}{2},\\pi,\\dfrac{3\\pi}{2},2\\pi$，得五点 $\\left(-\\dfrac{\\pi}{6},0\\right)$、$\\left(\\dfrac{\\pi}{12},2\\right)$、$\\left(\\dfrac{\\pi}{3},0\\right)$、$\\left(\\dfrac{7\\pi}{12},-2\\right)$、$\\left(\\dfrac{5\\pi}{6},0\\right)$，描点连线即可。",
+      "pitfallMd": "平移量是 $\\dfrac{\\varphi}{\\omega}$ 而不是 $\\varphi$：$y=\\sin(2x+\\dfrac{\\pi}{3})=2\\sin\\left(x+\\dfrac{\\pi}{6}\\right)$ 向左平移 $\\dfrac{\\pi}{6}$ 个单位，不是 $\\dfrac{\\pi}{3}$。$A<0$ 时先提取负号把图象关于 $x$ 轴翻折，再按 $A>0$ 处理。",
+      "questionIds": [
+        "zy-b1-q06",
+        "zy-b1-q07"
+      ],
+      "sortOrder": 16
+    },
+    {
+      "id": "method-17",
+      "title": "由图象求 $y=A\\sin(\\omega x+\\varphi)$ 解析式",
+      "tagline": "定 A、h → 定 ω → 定 φ",
+      "summary": "给图象求解析式有固定三步：由最高点与最低点定 $A,h$，由周期定 $\\omega$，再代一个最高点或零点定 $\\varphi$；正切型用相邻零点间距定周期。整理自《状元笔记》第 8–10 页。",
+      "steps": [
+        "有最大值与最小值时先算 $A=\\dfrac{y_{\\max}-y_{\\min}}{2}$、$h=\\dfrac{y_{\\max}+y_{\\min}}{2}$；只给最高点纵坐标则 $h=0$、$A=y_{\\max}$。",
+        "由相邻两个最高点、相邻两个零点或最高点到相邻零点求周期 $T$，再用 $\\omega=\\dfrac{2\\pi}{T}$（正弦型）或 $\\omega=\\dfrac{\\pi}{T}$（正切型）。",
+        "取一个最高点 $(x_0,y_{\\max})$ 代入 $\\omega x_0+\\varphi=\\dfrac{\\pi}{2}+2k\\pi$；或取上升零点代入 $\\omega x_0+\\varphi=2k\\pi$，解出 $\\varphi$。",
+        "结合题给范围（常见 $|\\varphi|<\\dfrac{\\pi}{2}$）选取合适的 $k$，写出最终解析式并代另一个已知点验算。",
+        "正切型 $y=A\\tan(\\omega x+\\varphi)$ 的零点满足 $\\omega x+\\varphi=k\\pi$，相邻零点间距即周期。"
+      ],
+      "formulas": [
+        {
+          "latex": "A=\\frac{y_{\\max}-y_{\\min}}{2},\\qquad h=\\frac{y_{\\max}+y_{\\min}}{2}",
+          "caption": "由最值定振幅与中线"
+        },
+        {
+          "latex": "T=\\frac{2\\pi}{\\omega}\\ (\\text{正弦型}),\\qquad T=\\frac{\\pi}{\\omega}\\ (\\text{正切型})",
+          "caption": "由周期定角频率"
+        },
+        {
+          "latex": "\\omega x_0+\\varphi=\\frac\\pi2+2k\\pi\\ (\\text{最高点});\\qquad \\omega x_0+\\varphi=k\\pi\\ (\\text{正切零点})",
+          "caption": "由特征点定初相"
+        },
+        {
+          "latex": "\\text{最高点}\\to\\text{相邻零点}:\\ \\Delta x=\\frac{T}{4}",
+          "caption": "四分之一周期定位"
+        }
+      ],
+      "exampleMd": "最高点 $M(2,2\\sqrt2)$、右侧第一个交点 $N(6,0)$：$A=2\\sqrt2$，$\\dfrac{T}{4}=6-2=4\\Rightarrow T=16\\Rightarrow\\omega=\\dfrac{\\pi}{8}$；代入 $M$ 得 $\\dfrac{\\pi}{4}+\\varphi=\\dfrac{\\pi}{2}\\Rightarrow\\varphi=\\dfrac{\\pi}{4}$，故 $y=2\\sqrt2\\sin\\left(\\dfrac{\\pi}{8}x+\\dfrac{\\pi}{4}\\right)$。",
+      "pitfallMd": "$\\varphi$ 不唯一，必须按题目给出的范围（如 $|\\varphi|<\\dfrac{\\pi}{2}$）挑选，否则会写出等价但不符合限制的答案；正切的相邻零点间距是 $T$，不是 $\\dfrac{T}{2}$；最高点到相邻零点是 $\\dfrac{T}{4}$，别与零点到零点混淆。",
+      "questionIds": [
+        "zy-b1-q07",
+        "zy-b1-q08"
+      ],
+      "sortOrder": 17
+    },
+    {
+      "id": "method-18",
+      "title": "区间内极值点个数 · 求 ω 的取值范围",
+      "tagline": "整体换元 · 第 N 个与第 N+1 个极值点夹逼",
+      "summary": "含 $\\omega$ 的“在 $[0,1]$ 上恰有 / 至少有 / 至多有 $N$ 个最值点”问题，把 $\\omega x+\\varphi$ 看成整体角，数出第 $N$ 个与第 $N+1$ 个极值点是否落进区间即可。整理自《状元笔记》第 10–11 页。",
+      "steps": [
+        "令 $u=\\omega x+\\varphi$，写出 $x$ 在区间端点对应的 $u$ 的范围。",
+        "最大值点对应 $u=\\dfrac{\\pi}{2}+2k\\pi$，最小值点对应 $u=\\dfrac{3\\pi}{2}+2k\\pi$（$k=0,1,2,\\dots$，当 $\\omega>0$ 且左端点为 $0$ 时）。",
+        "“恰有 $N$ 个”⇒ 第 $N$ 个极值点 $\\leq$ 右端点 $\\leq$（或 $<$）第 $N+1$ 个极值点；“至少有 $N$ 个”⇒ 只约束第 $N$ 个；“至多有 $N$ 个”⇒ 只约束第 $N+1$ 个。",
+        "若同时要求最大值点与最小值点个数，分别列不等式后取交集。",
+        "检查区间端点是否取到：区间为闭区间时“$\\leq$”，开区间时“$<$”，取等号方向最容易错。"
+      ],
+      "formulas": [
+        {
+          "latex": "x_{\\max}=\\frac{\\frac\\pi2+2k\\pi-\\varphi}{\\omega},\\qquad x_{\\min}=\\frac{\\frac{3\\pi}2+2k\\pi-\\varphi}{\\omega}",
+          "caption": "最大值点与最小值点的横坐标"
+        },
+        {
+          "latex": "\\text{恰有 3 个最大值点 ([0,1],}\\varphi=0):\\ \\frac{9\\pi}{2}\\leq\\omega<\\frac{13\\pi}{2}",
+          "caption": "第 3 个进区间、第 4 个出区间"
+        },
+        {
+          "latex": "\\text{恰有 3 个最小值点 ([0,1],}\\varphi=0):\\ \\frac{11\\pi}{2}\\leq\\omega<\\frac{15\\pi}{2}",
+          "caption": "最小值点条件"
+        },
+        {
+          "latex": "\\text{两者同时满足}:\\ \\frac{11\\pi}{2}\\leq\\omega<\\frac{13\\pi}{2}",
+          "caption": "取交集"
+        }
+      ],
+      "exampleMd": "求 $y=\\sin\\omega x$（$\\omega>0$）在 $[0,1]$ 上至少有 3 个最大值点的条件：第 3 个最大值点 $x=\\dfrac{\\frac{\\pi}{2}+4\\pi}{\\omega}=\\dfrac{9\\pi}{2\\omega}\\leq 1$，故 $\\omega\\geq\\dfrac{9\\pi}{2}$。",
+      "pitfallMd": "“恰好 $N$ 个”是双侧不等式，只写一侧会漏解；$\\omega<0$ 时极值点顺序反转，需先化为 $\\omega>0$ 或单独讨论；端点恰为极值点时取等号，别一律写成严格不等号。",
+      "questionIds": [
+        "zy-b1-q09",
+        "zy-b1-q10"
+      ],
+      "sortOrder": 18
+    },
+    {
+      "id": "method-19",
+      "title": "三角函数最值八大题型 · 辅助角与换元",
+      "tagline": "化一 · 定区间 · 换元 · 判别式",
+      "summary": "三角最值题先分清“定义域内”还是“给定闭区间上”：整体化为 $A\\sin(\\omega x+\\varphi)+h$ 后看整体角范围；含 $\\sin x$ 二次式用换元；齐次分式用分离常数或判别式。整理自《状元笔记》第 13–17 页。",
+      "steps": [
+        "见到 $a\\sin x+b\\cos x$ 先用辅助角公式合成为 $\\sqrt{a^2+b^2}\\sin(x+\\varphi)$。",
+        "见到 $\\sin^2x$、$\\cos^2x$、$\\cos2x$ 先用降幂公式统一为一次式，再合并。",
+        "给定 $x$ 的区间时，务必先求整体角 $\\omega x+\\varphi$ 的范围，再在该范围上比较端点与峰值，不能直接写 $[-1,1]$。",
+        "形如 $y=a\\sin^2x+b\\sin x+c$ 的式子令 $t=\\sin x\\in[-1,1]$，转化为闭区间上二次函数最值；$y=\\sin x+\\cos x+\\sin x\\cos x$ 令 $t=\\sin x+\\cos x$ 并用 $\\sin x\\cos x=\\dfrac{t^2-1}{2}$。",
+        "形如 $y=\\dfrac{a\\sin x+b}{c\\sin x+d}$ 可令 $t=\\sin x$ 后反解，或用 $y(c\\sin x+d)=a\\sin x+b$ 结合 $|\\sin x|\\leq1$ 求 $y$ 的范围；恒成立 $|f(x)-m|<c$ 转为 $f_{\\max}-c<m<f_{\\min}+c$。"
+      ],
+      "formulas": [
+        {
+          "latex": "a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi),\\qquad \\tan\\varphi=\\frac ba",
+          "caption": "辅助角公式"
+        },
+        {
+          "latex": "t=\\sin x+\\cos x\\in[-\\sqrt2,\\sqrt2],\\qquad \\sin x\\cos x=\\frac{t^2-1}{2}",
+          "caption": "和积换元"
+        },
+        {
+          "latex": "y=\\frac{a\\sin x+b}{c\\sin x+d}\\iff \\sin x=\\frac{b-dy}{cy-a},\\qquad |\\sin x|\\leq1",
+          "caption": "分式型反解法"
+        },
+        {
+          "latex": "|f(x)-m|<c\\ \\text{恒成立}\\iff f_{\\max}-c<m<f_{\\min}+c",
+          "caption": "含参恒成立转化"
+        },
+        {
+          "latex": "t+\\frac1t\\ (t>0)\\ \\text{在} [1,+\\infty) \\text{递增，在} (0,1] \\text{递减}",
+          "caption": "对勾函数单调性"
+        }
+      ],
+      "exampleMd": "求 $y=\\dfrac{\\sin^2x-5\\sin x+7}{3-\\sin x}$ 的最值：令 $t=3-\\sin x\\in[2,4]$，分子化为 $t^2-t+1$，故 $y=t+\\dfrac1t-1$ 在 $[2,4]$ 上递增，最小值为 $\\dfrac32$，最大值为 $\\dfrac{13}{4}$。",
+      "pitfallMd": "换元后一定要写出新元 $t$ 的取值范围，并验证二次函数顶点是否在范围内；用反解法处理分式时别忘记分母 $cy-a\\ne0$；给定闭区间上的最值不能直接套用 $A\\sin(\\cdot)$ 的全局最值。",
+      "questionIds": [
+        "trig-04",
+        "zy-b1-q11",
+        "zy-b1-q12",
+        "zy-b1-q13",
+        "zy-b1-q14",
+        "zy-b1-q15",
+        "zy-b1-q16",
+        "zy-b1-q17"
+      ],
+      "sortOrder": 19
+    },
+    {
+      "id": "method-20",
+      "title": "集合的概念、表示与子集关系",
+      "tagline": "认清代表元 · 空集与判别式 · 端点开闭",
+      "summary": "集合题的第一步是看清代表元是数、点还是有序对；含参集合按最高次系数与判别式分类；判断子集时把包含关系转成端点不等式，并逐个检查等号能否取到。整理自《状元笔记》第 18–22 页。",
+      "steps": [
+        "先看代表元：$\\{y\\mid y=f(x)\\}$ 是值域，$\\{x\\mid y=f(x)\\}$ 是定义域，$\\{(x,y)\\mid y=f(x)\\}$ 是点集，三者不可混同。",
+        "表示法按需选用：列举法适合有限集，描述法适合有共同属性的集合，图示法（韦恩图、数轴）适合看交并补关系。",
+        "空集 $\\varnothing$ 是任何集合的子集、任何非空集合的真子集；$A\\subseteq B$ 包含 $A=\\varnothing$ 的情形，最容易漏掉。",
+        "含参方程 $ax^2+bx+c=0$ 的根组成的集合，必须分 $a=0$（一次方程）与 $a\\ne0$（看 $\\Delta$）两类讨论。",
+        "区间子集关系在数轴上列端点不等式：左端点开对开可相等、闭对开须严格大于，逐个验证等号。"
+      ],
+      "formulas": [
+        {
+          "latex": "A\\subseteq B\\iff \\forall x\\in A,\\ x\\in B",
+          "caption": "子集定义"
+        },
+        {
+          "latex": "A\\subsetneqq B\\iff A\\subseteq B\\ \\text{且}\\ \\exists x_0\\in B,\\ x_0\\notin A",
+          "caption": "真子集定义"
+        },
+        {
+          "latex": "A=B\\iff A\\subseteq B\\ \\text{且}\\ B\\subseteq A",
+          "caption": "集合相等"
+        },
+        {
+          "latex": "\\varnothing\\subseteq A;\\qquad \\varnothing\\subsetneqq A\\ (A\\ne\\varnothing)",
+          "caption": "空集与任何集合的关系"
+        },
+        {
+          "latex": "|A|=n\\Rightarrow \\text{子集数 }2^n,\\ \\text{真子集数 }2^n-1,\\ \\text{非空真子集数 }2^n-2",
+          "caption": "有限集子集计数"
+        },
+        {
+          "latex": "\\{x\\mid ax^2+bx+c=0\\}:\\ a=0\\ \\text{或}\\ a\\ne0\\ \\text{且}\\ \\Delta=b^2-4ac",
+          "caption": "含参方程根的分类"
+        }
+      ],
+      "exampleMd": "设 $A=\\{x\\mid ax^2-3x+2=0\\}$：$A=\\varnothing$ 需 $a\\ne0$ 且 $\\Delta=9-8a<0$，得 $a>\\dfrac98$；$A$ 只有一个元素时还要补上 $a=0$（一次方程恰一根），故 $a=0$ 或 $a=\\dfrac98$。",
+      "pitfallMd": "把 $\\subseteq$ 当成 $\\subsetneqq$、漏掉 $a=0$、漏掉空集、以及区间端点开闭不核对，是集合题四大高频失分点；列举法表示集合时元素不能重复，且无序。",
+      "questionIds": [
+        "zy-b1-q18",
+        "zy-b1-q19"
+      ],
+      "sortOrder": 20
+    },
+    {
+      "id": "method-21",
+      "title": "集合运算 · 四种命题与充分必要条件",
+      "tagline": "交并补 · 逆否等价 · 集合包含定条件",
+      "summary": "把命题 $p,q$ 分别看成集合 $A,B$，充分条件与必要条件就变成子集方向；遇到 $\\neg p$、$\\neg q$ 先取补集再判断。逻辑联结词与量词的否定按固定规则改写。整理自《状元笔记》第 22–25 页。",
+      "steps": [
+        "先用数轴或韦恩图把 $A\\cap B$、$A\\cup B$、$\\complement_UA$ 化简，德摩根律可把“交补”与“并补”互换。",
+        "四种命题：原命题 $p\\Rightarrow q$、逆命题 $q\\Rightarrow p$、否命题 $\\neg p\\Rightarrow\\neg q$、逆否命题 $\\neg q\\Rightarrow\\neg p$；原命题与逆否命题同真同假，逆命题与否命题同真同假。",
+        "设 $p:x\\in A$，$q:x\\in B$：$p$ 是 $q$ 的充分条件 $\\iff A\\subseteq B$；$p$ 是 $q$ 的必要条件 $\\iff B\\subseteq A$；充分不必要 $\\iff A\\subsetneqq B$；必要不充分 $\\iff B\\subsetneqq A$。",
+        "若条件以 $\\neg p$、$\\neg q$ 给出，先取补集：$p$ 对应 $A$ 则 $\\neg p$ 对应 $\\complement_UA$，再按包含方向翻译“必要不充分”。",
+        "全称量词命题的否定是存在量词命题：$\\neg(\\forall x\\in M,p(x))\\iff\\exists x\\in M,\\neg p(x)$，只改量词与结论、不改定义域。"
+      ],
+      "formulas": [
+        {
+          "latex": "A\\cap B=\\{x\\mid x\\in A\\ \\text{且}\\ x\\in B\\},\\qquad A\\cup B=\\{x\\mid x\\in A\\ \\text{或}\\ x\\in B\\}",
+          "caption": "交集与并集"
+        },
+        {
+          "latex": "\\complement_U(A\\cap B)=(\\complement_UA)\\cup(\\complement_UB),\\qquad \\complement_U(A\\cup B)=(\\complement_UA)\\cap(\\complement_UB)",
+          "caption": "德摩根律"
+        },
+        {
+          "latex": "p\\Rightarrow q\\iff A\\subseteq B;\\qquad p\\Leftrightarrow q\\iff A=B",
+          "caption": "充分条件与充要条件的集合解释"
+        },
+        {
+          "latex": "\\neg(p\\vee q)\\iff(\\neg p)\\wedge(\\neg q),\\qquad \\neg(p\\wedge q)\\iff(\\neg p)\\vee(\\neg q)",
+          "caption": "逻辑联结词的否定"
+        },
+        {
+          "latex": "\\neg(\\forall x\\in M,\\ p(x))\\iff\\exists x\\in M,\\ \\neg p(x)",
+          "caption": "全称命题的否定"
+        }
+      ],
+      "exampleMd": "![四种命题关系图](/api/media/questions/b1a00106-0000-4000-8000-000000000006.png)\n\n$p:|4x-3|\\leq1$ 得 $A=\\left[\\dfrac12,1\\right]$，$q:(x-a)(x-a-1)\\leq0$ 得 $B=[a,a+1]$。$\\neg p$ 是 $\\neg q$ 的必要不充分条件 $\\iff B^{\\mathrm{c}}\\subsetneqq A^{\\mathrm{c}}\\iff A\\subsetneqq B$，故 $0\\leq a\\leq\\dfrac12$。",
+      "pitfallMd": "“A 是 B 的充分条件”与“A 是 B 的必要条件”方向相反，建议每次都写成集合包含式核对；逆否命题要同时否定条件与结论并交换位置，只换不否或只否不换都错；全称命题否定后仍要保留原定义域 $x\\in M$。",
+      "questionIds": [
+        "zy-b1-q18",
+        "zy-b1-q19",
+        "zy-b1-q20"
+      ],
+      "sortOrder": 21
+    }
+  ]
+}

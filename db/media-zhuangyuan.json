@@ -1,0 +1,42 @@
+{
+  "bucket": "math-quest-media",
+  "prefix": "questions/",
+  "images": [
+    {
+      "name": "unit-sin",
+      "key": "questions/b1a00101-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b1a00101-0000-4000-8000-000000000001.png",
+      "sourcePage": 3
+    },
+    {
+      "name": "unit-cos",
+      "key": "questions/b1a00102-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b1a00102-0000-4000-8000-000000000002.png",
+      "sourcePage": 3
+    },
+    {
+      "name": "unit-band",
+      "key": "questions/b1a00103-0000-4000-8000-000000000003.png",
+      "url": "/api/media/questions/b1a00103-0000-4000-8000-000000000003.png",
+      "sourcePage": 3
+    },
+    {
+      "name": "trig-graphs",
+      "key": "questions/b1a00104-0000-4000-8000-000000000004.png",
+      "url": "/api/media/questions/b1a00104-0000-4000-8000-000000000004.png",
+      "sourcePage": 2
+    },
+    {
+      "name": "five-point",
+      "key": "questions/b1a00105-0000-4000-8000-000000000005.png",
+      "url": "2x+π/3) 图象](/api/media/questions/b1a00105-0000-4000-8000-000000000005.png",
+      "sourcePage": 7
+    },
+    {
+      "name": "four-propositions",
+      "key": "questions/b1a00106-0000-4000-8000-000000000006.png",
+      "url": "/api/media/questions/b1a00106-0000-4000-8000-000000000006.png",
+      "sourcePage": 23
+    }
+  ]
+}

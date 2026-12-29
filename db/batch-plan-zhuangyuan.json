@@ -1,0 +1,34 @@
+{
+  "source": "H:\\wky\\wky2025\\高中资料202503\\【数学】状元笔记.pdf.pdf",
+  "sourceBytes": 16404303,
+  "totalPages": 248,
+  "scannedImageObjects": 247,
+  "imageFormat": "JPXDecode (JPEG 2000), 1099x1515, DeviceGray 8bit",
+  "hasTextLayer": false,
+  "hasBookmarks": false,
+  "ocrAvailableOnHost": false,
+  "extractionMethod": "逐页提取 JPX 流 → ffmpeg 转 PNG → 视觉逐页转写 LaTeX",
+  "outputRules": {
+    "formulasAndMethods": "方法卡片，追加 db/seed.sql（INSERT OR IGNORE），字段与 method-07~13 一致",
+    "textExamples": "题目，追加 db/seed.sql（INSERT OR IGNORE），字段与现有 questions 一致",
+    "handDrawnFigures": "按结构用 SVG 重绘 → PNG（sharp 渲染）→ 上传 R2 math-quest-media/questions/<uuid>.png，题目中引用 ![说明](/api/media/questions/<uuid>.png)",
+    "validation": "每批执行 npm run build / lint / test，核对 KaTeX 无 .katex-error、无双反斜杠、questionIds 有效"
+  },
+  "cloudflareFreeTier": {
+    "r2": "10 GB 存储/月、100 万次 A 类写入/月、1000 万次 B 类读取/月、出口流量免费；按 60 张配图 x 60 KB 估约 3.6 MB（占存储 0.036%）、60 次写入（占 0.006%）",
+    "d1": "500 万行读取/日、10 万行写入/日、单库 500 MB；按 100 题 + 30 卡片估约 130 行（占写入 0.13%）"
+  },
+  "batches": [
+    { "batch": 1, "pages": "1-25", "topic": "三角函数公式、集合与逻辑", "type": "卡片 + 题目 + 重绘配图", "status": "completed", "cardsAdded": 8, "questionsAdded": 20, "r2ImagesAdded": 6, "dataFile": "db/batch1-zhuangyuan.json", "mediaFile": "db/media-zhuangyuan.json" },
+    { "batch": 2, "pages": "26-50", "topic": "函数性质、抽象函数", "type": "卡片 + 少量例题", "status": "pending" },
+    { "batch": 3, "pages": "51-75", "topic": "函数图象、参数方程", "type": "卡片 + 例题", "status": "pending" },
+    { "batch": 4, "pages": "76-100", "topic": "参数方程收尾、等差数列与例题", "type": "卡片 + 题目", "status": "pending" },
+    { "batch": 5, "pages": "101-125", "topic": "数列求和（错位相减）、例题", "type": "卡片 + 题目", "status": "pending" },
+    { "batch": 6, "pages": "126-150", "topic": "立体几何证明与手绘图", "type": "卡片 + 题目 + 重绘配图", "status": "pending" },
+    { "batch": 7, "pages": "151-175", "topic": "立体几何收尾、直线与线性规划", "type": "卡片 + 题目 + 重绘配图", "status": "pending" },
+    { "batch": 8, "pages": "176-200", "topic": "线性规划收尾、圆锥曲线椭圆例题", "type": "卡片 + 题目 + 重绘配图", "status": "pending" },
+    { "batch": 9, "pages": "201-225", "topic": "圆锥曲线收尾、均值不等式", "type": "卡片 + 题目", "status": "pending" },
+    { "batch": 10, "pages": "226-248", "topic": "不等式应用与总结", "type": "卡片 + 例题", "status": "pending" }
+  ],
+  "progress": { "completedBatches": 1, "totalBatches": 10, "cardsAdded": 8, "questionsAdded": 20, "r2ImagesAdded": 6 }
+}
