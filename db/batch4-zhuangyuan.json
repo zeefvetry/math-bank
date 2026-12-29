@@ -1,0 +1,977 @@
+{
+  "source": "H:\\wky\\wky2025\\高中资料202503\\【数学】状元笔记.pdf.pdf",
+  "batch": 4,
+  "pages": "76-100",
+  "questions": [
+    {
+      "id": "zy-b4-q01",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在 $\\triangle ABC$ 中，已知 $b=2$，$B=30^\\circ$，$c=2\\sqrt2$，解三角形。",
+      "optionsJson": null,
+      "answer": "$C=45^\\circ$ 或 $135^\\circ$；相应 $A=105^\\circ$ 或 $15^\\circ$，$a=\\sqrt6+\\sqrt2$ 或 $\\sqrt6-\\sqrt2$",
+      "solutionMd": "由正弦定理 $\\sin C=\\dfrac{c\\sin B}{b}=\\dfrac{2\\sqrt2\\times\\frac12}{2}=\\dfrac{\\sqrt2}{2}$。因 $c>b$，故 $C>B$，$C=45^\\circ$ 或 $135^\\circ$ 均成立（两解）。① $C=45^\\circ$ 时 $A=105^\\circ$，$a=\\dfrac{b\\sin A}{\\sin B}=2\\cdot2\\cdot\\dfrac{\\sqrt6+\\sqrt2}{4}=\\sqrt6+\\sqrt2$；② $C=135^\\circ$ 时 $A=15^\\circ$，$a=\\sqrt6-\\sqrt2$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "解三角形",
+        "正弦定理",
+        "两解问题"
+      ]
+    },
+    {
+      "id": "zy-b4-q02",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在 $\\triangle ABC$ 中，若 $a\\cos A=b\\cos B$，判断三角形的形状。",
+      "optionsJson": null,
+      "answer": "等腰三角形或直角三角形",
+      "solutionMd": "由正弦定理把边化角：$\\dfrac{\\sin A}{\\sin B}=\\dfrac{\\cos B}{\\cos A}$，即 $\\sin A\\cos A=\\sin B\\cos B$，故 $\\sin2A=\\sin2B$。于是 $2A=2B$ 或 $2A+2B=\\pi$，即 $A=B$ 或 $A+B=\\dfrac{\\pi}{2}$。所以 $\\triangle ABC$ 为等腰三角形或直角三角形。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "判断形状",
+        "正弦定理",
+        "二倍角"
+      ]
+    },
+    {
+      "id": "zy-b4-q03",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在 $\\triangle ABC$ 中，若 $2\\sin A\\cos B=\\sin C$，判断三角形的形状。",
+      "optionsJson": null,
+      "answer": "等腰三角形",
+      "solutionMd": "由 $A+B+C=\\pi$ 得 $\\sin C=\\sin(A+B)$，故 $2\\sin A\\cos B=\\sin A\\cos B+\\cos A\\sin B$，即 $\\sin A\\cos B-\\cos A\\sin B=0$，$\\sin(A-B)=0$。由 $A,B\\in(0,\\pi)$ 得 $A=B$，故为等腰三角形。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "判断形状",
+        "和差角公式"
+      ]
+    },
+    {
+      "id": "zy-b4-q04",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "在 $\\triangle ABC$ 中，若 $\\dfrac{a^2}{b^2}=\\dfrac{\\tan A}{\\tan B}$，判断三角形的形状。",
+      "optionsJson": null,
+      "answer": "等腰三角形或直角三角形",
+      "solutionMd": "边化角：$\\dfrac{\\sin^2A}{\\sin^2B}=\\dfrac{\\sin A\\cos B}{\\cos A\\sin B}$，即 $\\dfrac{\\sin A}{\\sin B}=\\dfrac{\\cos B}{\\cos A}$，得 $\\sin A\\cos A=\\sin B\\cos B$，$\\sin2A=\\sin2B$，故 $A=B$ 或 $A+B=\\dfrac{\\pi}{2}$，三角形为等腰或直角三角形。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "判断形状",
+        "切化弦",
+        "正弦定理"
+      ]
+    },
+    {
+      "id": "zy-b4-q05",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "船沿直线 $AC$ 航行，$B$ 为航线上一点且 $AB=15$ 海里。在 $A$ 处测得灯塔 $S$ 与航行方向（$C$ 方向）的夹角为 $15^\\circ$，行至 $B$ 处测得 $S$ 与航行方向的夹角为 $30^\\circ$。若灯塔周围 $10$ 海里内有暗礁，问船沿原航线继续航行是否有危险？",
+      "optionsJson": null,
+      "answer": "有危险（船到灯塔的最近距离为 $7.5$ 海里 $<10$ 海里）",
+      "solutionMd": "在 $\\triangle ABS$ 中，$\\angle SBC$ 是 $\\triangle ABS$ 在 $B$ 处的外角，故 $\\angle ASB=30^\\circ-15^\\circ=15^\\circ=\\angle SAB$，所以 $BS=AB=15$ 海里。船到灯塔的最近距离即 $S$ 到航线的距离 $SC=BS\\sin30^\\circ=15\\times\\dfrac12=7.5$ 海里 $<10$ 海里，故有危险。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "解三角形应用",
+        "方位角",
+        "等腰三角形"
+      ]
+    },
+    {
+      "id": "zy-b4-q06",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $\\vec a,\\vec b$ 不共线，$\\overrightarrow{AB}=\\lambda\\vec a+\\vec b$，$\\overrightarrow{AC}=\\vec a+\\mu\\vec b$，若 $A$、$B$、$C$ 三点共线，则 $\\lambda,\\mu$ 满足的条件为 ________。![向量共线条件的两种系数形式](/api/media/questions/b4a00401-0000-4000-8000-000000000001.png)",
+      "optionsJson": null,
+      "answer": "$\\lambda\\mu=1$",
+      "solutionMd": "三点共线等价于存在实数 $k$ 使 $\\overrightarrow{AB}=k\\overrightarrow{AC}$，即 $\\lambda\\vec a+\\vec b=k\\vec a+k\\mu\\vec b$。由 $\\vec a,\\vec b$ 不共线（基底的唯一性）得 $\\lambda=k$ 且 $1=k\\mu$，消去 $k$ 得 $\\lambda\\mu=1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "向量共线",
+        "基底",
+        "三点共线"
+      ]
+    },
+    {
+      "id": "zy-b4-q07",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "$\\triangle ABC$ 中，$O$ 为 $BC$ 的中点，过 $O$ 的直线分别交 $AB$、$AC$ 于不同两点 $M$、$N$。若 $\\overrightarrow{AB}=m\\overrightarrow{AM}$，$\\overrightarrow{AC}=n\\overrightarrow{AN}$，求证：$m+n=2$。",
+      "optionsJson": null,
+      "answer": "$m+n=2$",
+      "solutionMd": "由 $O$ 为 $BC$ 中点得 $\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AO}$，即 $m\\overrightarrow{AM}+n\\overrightarrow{AN}=2\\overrightarrow{AO}$。因 $M$、$O$、$N$、$A$ 中 $M,O,N$ 共线且 $A$ 在直线外，$\\overrightarrow{AO}$ 可由 $\\overrightarrow{AM},\\overrightarrow{AN}$ 唯一表示，且 $M,A,N$ 不共线时系数和为 $1$ 的对偶式成立：由 $M,O,N$ 共线，$\\overrightarrow{AO}$ 的分解系数之和为 $1$，即 $\\dfrac m2+\\dfrac n2=1$，故 $m+n=2$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "向量分解",
+        "三点共线",
+        "中点"
+      ]
+    },
+    {
+      "id": "zy-b4-q08",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "$\\triangle ABC$ 中，过重心 $G$ 作直线交 $AB$、$AC$ 于 $E$、$F$ 两点，$\\overrightarrow{AB}=\\lambda_1\\overrightarrow{AE}$，$\\overrightarrow{AC}=\\lambda_2\\overrightarrow{AF}$，求证：$\\dfrac{1}{\\lambda_1}+\\dfrac{1}{\\lambda_2}=3$。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{1}{\\lambda_1}+\\dfrac{1}{\\lambda_2}=3$",
+      "solutionMd": "由 $\\overrightarrow{AB}=\\lambda_1\\overrightarrow{AE}$、$\\overrightarrow{AC}=\\lambda_2\\overrightarrow{AF}$ 得 $\\overrightarrow{AE}=\\dfrac{1}{\\lambda_1}\\overrightarrow{AB}$，$\\overrightarrow{AF}=\\dfrac{1}{\\lambda_2}\\overrightarrow{AC}$。又 $\\overrightarrow{AG}=\\dfrac13\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)=\\dfrac{1}{3\\lambda_1}\\overrightarrow{AE}+\\dfrac{1}{3\\lambda_2}\\overrightarrow{AF}$。由 $E$、$G$、$F$ 共线及 $A$ 在直线外，分解系数之和为 $1$：$\\dfrac{1}{3\\lambda_1}+\\dfrac{1}{3\\lambda_2}=1$，故 $\\dfrac1{\\lambda_1}+\\dfrac1{\\lambda_2}=3$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "重心",
+        "三点共线",
+        "向量分解"
+      ]
+    },
+    {
+      "id": "zy-b4-q09",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "$\\triangle ABC$ 中，$M$ 是 $BC$ 的中点，$N$ 在 $AC$ 上且 $AN=2NC$，$AM$ 与 $BN$ 交于点 $P$，求 $AP:PM$ 的值。",
+      "optionsJson": null,
+      "answer": "$4$",
+      "solutionMd": "设 $\\overrightarrow{AP}=k\\overrightarrow{AM}$。由 $M$ 为 $BC$ 中点、$\\overrightarrow{AN}=\\dfrac23\\overrightarrow{AC}$，得 $\\overrightarrow{AP}=\\dfrac k2\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)=\\dfrac k2\\overrightarrow{AB}+\\dfrac{3k}4\\overrightarrow{AN}$。又 $P$ 在 $BN$ 上，设 $\\overrightarrow{AP}=(1-h)\\overrightarrow{AB}+h\\overrightarrow{AN}$，比较系数得 $\\dfrac k2=1-h$、$\\dfrac{3k}4=h$，相加得 $\\dfrac{5k}4=1$，即 $k=\\dfrac45$。故 $AP:PM=k:(1-k)=4:1$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "定比分点",
+        "向量交点",
+        "基底分解"
+      ]
+    },
+    {
+      "id": "zy-b4-q10",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "challenge",
+      "stemMd": "$\\triangle ABC$ 中，$AB=AC=5$，$BC=6$，三内角平分线交于点 $O$（内心），且 $\\overrightarrow{AO}=\\lambda\\overrightarrow{AB}+\\mu\\overrightarrow{BC}$，则 $\\lambda+\\mu=$ ________。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{15}{16}$",
+      "solutionMd": "等腰三角形中角平分线 $AD\\perp BC$ 且 $D$ 为 $BC$ 中点，$AD=\\sqrt{5^2-3^2}=4$。由 $S_{\\triangle ABC}=\\dfrac12\\times6\\times4=12$、半周长 $p=8$，得内切圆半径 $r=\\dfrac{S}{p}=\\dfrac32$，故 $OD=\\dfrac32$，$OA=\\dfrac52$，$\\overrightarrow{AO}=\\dfrac{OA}{AD}\\overrightarrow{AD}=\\dfrac58\\overrightarrow{AD}$。又 $\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{BD}=\\overrightarrow{AB}+\\dfrac12\\overrightarrow{BC}$，所以 $\\overrightarrow{AO}=\\dfrac58\\overrightarrow{AB}+\\dfrac5{16}\\overrightarrow{BC}$，$\\lambda+\\mu=\\dfrac58+\\dfrac5{16}=\\dfrac{15}{16}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "内心",
+        "向量分解",
+        "内切圆半径"
+      ]
+    },
+    {
+      "id": "zy-b4-q11",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $\\vec a=(1,2)$，$\\vec b=(x,1)$，$\\vec u=\\vec a+2\\vec b$，$\\vec v=2\\vec a-\\vec b$，且 $\\vec u\\parallel\\vec v$，则 $x=$ ________。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{1}{2}$",
+      "solutionMd": "$\\vec u=(2x+1,4)$，$\\vec v=(2-x,3)$。由平行得 $3(2x+1)-4(2-x)=0$，即 $10x-5=0$，故 $x=\\dfrac12$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "坐标运算",
+        "平行"
+      ]
+    },
+    {
+      "id": "zy-b4-q12",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "平行四边形 $ABCD$ 中，$A(-2,1)$，$D(-1,3)$，$C(3,4)$，则 $B$ 的坐标为 ________。",
+      "optionsJson": null,
+      "answer": "$(2,2)$",
+      "solutionMd": "由平行四边形对边平行且相等得 $\\overrightarrow{AB}=\\overrightarrow{DC}=(3-(-1),\\,4-3)=(4,1)$，故 $B=A+\\overrightarrow{AB}=(-2,1)+(4,1)=(2,2)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "坐标运算",
+        "平行四边形"
+      ]
+    },
+    {
+      "id": "zy-b4-q13",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $\\vec a=(1,-3)$，$\\vec b=(1,2)$，则 $\\vec a$ 与 $\\vec b$ 的夹角为 ________。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{3\\pi}{4}$",
+      "solutionMd": "$\\vec a\\cdot\\vec b=1-6=-5$，$|\\vec a|=\\sqrt{10}$，$|\\vec b|=\\sqrt5$，故 $\\cos\\theta=\\dfrac{-5}{\\sqrt{10}\\cdot\\sqrt5}=-\\dfrac{\\sqrt2}{2}$，由 $\\theta\\in[0,\\pi]$ 得 $\\theta=\\dfrac{3\\pi}{4}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "数量积",
+        "夹角"
+      ]
+    },
+    {
+      "id": "zy-b4-q14",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知 $|\\vec e_1|=2$，$|\\vec e_2|=1$，$\\vec e_1$ 与 $\\vec e_2$ 的夹角为 $60^\\circ$。若向量 $2t\\vec e_1+7\\vec e_2$ 与 $\\vec e_1+t\\vec e_2$ 的夹角为锐角，求实数 $t$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$t\\in\\left(-7,-\\dfrac{\\sqrt{14}}{2}\\right)\\cup\\left(-\\dfrac{\\sqrt{14}}{2},-\\dfrac{1}{2}\\right)$",
+      "solutionMd": "$\\vec e_1\\cdot\\vec e_2=2\\times1\\times\\cos60^\\circ=1$。数量积 $(2t\\vec e_1+7\\vec e_2)\\cdot(\\vec e_1+t\\vec e_2)=2t|\\vec e_1|^2+2t^2\\cdot1+7\\cdot1+7t=2t^2+15t+7$。夹角为锐角需数量积 $>0$，即 $(2t+1)(t+7)>0$，得 $-7<t<-\\dfrac12$；还需剔除两向量同向共线的情形：由 $2t\\vec e_1+7\\vec e_2=\\lambda(\\vec e_1+t\\vec e_2)$ 得 $\\lambda=2t$、$\\lambda t=7$，即 $2t^2=7$，$t=-\\dfrac{\\sqrt{14}}2$（取负值）。故 $t\\in\\left(-7,-\\dfrac{\\sqrt{14}}2\\right)\\cup\\left(-\\dfrac{\\sqrt{14}}2,-\\dfrac12\\right)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "夹角",
+        "数量积",
+        "剔除共线"
+      ]
+    },
+    {
+      "id": "zy-b4-q15",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知单位向量 $\\vec e_1,\\vec e_2$ 的夹角为 $60^\\circ$，$\\vec a=2\\vec e_1+\\vec e_2$，$\\vec b=2\\vec e_2-3\\vec e_1$，则 $\\vec a$ 与 $\\vec b$ 的夹角为 ________。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{2\\pi}{3}$",
+      "solutionMd": "$\\vec e_1\\cdot\\vec e_2=\\dfrac12$。$\\vec a\\cdot\\vec b=4\\cdot\\dfrac12-6+2-3\\cdot\\dfrac12=\\dfrac12-4=-\\dfrac72$；$|\\vec a|^2=4+1+4\\cdot\\dfrac12=7$，$|\\vec b|^2=4+9-12\\cdot\\dfrac12=7$。故 $\\cos\\theta=\\dfrac{-\\frac72}{7}=-\\dfrac12$，$\\theta=\\dfrac{2\\pi}{3}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "数量积",
+        "单位向量",
+        "夹角"
+      ]
+    },
+    {
+      "id": "zy-b4-q16",
+      "kpId": "kp-trig",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $|\\vec a|=1$，$|\\vec b|=\\sqrt2$，且 $\\vec a\\perp(\\vec a-\\vec b)$，则 $\\vec a$ 与 $\\vec b$ 的夹角为 ________。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{\\pi}{4}$",
+      "solutionMd": "由垂直得 $\\vec a\\cdot(\\vec a-\\vec b)=|\\vec a|^2-\\vec a\\cdot\\vec b=0$，故 $\\vec a\\cdot\\vec b=1$。又 $\\vec a\\cdot\\vec b=\\sqrt2\\cos\\theta$，所以 $\\cos\\theta=\\dfrac{\\sqrt2}{2}$，$\\theta=\\dfrac{\\pi}{4}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "数量积",
+        "垂直",
+        "夹角"
+      ]
+    },
+    {
+      "id": "zy-b4-q17",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "$O$、$A$、$B$ 是平面内不共线的三点，$\\overrightarrow{OA}=\\vec a$，$\\overrightarrow{OB}=\\vec b$。设 $P$ 为线段 $AB$ 的垂直平分线上一点，$\\overrightarrow{OP}=\\vec c$，且 $|\\vec a|=5$，$|\\vec b|=3$，求 $\\vec c\\cdot(\\vec a-\\vec b)$ 的值。",
+      "optionsJson": null,
+      "answer": "$8$",
+      "solutionMd": "由 $P$ 在 $AB$ 的垂直平分线上得 $|\\overrightarrow{PA}|=|\\overrightarrow{PB}|$，即 $|\\vec a-\\vec c|^2=|\\vec b-\\vec c|^2$。展开得 $|\\vec a|^2+|\\vec c|^2-2\\vec a\\cdot\\vec c=|\\vec b|^2+|\\vec c|^2-2\\vec b\\cdot\\vec c$，故 $2\\vec c\\cdot(\\vec a-\\vec b)=|\\vec a|^2-|\\vec b|^2=25-9=16$，所以 $\\vec c\\cdot(\\vec a-\\vec b)=8$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "垂直平分线",
+        "数量积",
+        "模"
+      ]
+    },
+    {
+      "id": "zy-b4-q18",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知 $\\triangle ABC$ 内一点 $O$，动点 $P$ 满足 $\\overrightarrow{OP}=\\dfrac{(1-\\lambda)\\overrightarrow{OA}+(1+\\lambda)\\overrightarrow{OB}+(1+2\\lambda)\\overrightarrow{OC}}{3}$。求证：$P$ 的轨迹一定经过 $\\triangle ABC$ 的重心。",
+      "optionsJson": null,
+      "answer": "轨迹恒过重心（证明见解析）",
+      "solutionMd": "设 $M$ 为 $AB$ 的中点，则 $\\overrightarrow{OM}=\\dfrac{\\overrightarrow{OA}+\\overrightarrow{OB}}{2}$，于是 $\\overrightarrow{OP}=\\dfrac{2(1-\\lambda)}3\\overrightarrow{OM}+\\dfrac{1+2\\lambda}3\\overrightarrow{OC}$，且 $\\dfrac{2(1-\\lambda)}3+\\dfrac{1+2\\lambda}3=1$。故 $P$、$M$、$C$ 三点共线，$P$ 的轨迹是中线 $CM$ 所在直线，必过重心 $G$。![三角形重心的向量刻画](/api/media/questions/b4a00402-0000-4000-8000-000000000002.png)",
+      "source": "状元笔记",
+      "tagsJson": [
+        "动点轨迹",
+        "重心",
+        "三点共线"
+      ]
+    },
+    {
+      "id": "zy-b4-q19",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "$\\triangle ABC$ 中，$O$ 为平面内一点，判断下列条件下 $O$ 是三角形的什么心：（1）$\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}=\\vec0$；（2）$|\\overrightarrow{OA}|=|\\overrightarrow{OB}|=|\\overrightarrow{OC}|$；（3）$\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=\\overrightarrow{OC}\\cdot\\overrightarrow{OA}$。",
+      "optionsJson": null,
+      "answer": "（1）重心；（2）外心；（3）垂心",
+      "solutionMd": "（1）设 $M$ 为 $BC$ 中点，则 $\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}=\\vec0\\iff\\overrightarrow{OA}=-2\\overrightarrow{OM}$，$O$ 在中线 $AM$ 上且 $AO=2OM$，故为重心。\n（2）$O$ 到三顶点距离相等，即 $O$ 为外接圆圆心，故为外心。\n（3）由 $\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=\\overrightarrow{OB}\\cdot\\overrightarrow{OC}$ 得 $\\overrightarrow{OB}\\cdot(\\overrightarrow{OA}-\\overrightarrow{OC})=\\overrightarrow{OB}\\cdot\\overrightarrow{CA}=0$，即 $OB\\perp CA$；同理 $OA\\perp BC$、$OC\\perp AB$，故 $O$ 为垂心。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "四心",
+        "数量积",
+        "重心外心垂心"
+      ]
+    },
+    {
+      "id": "zy-b4-q20",
+      "kpId": "kp-trig",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知 $\\vec a=(-2,4x)$，$\\vec b=(-3x,-x)$，$\\vec a$ 与 $\\vec b$ 的夹角为钝角，求实数 $x$ 的取值范围。",
+      "optionsJson": null,
+      "answer": "$x\\in(-\\infty,-\\dfrac{1}{6})\\cup(-\\dfrac{1}{6},0)\\cup(\\dfrac{3}{2},+\\infty)$",
+      "solutionMd": "$\\vec a\\cdot\\vec b=6x-4x^2$。夹角为钝角需数量积 $<0$：$4x^2-6x>0$，得 $x<0$ 或 $x>\\dfrac32$。还需剔除反向共线的情形：由 $\\vec a=\\lambda\\vec b$（$\\lambda<0$）得 $\\lambda=-4$、$x=-\\dfrac16$；又 $x=0$ 时 $\\vec b=\\vec0$ 夹角无意义，需排除。故 $x\\in(-\\infty,-\\dfrac16)\\cup(-\\dfrac16,0)\\cup(\\dfrac32,+\\infty)$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "夹角",
+        "钝角",
+        "剔除共线"
+      ]
+    },
+    {
+      "id": "zy-b4-q21",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $a_1=1$，$2^{n-1}a_n=a_{n+1}$（$n\\in\\mathbb N^*$ 且 $n\\geq2$），用累乘法求 $a_n$。",
+      "optionsJson": null,
+      "answer": "$a_n=2^{-\\frac{n(n-1)}{2}}$",
+      "solutionMd": "当 $n\\geq2$ 时 $\\dfrac{a_n}{a_{n-1}}=\\dfrac{1}{2^{n-1}}$。逐项相乘：$a_n=a_1\\cdot\\dfrac{a_2}{a_1}\\cdot\\dfrac{a_3}{a_2}\\cdots\\dfrac{a_n}{a_{n-1}}=\\dfrac{1}{2^{1+2+\\cdots+(n-1)}}=2^{-\\frac{n(n-1)}{2}}$。当 $n=1$ 时 $a_1=1=2^0$，公式同样成立。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "累乘法",
+        "通项公式",
+        "叠乘"
+      ]
+    },
+    {
+      "id": "zy-b4-q22",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "写出下列数列的一个通项公式：（1）$3,\\,33,\\,333,\\cdots$；（2）$\\dfrac23,\\,-1,\\,\\dfrac{10}{7},\\,-\\dfrac{17}{9},\\,\\dfrac{26}{11},\\,-\\dfrac{37}{13},\\cdots$；（3）$\\dfrac12,\\,\\dfrac34,\\,\\dfrac78,\\,\\dfrac{15}{16},\\cdots$；（4）$1,\\,0,\\,1,\\,0,\\,1,\\cdots$。",
+      "optionsJson": null,
+      "answer": "（1）$a_n=\\dfrac{10^n-1}{9}$；（2）$a_n=(-1)^{n+1}\\dfrac{n^2+1}{2n+1}$；（3）$a_n=\\dfrac{2^n-1}{2^n}$；（4）$a_n=\\dfrac{1+(-1)^{n+1}}{2}$",
+      "solutionMd": "（1）$3,33,333=\\dfrac{9}{9},\\dfrac{99}{9},\\dfrac{999}{9}$，故 $a_n=\\dfrac{10^n-1}{9}$。\n（2）各项取相反符号后为 $\\dfrac{2}{3},\\dfrac{5}{7},\\dfrac{10}{9},\\dfrac{17}{11},\\dfrac{26}{13},\\dfrac{37}{15}$，分子 $n^2+1$，分母 $2n+1$，符号 $(-1)^{n+1}$，故 $a_n=(-1)^{n+1}\\dfrac{n^2+1}{2n+1}$。\n（3）每项都等于 $1$ 减去 $\\dfrac1{2^n}$，故 $a_n=\\dfrac{2^n-1}{2^n}$。\n（4）奇数项为 $1$、偶数项为 $0$，可用 $a_n=\\dfrac{1+(-1)^{n+1}}{2}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "观察法",
+        "通项公式"
+      ]
+    },
+    {
+      "id": "zy-b4-q23",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知正项数列 $\\{a_n\\}$ 满足 $4S_n=a_n^2+2a_n-3$，求通项公式 $a_n$。",
+      "optionsJson": null,
+      "answer": "$a_n=2n+1$",
+      "solutionMd": "$n=1$ 时 $4a_1=a_1^2+2a_1-3$，即 $a_1^2-2a_1-3=0$，由 $a_1>0$ 得 $a_1=3$。当 $n\\geq2$ 时，$4a_n=4S_n-4S_{n-1}=a_n^2+2a_n-3-\\left(a_{n-1}^2+2a_{n-1}-3\\right)$，整理得 $(a_n+a_{n-1})(a_n-a_{n-1}-2)=0$。由 $a_n>0$ 知 $a_n+a_{n-1}>0$，故 $a_n-a_{n-1}=2$。所以 $\\{a_n\\}$ 是首项 $3$、公差 $2$ 的等差数列，$a_n=2n+1$，且 $n=1$ 时 $a_1=3$ 相符。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "an 与 Sn 关系",
+        "通项公式",
+        "等差数列"
+      ]
+    },
+    {
+      "id": "zy-b4-q24",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "challenge",
+      "stemMd": "已知 $\\dfrac{1}{2}a_1+\\dfrac{1}{2^2}a_2+\\cdots+\\dfrac{1}{2^n}a_n=2n+5$，求通项公式 $a_n$。",
+      "optionsJson": null,
+      "answer": "$n=1$ 时 $a_n=14$；$n\\geq2$ 时 $a_n=2^{n+1}$",
+      "solutionMd": "当 $n\\geq2$ 时，$\\dfrac{1}{2^n}a_n=\\left(2n+5\\right)-\\left(2(n-1)+5\\right)=2$，故 $a_n=2^{n+1}$。当 $n=1$ 时 $\\dfrac12a_1=7$，得 $a_1=14\\neq2^2$，故 $n=1$ 需单独写出。综上，$n=1$ 时 $a_n=14$；$n\\geq2$ 时 $a_n=2^{n+1}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "an 与 Sn 关系",
+        "检验 n=1"
+      ]
+    },
+    {
+      "id": "zy-b4-q25",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "已知 $a_n=\\dfrac{9^n(n+1)}{10^n}$（$n\\in\\mathbb N^*$），求数列 $\\{a_n\\}$ 的最大项。",
+      "optionsJson": null,
+      "answer": "最大项为 $a_8=a_9=\\dfrac{9^9}{10^8}$",
+      "solutionMd": "作商：$\\dfrac{a_{n+1}}{a_n}=\\dfrac9{10}\\cdot\\dfrac{n+2}{n+1}$。当 $\\dfrac{9(n+2)}{10(n+1)}\\geq1$ 即 $n\\leq8$ 时递增；$n=8$ 时 $\\dfrac{a_9}{a_8}=\\dfrac9{10}\\cdot\\dfrac{10}{9}=1$，即 $a_8=a_9$；$n\\geq9$ 时递减。故最大项为 $a_8=a_9=\\dfrac{9^9(n+1)}{10^n}$ 在 $n=8$（或 $9$）处的值 $\\dfrac{9^9}{10^8}$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "最大项",
+        "作商比较",
+        "单调性"
+      ]
+    },
+    {
+      "id": "zy-b4-q26",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "basic",
+      "stemMd": "已知数列 $\\{a_n\\}$ 满足 $a_n+a_{n+1}=\\dfrac{1}{2}$（$n\\in\\mathbb N^*$），$a_3=2$，求 $S_{21}$。",
+      "optionsJson": null,
+      "answer": "$\\dfrac{7}{2}$",
+      "solutionMd": "由 $a_2+a_3=\\dfrac12$ 得 $a_2=-\\dfrac32$，再由 $a_1+a_2=\\dfrac12$ 得 $a_1=2$。将 $S_{21}$ 写成 $a_1+(a_2+a_3)+(a_4+a_5)+\\cdots+(a_{20}+a_{21})$，共 $10$ 对相邻项，每对之和均为 $\\dfrac12$，故 $S_{21}=2+\\dfrac12\\times10=\\dfrac72$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "递推数列",
+        "分组求和"
+      ]
+    },
+    {
+      "id": "zy-b4-q27",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "$\\{a_n\\}$ 为等差数列，$d$ 为公差，解答：（1）$a_7-2a_4=1$，$a_3=0$，求 $d$；（2）$a_2+a_8=12$，求 $a_5$；（3）$S_2=4$，$S_4=20$，求 $d$；（4）$a_1=\\dfrac13$，$a_2+a_5=4$，且 $a_n=33$，求 $n$。",
+      "optionsJson": null,
+      "answer": "（1）$d=\\dfrac12$；（2）$a_5=6$；（3）$d=3$；（4）$n=50$",
+      "solutionMd": "（1）由 $a_7=a_3+4d$、$a_4=a_3+d$，得 $a_7-2a_4=(a_3+4d)-2(a_3+d)=2d-a_3=2d=1$，故 $d=\\dfrac12$。\n（2）$a_2+a_8=2a_5=12$，$a_5=6$。\n（3）$S_2=a_1+a_2=4$，$S_4=20$，故 $a_3+a_4=16$；又 $a_3+a_4=(a_1+a_2)+4d=4+4d$，得 $4d=12$，$d=3$。\n（4）$a_2+a_5=2a_1+5d=\\dfrac23+5d=4$，得 $d=\\dfrac23$；$a_n=\\dfrac13+\\dfrac23(n-1)=33$，解得 $n=50$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "等差数列",
+        "通项",
+        "中项",
+        "前 n 项和"
+      ]
+    },
+    {
+      "id": "zy-b4-q28",
+      "kpId": "kp-seq",
+      "type": "blank",
+      "difficulty": "intermediate",
+      "stemMd": "$\\{a_n\\}$ 为等差数列，若 $a_1+3a_8+a_{15}=60$，则 $2a_9-a_{10}=$ ________。",
+      "optionsJson": null,
+      "answer": "$12$",
+      "solutionMd": "由 $a_1+3(a_1+7d)+(a_1+14d)=5(a_1+7d)=60$ 得 $a_1+7d=12$。而 $2a_9-a_{10}=2(a_1+8d)-(a_1+9d)=a_1+7d=12$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "等差数列",
+        "整体代换"
+      ]
+    },
+    {
+      "id": "zy-b4-q29",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "等差数列 $\\{a_n\\}$ 共 $n$ 项，前 $4$ 项和为 $21$，后 $4$ 项和为 $67$，各项和为 $286$，求项数 $n$。",
+      "optionsJson": null,
+      "answer": "$26$",
+      "solutionMd": "由等差数列对称性，$a_1+a_n=a_2+a_{n-1}=a_3+a_{n-2}=a_4+a_{n-3}$，故 $(a_1+a_2+a_3+a_4)+(a_{n-3}+a_{n-2}+a_{n-1}+a_n)=4(a_1+a_n)=21+67=88$，得 $a_1+a_n=22$。由 $S_n=\\dfrac{n(a_1+a_n)}{2}=11n=286$，解得 $n=26$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "等差数列",
+        "对称和",
+        "求和公式"
+      ]
+    },
+    {
+      "id": "zy-b4-q30",
+      "kpId": "kp-seq",
+      "type": "solution",
+      "difficulty": "intermediate",
+      "stemMd": "等差数列 $\\{a_n\\}$ 中，$a_1+a_4+a_7=45$，$a_2+a_5+a_8=39$，求 $a_3+a_6+a_9$ 与 $a_8+a_{11}+a_{14}$ 的值。",
+      "optionsJson": null,
+      "answer": "$a_3+a_6+a_9=33$，$a_8+a_{11}+a_{14}=3$",
+      "solutionMd": "三组三项和依次构成公差为 $3d$ 的等差数列：$a_1+a_4+a_7=3a_4=45$，$a_2+a_5+a_8=3a_5=39$，故 $d=-2$，$a_5=13$。![等差数列奇偶项和示意](/api/media/questions/b4a00403-0000-4000-8000-000000000003.png)\n于是 $a_3+a_6+a_9=3a_6=3(a_5+d)=3\\times11=33$；又 $a_{11}=a_5+6d=13-12=1$，故 $a_8+a_{11}+a_{14}=3a_{11}=3\\times1=3$。",
+      "source": "状元笔记",
+      "tagsJson": [
+        "等差数列",
+        "对称和",
+        "分组性质"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-45",
+      "title": "解三角形 · 两解问题与判断形状",
+      "tagline": "大边对大角 · 边角互化判形状",
+      "summary": "正弦定理求角时先由“大边对大角”判断解的个数；判断三角形形状的通法是“边化角”或“角化边”，把条件化为 $\\sin2A=\\sin2B$ 这类可分解的等式。整理自《状元笔记》第 76–82 页。",
+      "steps": [
+        "正弦定理求角：$\\sin C=\\dfrac{c\\sin B}{b}$；若 $\\sin C=\\dfrac{\\sqrt2}2$ 这类一解二解并存的值，必须检查 $c$ 与 $b$ 的大小关系决定取几个角。",
+        "大边对大角：$c>b\\iff C>B$；$c=b\\iff C=B$；两解时两套三角形都要写出。",
+        "判断形状第一步：用正弦定理把边统一化成角（$a=2R\\sin A$），或用余弦定理把角统一化成边。",
+        "常见化简目标：$\\sin2A=\\sin2B\\Rightarrow A=B$ 或 $A+B=\\dfrac\\pi2$（等腰或直角）；$\\sin(A-B)=0\\Rightarrow A=B$（等腰）。",
+        "切化弦（$\\tan A\\to\\dfrac{\\sin A}{\\cos A}$）是处理含切条件的第一反应，化简后再用内角和 $A+B+C=\\pi$。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R",
+          "caption": "正弦定理"
+        },
+        {
+          "latex": "c>b\\iff C>B,\\qquad \\sin C=\\frac{c\\sin B}{b}",
+          "caption": "两解判断依据"
+        },
+        {
+          "latex": "\\sin2A=\\sin2B\\iff 2A=2B\\ \\text{或}\\ 2A+2B=\\pi",
+          "caption": "等腰或直角"
+        },
+        {
+          "latex": "a\\cos A=b\\cos B\\iff \\sin2A=\\sin2B",
+          "caption": "经典形状条件"
+        }
+      ],
+      "exampleMd": "$b=2$，$B=30^\\circ$，$c=2\\sqrt2$：$\\sin C=\\dfrac{\\sqrt2}2$，由 $c>b$ 知 $C=45^\\circ$ 或 $135^\\circ$ 均可，对应 $A=105^\\circ$ 或 $15^\\circ$，是典型的两解问题。",
+      "pitfallMd": "用 $\\sin2A=\\sin2B$ 时别忘了 $2A+2B=\\pi$ 这一支，否则会漏掉直角三角形；$\\sin(A-B)=0$ 在 $A,B\\in(0,\\pi)$ 内只能得 $A=B$，不能得出 $A-B=\\pi$。",
+      "questionIds": [
+        "trig-01",
+        "zy-b4-q01",
+        "zy-b4-q02",
+        "zy-b4-q03",
+        "zy-b4-q04"
+      ],
+      "sortOrder": 45
+    },
+    {
+      "id": "method-46",
+      "title": "解三角形应用 · 方位角、仰角与测量",
+      "tagline": "画图建模 · 正余弦定理求距离",
+      "summary": "应用题三步：把方位角、仰角翻译成三角形内角；画出示意图并标出已知量；选正弦或余弦定理求目标距离，再与阈值比较作答。整理自《状元笔记》第 81–82 页。",
+      "steps": [
+        "概念澄清：方位角是从指北方向线顺时针转到目标方向线的角（如北偏东 $30^\\circ$）；仰角是目标视线在水平视线上方时与水平线的夹角，下方为俯角；坡角是坡面与水平面的夹角，坡比是坡角的正切。",
+        "按题意画图，把已知角、已知边、目标量全部标在图上，注意外角关系（如航行方向上的第二测点角是第一测点角与 $\\angle ASB$ 之和）。",
+        "选定理：两角一边用正弦定理；两边夹角或三边用余弦定理。",
+        "求出的距离与题目给定的阈值比较，最后用文字回答“有危险 / 无危险”或“大约多少米”。",
+        "测到对岸同一点的两个视角常构成等腰三角形（两底角相等），可直接得到等边关系简化计算。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\text{外角关系}:\\quad \\angle SBC=\\angle SAB+\\angle ASB",
+          "caption": "航行测量中的外角"
+        },
+        {
+          "latex": "d=BS\\sin\\theta",
+          "caption": "到航线的最近距离"
+        },
+        {
+          "latex": "r=\\frac{S}{p}=\\frac{2S}{a+b+c}",
+          "caption": "内切圆半径（$p$ 为半周长）"
+        }
+      ],
+      "exampleMd": "船沿直线航行，$AB=15$ 海里，在 $A$ 处测灯塔 $S$ 与航线夹角 $15^\\circ$，在 $B$ 处夹角 $30^\\circ$：外角关系得 $\\angle ASB=15^\\circ=\\angle SAB$，故 $BS=AB=15$，最近距离 $SC=15\\sin30^\\circ=7.5$ 海里 $<10$，有危险。",
+      "pitfallMd": "方位角必须从正北方向起算顺时针，别与“东偏北”混淆；外角关系用错会让等腰判断失效；最后一定要回到实际问题作答，不能只给数值。",
+      "questionIds": [
+        "zy-b4-q05",
+        "zy-b4-q10"
+      ],
+      "sortOrder": 46
+    },
+    {
+      "id": "method-47",
+      "title": "向量共线定理与三点共线的系数条件",
+      "tagline": "λμ=1 与 λ+μ=1 两种形式",
+      "summary": "共线定理的两种坐标化：以不共线向量 $\\vec a,\\vec b$ 为基底时 $\\overrightarrow{AB}=\\lambda\\vec a+\\vec b$、$\\overrightarrow{AC}=\\vec a+\\mu\\vec b$ 共线等价于 $\\lambda\\mu=1$；过定点 $O$ 的三点共线则是系数和为 $1$。整理自《状元笔记》第 85–86 页。",
+      "steps": [
+        "基底唯一性：$\\vec a,\\vec b$ 不共线时，$x\\vec a+y\\vec b=x\\vec a+y\\vec b\\iff$ 系数对应相等，这是比较系数法的依据。",
+        "形式一（共起点 $O$）：$A$、$B$、$C$ 共线 $\\iff\\overrightarrow{OA}=\\lambda\\overrightarrow{OB}+\\mu\\overrightarrow{OC}$ 且 $\\lambda+\\mu=1$。",
+        "形式二（双终点）：$\\overrightarrow{AB}=\\lambda\\vec a+\\vec b$、$\\overrightarrow{AC}=\\vec a+\\mu\\vec b$，$A$、$B$、$C$ 共线 $\\iff\\lambda\\mu=1$。",
+        "中点模型：$M$ 为 $BC$ 中点 $\\iff\\overrightarrow{AM}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$，过中点的直线截得的比例常用 $m+n=2$。",
+        "解题套路：先用中点或重心把目标向量表示成基底，再用“共线 ⇒ 系数成比例”或“系数和为 $1$”列方程。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\overrightarrow{OA}=\\lambda\\overrightarrow{OB}+\\mu\\overrightarrow{OC},\\ A,B,C\\ \\text{共线}\\iff\\lambda+\\mu=1",
+          "caption": "系数和为 1"
+        },
+        {
+          "latex": "\\overrightarrow{AB}=\\lambda\\vec a+\\vec b,\\ \\overrightarrow{AC}=\\vec a+\\mu\\vec b\\iff\\lambda\\mu=1",
+          "caption": "系数积为 1"
+        },
+        {
+          "latex": "\\overrightarrow{AM}=\\frac12(\\overrightarrow{AB}+\\overrightarrow{AC})",
+          "caption": "中点公式"
+        },
+        {
+          "latex": "\\text{过 }BC\\text{ 中点 }O:\\quad m\\overrightarrow{AM}+n\\overrightarrow{AN}=2\\overrightarrow{AO}\\Rightarrow m+n=2",
+          "caption": "截线比例模型"
+        }
+      ],
+      "exampleMd": "$\\vec a,\\vec b$ 不共线，$\\overrightarrow{AB}=\\lambda\\vec a+\\vec b$、$\\overrightarrow{AC}=\\vec a+\\mu\\vec b$：由 $\\overrightarrow{AB}=k\\overrightarrow{AC}$ 比较系数得 $\\lambda=k$、$1=k\\mu$，故 $\\lambda\\mu=1$。",
+      "pitfallMd": "两种形式不要混用：$\\lambda+\\mu=1$ 的前提是三个向量从同一点 $O$ 出发；基底不共线才能比较系数，若 $\\vec a,\\vec b$ 共线则结论不成立。",
+      "questionIds": [
+        "zy-b4-q06",
+        "zy-b4-q07",
+        "zy-b4-q08"
+      ],
+      "sortOrder": 47
+    },
+    {
+      "id": "method-48",
+      "title": "三角形重心的向量表达与定比分点",
+      "tagline": "AG=⅓(AB+AC) · AG+BG+CG=0 · 截线比例",
+      "summary": "重心是向量工具最常用的“心”：三条中线交点，把顶点到重心、重心到对边中点的比例（2:1）翻译成向量等式，可秒解一系列交点比例题。整理自《状元笔记》第 84–87 页。",
+      "steps": [
+        "重心 $G$ 满足 $\\overrightarrow{AG}=\\dfrac13(\\overrightarrow{AB}+\\overrightarrow{AC})$（对三个顶点都成立）。",
+        "等价形式：$\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec0$，或 $\\overrightarrow{OG}=\\dfrac13(\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC})$（$O$ 为任意定点）。",
+        "重心分中线成 $2:1$：$AG=2GM$，即 $\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AM}$。",
+        "过重心的直线截 $AB$、$AC$ 于 $E$、$F$：若 $\\overrightarrow{AB}=\\lambda_1\\overrightarrow{AE}$、$\\overrightarrow{AC}=\\lambda_2\\overrightarrow{AF}$，则 $\\dfrac1{\\lambda_1}+\\dfrac1{\\lambda_2}=3$。",
+        "一般交点比例题：设 $\\overrightarrow{AP}=k\\overrightarrow{AM}$，再用另一条线上的共线条件（如 $P$ 在 $BN$ 上）比较系数求 $k$，最后 $AP:PM=k:(1-k)$。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\overrightarrow{AG}=\\frac13(\\overrightarrow{AB}+\\overrightarrow{AC})",
+          "caption": "重心基本式"
+        },
+        {
+          "latex": "\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec0",
+          "caption": "零和形式"
+        },
+        {
+          "latex": "\\overrightarrow{AG}=\\frac23\\overrightarrow{AM},\\quad AM\\ \\text{为中线}",
+          "caption": "重心分中线 2:1"
+        },
+        {
+          "latex": "\\text{过 }G\\text{ 的截线}:\\quad \\frac1{\\lambda_1}+\\frac1{\\lambda_2}=3",
+          "caption": "截线比例结论"
+        }
+      ],
+      "exampleMd": "$\\triangle ABC$ 中 $M$ 为 $BC$ 中点、$N$ 在 $AC$ 上且 $AN=2NC$，$AM\\cap BN=P$：设 $\\overrightarrow{AP}=k\\overrightarrow{AM}$ 并用 $P\\in BN$ 比较系数得 $k=\\dfrac45$，故 $AP:PM=4:1$。![向量共线条件的两种系数形式](/api/media/questions/b4a00401-0000-4000-8000-000000000001.png)",
+      "pitfallMd": "重心公式对任意顶点都成立，但系数是 $\\dfrac13$ 不是 $\\dfrac23$；用共线条件比较系数时，基底必须是不共线的两个向量；截线比例结论 $3$ 来自“系数和为 $1$”，换成别的定点结论会变。",
+      "questionIds": [
+        "zy-b4-q08",
+        "zy-b4-q09",
+        "zy-b4-q18"
+      ],
+      "sortOrder": 48
+    },
+    {
+      "id": "method-49",
+      "title": "向量坐标运算 · 平行、垂直、模长与夹角",
+      "tagline": "坐标化是向量问题的万能钥匙",
+      "summary": "建立坐标系后，平行、垂直、模长、夹角全部化为代数运算：平行看交叉相乘相等，垂直看数量积为零，模长用平方和，夹角用余弦公式。整理自《状元笔记》第 88–93 页。",
+      "steps": [
+        "坐标运算四则：$\\vec a\\pm\\vec b=(x_1\\pm x_2,\\,y_1\\pm y_2)$，$\\lambda\\vec a=(\\lambda x_1,\\lambda y_1)$，$\\overrightarrow{AB}=(x_B-x_A,\\,y_B-y_A)$。",
+        "平行：$\\vec a\\parallel\\vec b\\iff x_1y_2-x_2y_1=0$（几何形式 $\\vec b=\\lambda\\vec a$）。",
+        "垂直：$\\vec a\\perp\\vec b\\iff x_1x_2+y_1y_2=0$。",
+        "模长：$|\\vec a|=\\sqrt{x^2+y^2}$，$|\\overrightarrow{AB}|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$。",
+        "夹角：$\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$，$\\theta\\in[0,\\pi]$；求角先算数量积与两个模。",
+        "平行四边形顶点问题用 $\\overrightarrow{AB}=\\overrightarrow{DC}$ 直接移点。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\vec a\\parallel\\vec b\\iff x_1y_2-x_2y_1=0",
+          "caption": "平行的坐标条件"
+        },
+        {
+          "latex": "\\vec a\\perp\\vec b\\iff x_1x_2+y_1y_2=0",
+          "caption": "垂直的坐标条件"
+        },
+        {
+          "latex": "|\\vec a|=\\sqrt{x^2+y^2},\\quad \\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}",
+          "caption": "模长与夹角"
+        },
+        {
+          "latex": "\\overrightarrow{AB}=\\overrightarrow{DC}\\ (\\text{平行四边形 }ABCD)",
+          "caption": "对边相等"
+        }
+      ],
+      "exampleMd": "$\\vec a=(1,2)$，$\\vec b=(x,1)$，$\\vec u=\\vec a+2\\vec b=(2x+1,4)$，$\\vec v=2\\vec a-\\vec b=(2-x,3)$，由 $\\vec u\\parallel\\vec v$ 得 $3(2x+1)-4(2-x)=0$，解得 $x=\\dfrac12$。",
+      "pitfallMd": "平行条件是“交叉相乘相等”（$x_1y_2-x_2y_1=0$），与垂直条件容易记混；平行四边形字母顺序 $ABCD$ 是按周界排列的，$\\overrightarrow{AB}=\\overrightarrow{DC}$ 别写成 $\\overrightarrow{AB}=\\overrightarrow{CD}$。",
+      "questionIds": [
+        "zy-b4-q11",
+        "zy-b4-q12",
+        "zy-b4-q13"
+      ],
+      "sortOrder": 49
+    },
+    {
+      "id": "method-50",
+      "title": "数量积 · 定义、运算律与投影",
+      "tagline": "数量积是数不是向量 · 没有除法",
+      "summary": "数量积 $\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta$ 的结果是数，满足交换律与对加法的分配律，但结合律 $(\\vec a\\cdot\\vec b)\\cdot\\vec c$ 没有意义。整理自《状元笔记》第 89–90 页。",
+      "steps": [
+        "定义：$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta$（$\\theta$ 为夹角，$0\\leq\\theta\\leq\\pi$）；零向量与任何向量的数量积为 $0$。",
+        "投影：$|\\vec a|\\cos\\theta$ 叫 $\\vec a$ 在 $\\vec b$ 方向上的投影（是一个数），$\\vec a\\cdot\\vec b=|\\vec b|\\times$（$\\vec a$ 在 $\\vec b$ 上的投影）。",
+        "运算律：交换律成立；$\\lambda$ 可提出；对加法分配。$(\\vec a\\cdot\\vec b)\\cdot\\vec c\\ne\\vec a\\cdot(\\vec b\\cdot\\vec c)$，$\\vec a\\cdot\\vec b$ 是数，不能再与向量点乘。",
+        "常用恒等式：$(\\vec a\\pm\\vec b)^2=|\\vec a|^2\\pm2\\vec a\\cdot\\vec b+|\\vec b|^2$，$(\\vec a+\\vec b)(\\vec a-\\vec b)=|\\vec a|^2-|\\vec b|^2$。",
+        "夹角符号：数量积 $>0$ 夹角为锐角（需剔除同向共线）、$=0$ 垂直、$<0$ 钝角（需剔除反向共线）。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta\\in\\mathbb{R}",
+          "caption": "数量积定义"
+        },
+        {
+          "latex": "(\\vec a\\pm\\vec b)^2=|\\vec a|^2\\pm2\\vec a\\cdot\\vec b+|\\vec b|^2",
+          "caption": "完全平方"
+        },
+        {
+          "latex": "\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}",
+          "caption": "夹角公式"
+        },
+        {
+          "latex": "(\\vec a\\cdot\\vec b)\\cdot\\vec c\\ \\text{无意义},\\quad (\\vec a\\cdot\\vec b)^2\\ne|\\vec a|^2|\\vec b|^2",
+          "caption": "易错警示"
+        }
+      ],
+      "exampleMd": "$|\\vec a|=1$，$|\\vec b|=2$，夹角 $120^\\circ$：$\\vec a\\cdot\\vec b=2\\cos120^\\circ=-1$，$|2\\vec a+\\vec b|^2=4|\\vec a|^2+4\\vec a\\cdot\\vec b+|\\vec b|^2=4-4+4=4$，故 $|2\\vec a+\\vec b|=2$。",
+      "pitfallMd": "数量积不满足结合律，$(\\vec a\\cdot\\vec b)\\cdot\\vec c$ 不能写；由 $\\vec a\\cdot\\vec b>0$ 直接断言夹角为锐角是错的，还要排除同向共线；$\\vec a^2=|\\vec a|^2$ 是模长平方的简写，别当成向量。",
+      "questionIds": [
+        "zy-b4-q15",
+        "zy-b4-q16",
+        "zy-b4-q17"
+      ],
+      "sortOrder": 50
+    },
+    {
+      "id": "method-51",
+      "title": "夹角的符号问题 · 锐角与钝角必须剔除共线",
+      "tagline": "数量积定号 · 共线去根",
+      "summary": "“夹角为锐角”对应数量积大于零且排除同向共线；“夹角为钝角”对应数量积小于零且排除反向共线。用基底不共线的唯一性列出共线方程并求出被排除的参数值。整理自《状元笔记》第 89、93 页。",
+      "steps": [
+        "锐角：$\\vec u\\cdot\\vec v>0$ 且 $\\vec u,\\vec v$ 不同向共线；钝角：$\\vec u\\cdot\\vec v<0$ 且 $\\vec u,\\vec v$ 不反向共线。",
+        "共线检验：把 $\\vec u=\\lambda\\vec v$ 按基底展开，比较系数得两个方程，解出参数的临界值并剔除。",
+        "若某参数使其中一个向量变成零向量，夹角无意义，也必须剔除。",
+        "解一元二次不等式得参数的主区间，再从区间中挖去临界值，写成区间并集。",
+        "同向共线对应 $\\lambda>0$，反向共线对应 $\\lambda<0$，按题目要求取舍。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\text{锐角}:\\quad \\vec u\\cdot\\vec v>0\\ \\text{且排除同向共线}",
+          "caption": "锐角条件"
+        },
+        {
+          "latex": "\\text{钝角}:\\quad \\vec u\\cdot\\vec v<0\\ \\text{且排除反向共线}",
+          "caption": "钝角条件"
+        },
+        {
+          "latex": "\\vec u=\\lambda\\vec v\\ \\text{按基底比较系数}",
+          "caption": "共线检验方法"
+        }
+      ],
+      "exampleMd": "$\\vec a=(-2,4x)$，$\\vec b=(-3x,-x)$ 夹角为钝角：$\\vec a\\cdot\\vec b=6x-4x^2<0$ 得 $x<0$ 或 $x>\\dfrac32$；反向共线时 $\\lambda=-4$、$x=-\\dfrac16$，又 $x=0$ 时 $\\vec b=\\vec0$ 需排除，故 $x\\in\\left(-\\infty,-\\dfrac16\\right)\\cup\\left(-\\dfrac16,0\\right)\\cup\\left(\\dfrac32,+\\infty\\right)$。",
+      "pitfallMd": "漏掉共线剔除是这一类题的头号失分点；零向量与任何向量谈不上夹角，参数使向量为零时也要挖去；主区间由数量积符号决定，别把方向弄反。",
+      "questionIds": [
+        "zy-b4-q14",
+        "zy-b4-q20"
+      ],
+      "sortOrder": 51
+    },
+    {
+      "id": "method-52",
+      "title": "三角形四心的向量刻画",
+      "tagline": "重心 · 外心 · 垂心 · 内心一表通",
+      "summary": "用一个向量等式判定三角形“心”的类型：零和式定重心、等模长定外心、数量积相等定垂心、角平分线与内切圆定内心。整理自《状元笔记》第 85、91 页。",
+      "steps": [
+        "重心 $G$：$\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec0$；也是三条中线交点。",
+        "外心 $O$：$|\\overrightarrow{OA}|=|\\overrightarrow{OB}|=|\\overrightarrow{OC}|$；也是三边垂直平分线交点、外接圆圆心。",
+        "垂心 $H$：$\\overrightarrow{HA}\\cdot\\overrightarrow{HB}=\\overrightarrow{HB}\\cdot\\overrightarrow{HC}=\\overrightarrow{HC}\\cdot\\overrightarrow{HA}$；也是三条高所在直线交点。",
+        "内心 $I$：三条角平分线交点，到三边距离相等（内切圆圆心），$r=\\dfrac{2S}{a+b+c}$。",
+        "垂心推导：$\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=\\overrightarrow{OB}\\cdot\\overrightarrow{OC}\\iff\\overrightarrow{OB}\\cdot\\overrightarrow{CA}=0\\iff OB\\perp CA$。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\text{重心}:\\ \\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec0",
+          "caption": "零和式"
+        },
+        {
+          "latex": "\\text{外心}:\\ |\\overrightarrow{OA}|=|\\overrightarrow{OB}|=|\\overrightarrow{OC}|",
+          "caption": "等模长式"
+        },
+        {
+          "latex": "\\text{垂心}:\\ \\overrightarrow{OA}\\cdot\\overrightarrow{OB}=\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=\\overrightarrow{OC}\\cdot\\overrightarrow{OA}",
+          "caption": "数量积相等式"
+        },
+        {
+          "latex": "r=\\frac{2S_{\\triangle}}{a+b+c}",
+          "caption": "内切圆半径"
+        }
+      ],
+      "exampleMd": "由 $\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=\\overrightarrow{OB}\\cdot\\overrightarrow{OC}$ 得 $\\overrightarrow{OB}\\cdot(\\overrightarrow{OA}-\\overrightarrow{OC})=\\overrightarrow{OB}\\cdot\\overrightarrow{CA}=0$，即 $OB\\perp CA$；同理可得另两条垂直，故 $O$ 为垂心。",
+      "pitfallMd": "垂心的等式必须三条数量积全部相等（两条相等只能推出一条垂直）；外心条件是模长相等，不是位置向量之和为零；重心在外心、垂心连线（欧拉线）上，$HG=2GO$。",
+      "questionIds": [
+        "zy-b4-q19",
+        "zy-b4-q10"
+      ],
+      "sortOrder": 52
+    },
+    {
+      "id": "method-53",
+      "title": "数列通项公式四法 · 观察、公式、累加、累乘",
+      "tagline": "先猜结构 · 再验证 n=1",
+      "summary": "求通项先观察结构（符号、分子分母、幂次）；已知 $S_n$ 用公式法；已知 $a_{n+1}=a_n+f(n)$ 用累加法；已知 $a_{n+1}=p(n)a_n$ 用累乘法。整理自《状元笔记》第 94 页。",
+      "steps": [
+        "观察法：把每项拆成“符号 $\\times$ 分子 $\\times$ 分母”与 $n$ 的对应关系，注意把 $-1$ 看成 $\\dfrac11$、把 $1$ 看成 $\\dfrac{2^1-1}{2^1}$ 等变形。",
+        "公式法：$a_1=S_1$，$n\\geq2$ 时 $a_n=S_n-S_{n-1}$，最后必须检验 $n=1$ 是否能合并。",
+        "累加法：$a_{n+1}-a_n=f(n)$，则 $a_n=a_1+\\sum_{k=1}^{n-1}f(k)$；$f(n)$ 为等差、等比或可裂项时直接求和。",
+        "累乘法：$\\dfrac{a_{n+1}}{a_n}=g(n)>0$，则 $a_n=a_1\\prod_{k=1}^{n-1}g(k)$；指数型乘积用等差数列求和收拢。",
+        "常见结构速记：$3,33,333$ 对应 $\\dfrac{10^n-1}{9}$；$\\dfrac12,\\dfrac34,\\dfrac78$ 对应 $1-\\dfrac1{2^n}$；$1,0,1,0$ 对应 $\\dfrac{1+(-1)^{n+1}}2$。"
+      ],
+      "formulas": [
+        {
+          "latex": "a_1=S_1,\\qquad a_n=S_n-S_{n-1}\\ (n\\geq2)",
+          "caption": "公式法（须检验 $n=1$）"
+        },
+        {
+          "latex": "a_{n+1}-a_n=f(n)\\Rightarrow a_n=a_1+\\sum_{k=1}^{n-1}f(k)",
+          "caption": "累加法"
+        },
+        {
+          "latex": "\\frac{a_{n+1}}{a_n}=g(n)\\Rightarrow a_n=a_1\\prod_{k=1}^{n-1}g(k)",
+          "caption": "累乘法"
+        },
+        {
+          "latex": "1+2+\\cdots+(n-1)=\\frac{n(n-1)}{2}",
+          "caption": "指数收拢常用和"
+        }
+      ],
+      "exampleMd": "已知 $a_1=1$，$2^{n-1}a_n=a_{n+1}$：$\\dfrac{a_n}{a_{n-1}}=\\dfrac1{2^{n-1}}$，累乘得 $a_n=2^{-\\left(1+2+\\cdots+(n-1)\\right)}=2^{-\\frac{n(n-1)}2}$。",
+      "pitfallMd": "累加、累乘得到的通项默认从 $n\\geq2$ 推出，要代 $n=1$ 验证；观察法结论只需“一个通项”，写最简形式即可；指数位置的等差求和别漏首项。",
+      "questionIds": [
+        "zy-b4-q21",
+        "zy-b4-q22"
+      ],
+      "sortOrder": 53
+    },
+    {
+      "id": "method-54",
+      "title": "由前 n 项和求通项 · 检验 n=1 与分段",
+      "tagline": "Sn − Sn−1 · 含参加权型要分段",
+      "summary": "公式法求通项的核心动作只有两步：$n\\geq2$ 时作差 $a_n=S_n-S_{n-1}$，然后代 $n=1$ 检验能否合并；含 $\\dfrac{1}{2^n}a_n$ 这类加权结构先对 $n$ 与 $n-1$ 的等式作差。整理自《状元笔记》第 95–96 页。",
+      "steps": [
+        "标准公式法：$a_1=S_1$；$n\\geq2$ 时 $a_n=S_n-S_{n-1}$；若 $a_1$ 恰好满足通项式则合并，否则分段书写。",
+        "作差前先把 $S_n$ 的表达式化简（如 $4S_n=a_n^2+2a_n-3$ 型），利用 $S_n-S_{n-1}=a_n$ 得到关于 $a_n,a_{n-1}$ 的关系，再因式分解定号。",
+        "含参数方程中因式 $(a_n+a_{n-1})$ 恒正时，可直接得 $a_n-a_{n-1}=d$（等差）。",
+        "加权求和型 $\\sum\\limits_{k=1}^n c_ka_k=T_n$：对 $n\\geq2$ 作差 $c_na_n=T_n-T_{n-1}$，单独算 $n=1$。",
+        "最后写出分段形式并各代一项回验原式。"
+      ],
+      "formulas": [
+        {
+          "latex": "a_n=S_n-S_{n-1}\\ (n\\geq2)",
+          "caption": "通项分段公式：$n=1$ 时 $a_n=S_1$，$n\\geq2$ 时 $a_n=S_n-S_{n-1}$"
+        },
+        {
+          "latex": "4S_n=a_n^2+2a_n-3\\Rightarrow a_n-a_{n-1}=2",
+          "caption": "化简出等差结构"
+        },
+        {
+          "latex": "\\sum_{k=1}^n\\frac{1}{2^k}a_k=2n+5\\Rightarrow\\frac{1}{2^n}a_n=2\\ (n\\geq2)",
+          "caption": "加权型作差"
+        }
+      ],
+      "exampleMd": "已知 $\\dfrac12a_1+\\dfrac1{2^2}a_2+\\cdots+\\dfrac1{2^n}a_n=2n+5$：$n\\geq2$ 时作差得 $\\dfrac1{2^n}a_n=2$，即 $a_n=2^{n+1}$；$n=1$ 时 $\\dfrac12a_1=7$，$a_1=14$，故通项必须分段。",
+      "pitfallMd": "$n=1$ 不满足 $n\\geq2$ 的通项却硬合并，是最常见的错误；作差只对 $n\\geq2$ 成立；等差结构的判定要说明因式恒正或恒负，不能随手约掉。",
+      "questionIds": [
+        "zy-b4-q23",
+        "zy-b4-q24"
+      ],
+      "sortOrder": 54
+    },
+    {
+      "id": "method-55",
+      "title": "数列最大项与奇偶结构求和",
+      "tagline": "作商比较 · 相邻项配对",
+      "summary": "含指数与 $n$ 乘积的通项（如 $\\dfrac{9^n(n+1)}{10^n}$）用作商 $\\dfrac{a_{n+1}}{a_n}$ 找单调转折点；形如 $a_n+a_{n+1}=c$ 的递推用相邻配对求部分和。整理自《状元笔记》第 96 页。",
+      "steps": [
+        "最大项：作商 $\\dfrac{a_{n+1}}{a_n}$，令其 $\\geq1$ 解出 $n$ 的范围，得到递增段与递减段的分界；分界处可能有两项相等同为最大。",
+        "最小项同理：令 $\\dfrac{a_{n+1}}{a_n}\\leq1$，或对二次型通项配方。",
+        "配对求和：$a_n+a_{n+1}=c$ 时，把 $S_{2k+1}$ 写成首项加上 $k$ 对，每对和为 $c$。",
+        "先由递推求出第一项（如 $a_2=c-a_3$），再决定配对从哪一项开始。",
+        "作商含参数时注意分母为正（如 $10^n$），符号讨论可省略。"
+      ],
+      "formulas": [
+        {
+          "latex": "\\frac{a_{n+1}}{a_n}\\geq1\\Rightarrow\\text{递增段},\\qquad \\frac{a_{n+1}}{a_n}\\leq1\\Rightarrow\\text{递减段}",
+          "caption": "作商定位最大项"
+        },
+        {
+          "latex": "a_n+a_{n+1}=c\\Rightarrow S_{2k+1}=a_1+kc\\quad(\\text{需先求 }a_1)",
+          "caption": "相邻配对求和"
+        },
+        {
+          "latex": "\\frac{9^{n+1}(n+2)}{10^{n+1}}\\bigg/\\frac{9^n(n+1)}{10^n}=\\frac9{10}\\cdot\\frac{n+2}{n+1}",
+          "caption": "典型作商"
+        }
+      ],
+      "exampleMd": "$a_n=\\dfrac{9^n(n+1)}{10^n}$：$\\dfrac{a_{n+1}}{a_n}=\\dfrac9{10}\\cdot\\dfrac{n+2}{n+1}\\geq1\\iff n\\leq8$，且 $\\dfrac{a_9}{a_8}=1$，故最大项为 $a_8=a_9=\\dfrac{9^9}{10^8}$。",
+      "pitfallMd": "作商后“等于 1”的点要单独验证，可能两项同为最大；配对求和前必须先算出首项，别默认从 $a_1+a_2$ 开始；$S_{2k+1}$ 是首项加 $k$ 对，不是 $k+1$ 对。",
+      "questionIds": [
+        "zy-b4-q25",
+        "zy-b4-q26"
+      ],
+      "sortOrder": 55
+    },
+    {
+      "id": "method-56",
+      "title": "等差数列 · 定义、通项与判定",
+      "tagline": "an=kn+b 是判定的代数特征",
+      "summary": "等差数列的一切计算都围绕 $a_n=a_1+(n-1)d$ 与 $a_m=a_n+(m-n)d$ 展开；判定有定义法、通项式、中项式、前 $n$ 项和式四条路径。整理自《状元笔记》第 96–98 页。",
+      "steps": [
+        "定义：$a_n-a_{n-1}=d$（$n\\geq2$，$d$ 为常数）；$d>0$ 递增，$d<0$ 递减，$d=0$ 常数列。",
+        "通项：$a_n=a_1+(n-1)d=a_m+(n-m)d$；两点式 $d=\\dfrac{a_n-a_m}{n-m}$。",
+        "等差中项：$A=\\dfrac{a+b}{2}$ 当且仅当 $a,A,b$ 成等差；$2a_n=a_{n-1}+a_{n+1}$（$n\\geq2$）。",
+        "判定四法：定义法 $a_{n+1}-a_n=d$；通项法 $a_n=kn+b$（$k,b$ 为常数）；中项法 $2a_n=a_{n-1}+a_{n+1}$；求和法 $S_n=An^2+Bn$（$A,B$ 为常数，$A\\ne0$）。",
+        "对称性质：$m+n=p+q\\Rightarrow a_m+a_n=a_p+a_q$（特别地 $2a_k=a_{k-i}+a_{k+i}$）；$a_k$ 可用 $a_1+3a_8+a_{15}=5(a_1+7d)$ 这类整体代换。"
+      ],
+      "formulas": [
+        {
+          "latex": "a_n=a_1+(n-1)d=a_m+(n-m)d",
+          "caption": "通项与两点式"
+        },
+        {
+          "latex": "d=\\frac{a_n-a_m}{n-m}",
+          "caption": "公差两点式"
+        },
+        {
+          "latex": "2a_n=a_{n-1}+a_{n+1}\\ (n\\geq2)",
+          "caption": "等差中项"
+        },
+        {
+          "latex": "m+n=p+q\\Rightarrow a_m+a_n=a_p+a_q",
+          "caption": "对称和性质"
+        },
+        {
+          "latex": "S_n=An^2+Bn\\ (A\\ne0)\\iff\\{a_n\\}\\ \\text{等差}",
+          "caption": "前 n 项和判定"
+        }
+      ],
+      "exampleMd": "$a_1+3a_8+a_{15}=60$：左边 $=5(a_1+7d)$，而 $2a_9-a_{10}=a_1+7d$，故 $2a_9-a_{10}=12$，无需单独求出 $a_1$ 与 $d$。",
+      "pitfallMd": "$a_n=kn+b$ 中 $k$ 是公差、$n^2$ 系数的一半是公差（$S_n$ 判定）；对称性质要求下标和相等，$m+n=p+q$ 写反会全盘皆错；中项性质对 $n=1$ 不适用。",
+      "questionIds": [
+        "zy-b4-q27",
+        "zy-b4-q28"
+      ],
+      "sortOrder": 56
+    },
+    {
+      "id": "method-57",
+      "title": "等差数列前 n 项和性质 · 奇偶和与比例",
+      "tagline": "S奇/S偶 · Sn=m 型 · 前后段和",
+      "summary": "等差数列的求和性质集中在“对称结构”上：奇偶项和之差、相邻三项组的等差性、$S_n=m$ 与 $S_m=n$ 的互倒关系，以及头尾对称段求 $a_1+a_n$。整理自《状元笔记》第 99–100 页。",
+      "steps": [
+        "基本式：$S_n=\\dfrac{n(a_1+a_n)}{2}=na_1+\\dfrac{n(n-1)}2d=\\dfrac d2n^2+\\left(a_1-\\dfrac d2\\right)n$。",
+        "奇偶和（$2k$ 项）：$S_{偶}-S_{奇}=kd$，$\\dfrac{S_{偶}}{S_{奇}}=\\dfrac{a_{k+1}}{a_k}$；共 $2k+1$ 项时 $S_{奇}=(k+1)a_{k+1}$，$S_{偶}=ka_{k+1}$，$\\dfrac{S_{奇}}{S_{偶}}=\\dfrac{k+1}k$。",
+        "相邻三项组 $S_n$、$S_{2n}-S_n$、$S_{3n}-S_{2n}$ 仍成等差数列，公差为 $n^2d$。",
+        "$S_n=m$，$S_m=n$（$n\\ne m$）$\\Rightarrow S_{m+n}=-(m+n)$；$S_n=S_m\\Rightarrow S_{m+n}=0$。",
+        "头尾对称段：前 $4$ 项和与后 $4$ 项和相加得 $4(a_1+a_n)$，配合 $S_n=\\dfrac{n(a_1+a_n)}2$ 求项数。",
+        "三组三项和 $a_1+a_4+a_7$、$a_2+a_5+a_8$、$a_3+a_6+a_9$ 依次成公差为 $3d$ 的等差数列。"
+      ],
+      "formulas": [
+        {
+          "latex": "S_n=\\frac n2(a_1+a_n)=\\frac d2n^2+\\left(a_1-\\frac d2\\right)n",
+          "caption": "求和两种形式"
+        },
+        {
+          "latex": "2k\\ \\text{项}:\\ S_{\\text{偶}}-S_{\\text{奇}}=kd,\\quad \\frac{S_{\\text{偶}}}{S_{\\text{奇}}}=\\frac{a_{k+1}}{a_k}",
+          "caption": "偶数项情形"
+        },
+        {
+          "latex": "2k+1\\ \\text{项}:\\ S_{\\text{奇}}=(k+1)a_{k+1},\\quad S_{\\text{偶}}=ka_{k+1}",
+          "caption": "奇数项情形"
+        },
+        {
+          "latex": "S_n=m,\\ S_m=n\\Rightarrow S_{m+n}=-(m+n)",
+          "caption": "互倒性质"
+        },
+        {
+          "latex": "S_{\\text{前}4}+S_{\\text{后}4}=4(a_1+a_n)",
+          "caption": "头尾对称段"
+        }
+      ],
+      "exampleMd": "$\\{a_n\\}$ 共 $10$ 项，$S_奇=15$，$S_偶=30$：$S_偶-S_奇=5d=15$，故 $d=3$。![等差数列奇偶项和示意](/api/media/questions/b4a00403-0000-4000-8000-000000000003.png)",
+      "pitfallMd": "奇偶和公式只在项数为 $2k$ 与 $2k+1$ 两种情形下分别使用，别记混；$S_n=m$、$S_m=n$ 的结论要求 $n\\ne m$ 且都是等差数列；三组三项和的公差是 $3d$ 不是 $d$。",
+      "questionIds": [
+        "zy-b4-q29",
+        "zy-b4-q30"
+      ],
+      "sortOrder": 57
+    }
+  ]
+}
