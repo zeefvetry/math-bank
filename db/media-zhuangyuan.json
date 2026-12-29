@@ -55,6 +55,30 @@
       "key": "questions/b2a00203-0000-4000-8000-000000000003.png",
       "url": "/api/media/questions/b2a00203-0000-4000-8000-000000000003.png",
       "sourcePage": 38
+    },
+    {
+      "name": "exp-log",
+      "key": "questions/b3a00301-0000-4000-8000-000000000001.png",
+      "url": "/api/media/questions/b3a00301-0000-4000-8000-000000000001.png",
+      "sourcePage": 55
+    },
+    {
+      "name": "power",
+      "key": "questions/b3a00302-0000-4000-8000-000000000002.png",
+      "url": "/api/media/questions/b3a00302-0000-4000-8000-000000000002.png",
+      "sourcePage": 59
+    },
+    {
+      "name": "root-dist",
+      "key": "questions/b3a00303-0000-4000-8000-000000000003.png",
+      "url": "/api/media/questions/b3a00303-0000-4000-8000-000000000003.png",
+      "sourcePage": 67
+    },
+    {
+      "name": "polar-circles",
+      "key": "questions/b3a00304-0000-4000-8000-000000000004.png",
+      "url": "/api/media/questions/b3a00304-0000-4000-8000-000000000004.png",
+      "sourcePage": 72
     }
   ]
 }
